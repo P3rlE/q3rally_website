@@ -9,6 +9,16 @@ Dieses Verzeichnis enthält einen minimalen Ladder-Endpunkt, der sich auf typisc
 
 > Hinweis: Viele Hoster setzen `index.php` automatisch als Startdatei. Liegt der Ordner direkt im Document-Root, kann die Basis-URL z. B. `https://example.com/` sein. Sonst ggf. den Unterordner an die URL anhängen.
 
+## Registrierung
+
+Der Spielclient ab v0.8.5 registriert Spieler in den nativen Assistenten
+über HTTPS bei `register_player.php`. Der Dienst aktiviert den Offline-Key
+sofort und bindet ihn an die Ladder-ID des Spielers. Match- und Ghost-Uploads
+mit diesem Key werden dem gebundenen Spieler zugeordnet.
+
+Dedicated-Server beantragen ihren Schlüssel über `register.php`.
+Ein Ladder-Admin schaltet diese Anträge in `admin.php` frei.
+
 ## API-Übersicht
 
 * **POST `/matches`** – Speichert ein Match. Erwartet das JSON, das der Q3Rally-Server erzeugt (inklusive `matchId`). Bereits vorhandene IDs werden ignoriert und mit HTTP 200 quittiert.
