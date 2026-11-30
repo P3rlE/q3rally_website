@@ -26,6 +26,7 @@ const IMG_BASE  = 'https://ladder.q3rally.com/images';
     <div>
       <div class="section-label"><span>LADDER</span> &nbsp;/&nbsp; COMPETITIVE RANKINGS</div>
       <h1 class="page-title">RACE<br /><span class="orange">THE TOP.</span></h1>
+      <a class="server-registration" href="https://ladder.q3rally.com/register.php">Register a dedicated server <span aria-hidden="true">&#8599;</span></a>
     </div>
     <div class="page-header-stats">
       <div class="hstat"><div class="hstat-val" id="hs-matches">—</div><div class="hstat-label">Matches</div></div>
@@ -224,6 +225,9 @@ const IMG_BASE  = 'https://ladder.q3rally.com/images';
   .section-label span { color: var(--orange); }
   .page-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(64px, 8vw, 110px); font-weight: 900; line-height: 0.88; text-transform: uppercase; }
   .page-title .orange { color: var(--orange); font-style: italic; }
+  .server-registration { display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; padding: 9px 12px; border: 1px solid var(--orange); color: var(--orange); font-family: "Share Tech Mono", monospace; font-size: 13px; }
+  .server-registration:hover { color: var(--black); background: var(--orange); }
+  .server-registration:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   .admin-link { margin-left: auto; align-self: center; padding: 12px 16px; color: var(--gray-light); font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; white-space: nowrap; }
   .admin-link:hover { color: var(--orange); }
   .admin-link:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
