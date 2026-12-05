@@ -7,6 +7,7 @@ const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const build = await getLatestBuild();
 const API_BASE = 'https://ladder.q3rally.com/index.php';
 const IMG_BASE  = 'https://ladder.q3rally.com/images';
+const MEDAL_BASE = import.meta.env.BASE_URL.replace(/\/$/, '') + '/ladder/achievements';
 ---
 <BaseLayout title="Q3Rally — Ladder" description="Q3Rally competitive ladder — top placements, match history and player profiles.">
   <div slot="topbar" class="top-bar">
@@ -26,7 +27,10 @@ const IMG_BASE  = 'https://ladder.q3rally.com/images';
     <div>
       <div class="section-label"><span>LADDER</span> &nbsp;/&nbsp; COMPETITIVE RANKINGS</div>
       <h1 class="page-title">RACE<br /><span class="orange">THE TOP.</span></h1>
-      <a class="server-registration" href="https://ladder.q3rally.com/register.php">Register a dedicated server <span aria-hidden="true">&#8599;</span></a>
+      <div class="server-links">
+        <a class="server-registration" href="https://ladder.q3rally.com/register.php">Register a dedicated server <span aria-hidden="true">&#8599;</span></a>
+        <a class="server-registration" href="https://github.com/Q3Rally-Team/q3rally/releases/tag/v0.8.5">v0.8.5 server compatibility fix <span aria-hidden="true">&#8599;</span></a>
+      </div>
     </div>
     <div class="page-header-stats">
       <div class="hstat"><div class="hstat-val" id="hs-matches">—</div><div class="hstat-label">Matches</div></div>
@@ -225,7 +229,8 @@ const IMG_BASE  = 'https://ladder.q3rally.com/images';
   .section-label span { color: var(--orange); }
   .page-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(64px, 8vw, 110px); font-weight: 900; line-height: 0.88; text-transform: uppercase; }
   .page-title .orange { color: var(--orange); font-style: italic; }
-  .server-registration { display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; padding: 9px 12px; border: 1px solid var(--orange); color: var(--orange); font-family: "Share Tech Mono", monospace; font-size: 13px; }
+  .server-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .server-registration { display: inline-flex; gap: 8px; align-items: center; padding: 9px 12px; border: 1px solid var(--orange); color: var(--orange); font-family: "Share Tech Mono", monospace; font-size: 13px; }
   .server-registration:hover { color: var(--black); background: var(--orange); }
   .server-registration:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   .admin-link { margin-left: auto; align-self: center; padding: 12px 16px; color: var(--gray-light); font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.1em; white-space: nowrap; }
@@ -386,16 +391,16 @@ const IMG_BASE  = 'https://ladder.q3rally.com/images';
   /* ACHIEVEMENTS */
   .ach-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .ach-row { display: flex; align-items: center; gap: 0; background: var(--dark2); border: 1px solid #1e1e1e; overflow: hidden; }
-  .ach-locked { opacity: 0.3; }
   .ach-icon { width: 52px; height: 52px; flex-shrink: 0; border-right: 1px solid #1e1e1e; display: flex; align-items: center; justify-content: center; }
+  .ach-icon img { display: block; object-fit: contain; }
   .ach-mid { flex: 1; padding: 10px 12px; min-width: 0; }
   .ach-name { font-family: 'Share Tech Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ach-bar { height: 2px; background: #1a1a1a; }
-  .ach-fill { height: 100%; transition: width 0.3s; }
+  .ach-fill { height: 100%; transition: width 0.3s; background: var(--orange); }
   .ach-tier { width: 52px; height: 52px; flex-shrink: 0; border-left: 1px solid #1e1e1e; display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 1px; padding: 0 4px; }
   .ach-tier-val { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 900; color: var(--white); line-height: 1; }
   .ach-tier-max { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--gray); }
-  .ach-locked-label { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: #333; }
+  .ach-locked-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-dim, #aaa); white-space: nowrap; }
 
   /* MATCH DETAIL */
   .md-header { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #1a1a1a; }
@@ -468,7 +473,7 @@ const IMG_BASE  = 'https://ladder.q3rally.com/images';
   }
 </style>
 
-<script define:vars={{ API_BASE, IMG_BASE }}>
+<script define:vars={{ API_BASE, IMG_BASE, MEDAL_BASE }}>
 const RANK_NAMES = [
   'Rookie Driver','Street Newbie','Weekend Racer','Track Learner',
   'Amateur Racer','Street Racer','Semi-Pro Driver','Pro Racer',
@@ -1014,7 +1019,7 @@ function buildPlayerStats() {
       const lap = mode === 'GT_DRAG' ? 0 : p.bestLapMs || p.totalRaceMs || 0;
       if (lap > 0 && (s.bestLapMs === 0 || lap < s.bestLapMs)) s.bestLapMs = lap;
       const tiers = p.achievementTiers;
-      if (Array.isArray(tiers) && tiers.length > 0) s.achievementTiers = tiers;
+      if (Array.isArray(tiers)) s.achievementTiers = mergeAchievementTiers(s.achievementTiers, tiers);
       const score = Number(p.playerScore);
       if (p.playerScore != null && Number.isFinite(score)) s.playerScore = Math.max(0, score);
     }
@@ -1107,41 +1112,62 @@ async function openProfile(playerId, name) {
 }
 
 const ACHIEVEMENTS = [
-  { name: 'Distance Driven', icon: 'road' },
-  { name: 'Kills',           icon: 'skull' },
-  { name: 'Races Won',       icon: 'trophy' },
-  { name: 'Sprint Wins',     icon: 'bolt' },
-  { name: 'Flags Captured',  icon: 'flag' },
-  { name: 'Flag Assists',    icon: 'flag-2' },
-  { name: 'Fuel Consumed',   icon: 'gas-station' },
-  { name: 'Accuracy',        icon: 'target' },
-  { name: 'Excellent',       icon: 'star' },
-  { name: 'Impressive',      icon: 'award' },
-  { name: 'Perfect',         icon: 'crown' },
+  { name: 'Distance Driven', medal: 'driven' },
+  { name: 'Kills', medal: 'kills' },
+  { name: 'Races Won', medal: 'wins' },
+  { name: 'Sprint Wins', medal: 'sprint' },
+  { name: 'Flags Captured', medal: 'flags' },
+  { name: 'Flag Assists', medal: 'assists' },
+  { name: 'Fuel Consumed', medal: 'fuel' },
+  { name: 'Accuracy', medal: 'accuracy' },
+  { name: 'Excellent', medal: 'excellent' },
+  { name: 'Impressive', medal: 'impressive' },
+  { name: 'Perfect', medal: 'perfect' },
+  { name: 'Podiums', medal: 'podium' },
+  { name: 'Top Speed', medal: 'speed' },
+  { name: 'Drag Wins', medal: 'drag' },
+  { name: 'Derby Wrecks', medal: 'derby' },
+  { name: 'Last One Standing', medal: 'survivor' },
+  { name: 'Zone Holder', medal: 'zones' },
+  { name: 'Autoball Goals', medal: 'autoball' },
+  { name: 'Team Wins', medal: 'team' },
+  { name: 'Nitro Burned', medal: 'nos' },
+  { name: 'Driving School', medal: 'school' },
+  { name: 'Ghost Beaten', medal: 'ghost' },
 ];
 const ACHIEVEMENT_MAX = 8;
 
+function achievementTier(tiers, index) {
+  const tier = tiers?.[index];
+  return Number.isInteger(tier) && tier >= 0 && tier <= ACHIEVEMENT_MAX ? tier : null;
+}
+
+function mergeAchievementTiers(first, second) {
+  return ACHIEVEMENTS.map((_, index) => {
+    const a = achievementTier(first, index);
+    const b = achievementTier(second, index);
+    return a === null && b === null ? null : Math.max(a ?? 0, b ?? 0);
+  });
+}
+
 function buildAchievementsHTML(tiers) {
-  if (!tiers || !tiers.length) return '';
-  const rows = ACHIEVEMENTS.map((a, i) => {
-    const tier = tiers[i] ?? 0;
-    const pct = Math.round((tier / ACHIEVEMENT_MAX) * 100);
-    const locked = tier === 0;
-    const color = locked ? '#333' : (i % 3 === 0 ? '#00bcd4' : i % 3 === 1 ? 'var(--orange)' : '#a855f7');
-    return `<div class="ach-row${locked ? ' ach-locked' : ''}">
+  if (!Array.isArray(tiers) || !tiers.some((_, index) => achievementTier(tiers, index) !== null)) return '';
+  const rows = ACHIEVEMENTS.map(({ name, medal }, index) => {
+    const tier = achievementTier(tiers, index);
+    const earned = tier !== null && tier > 0;
+    const state = earned ? `t${tier}` : 'locked';
+    const progress = Math.round(((tier ?? 0) / ACHIEVEMENT_MAX) * 100);
+    return `<div class="ach-row">
       <div class="ach-icon">
-        <svg viewBox="0 0 32 32" width="26" height="26">
-          <circle cx="16" cy="16" r="12" fill="none" stroke="#2a2a2a" stroke-width="2.5"/>
-          ${!locked ? `<circle cx="16" cy="16" r="12" fill="none" stroke="${color}" stroke-width="2.5"
-            stroke-dasharray="${Math.round(pct * 0.754)} 100"
-            stroke-linecap="round" transform="rotate(-90 16 16)"/>` : ''}
-        </svg>
+        <img src="${MEDAL_BASE}/medal_${medal}_${state}.png" alt="" width="44" height="44" loading="lazy" decoding="async">
       </div>
       <div class="ach-mid">
-        <div class="ach-name">${locked ? 'Locked' : a.name}</div>
-        <div class="ach-bar"><div class="ach-fill" style="width:${pct}%;background:${color};"></div></div>
+        <div class="ach-name">${name}</div>
+        <div class="ach-bar"><div class="ach-fill" style="width:${progress}%;"></div></div>
       </div>
-      <div class="ach-tier">${locked ? '<span class="ach-locked-label">—</span>' : `<span class="ach-tier-val">${tier}</span><span class="ach-tier-max">/${ACHIEVEMENT_MAX}</span>`}</div>
+      <div class="ach-tier">${earned
+        ? `<span class="ach-tier-val">${tier}</span><span class="ach-tier-max">/${ACHIEVEMENT_MAX}</span>`
+        : `<span class="ach-locked-label">${tier === null ? 'Not recorded' : 'Locked'}</span>`}</div>
     </div>`;
   }).join('');
   return `<div class="pc-section">ACHIEVEMENTS</div><div class="ach-list">${rows}</div>`;
@@ -1225,7 +1251,7 @@ function buildProfileHTML(p) {
     </div>`;
   }).join('');
 
-  const tiers = p.achievementTiers || career.achievementTiers || [];
+  const tiers = mergeAchievementTiers(p.achievementTiers, career.achievementTiers);
 
   return `<div class="pc-name">${esc(p.displayName||p.cleanName||p.name||p.playerId||'—')}</div>
   <div class="pc-rank-bar">

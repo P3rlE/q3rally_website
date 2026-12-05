@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
-import ArchiveTeaser from '../components/ArchiveTeaser.astro';
 import { getLatestBuild, getNewsPosts, getCounts, getCars, getMaps, getScreenshots, getCurrentBuilds, getGameModes, urlFor } from '../lib/sanity.js';
 
 import { mergeGameModes } from '../data/gameModes.js';
@@ -234,7 +233,6 @@ const versionName = versionParts?.[2]?.trim() ?? '';
         Pickup-style powerups, weapons, jump pads, secret routes — everything you
         remember from arena shooters, behind the wheel.
       </p>
-      <ArchiveTeaser />
       <div class="stats-grid">
         <div class="stat-item"><div class="stat-num-big">20+</div><div class="stat-lbl">Years in Development</div></div>
         <div class="stat-item"><div class="stat-num-big">{counts.cars}</div><div class="stat-lbl">Vehicles</div></div>
