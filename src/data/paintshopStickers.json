@@ -3,12 +3,17 @@
   "categories": [
     "Numbers",
     "Letters",
+    "Words",
     "Stripes",
     "Shapes",
-    "Words",
+    "Patterns",
+    "Icons",
+    "Pace notes",
     "Flags",
+    "Race flags",
     "Q3Rally world",
     "Rally markings",
+    "Achievements",
     "Medals"
   ],
   "stickers": [
@@ -21,29 +26,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_0",
-      "name": "Number 0 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_0",
-      "name": "Number 0 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_1",
@@ -54,29 +38,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_1",
-      "name": "Number 1 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_1",
-      "name": "Number 1 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_2",
@@ -87,29 +50,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_2",
-      "name": "Number 2 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_2",
-      "name": "Number 2 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_3",
@@ -120,29 +62,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_3",
-      "name": "Number 3 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_3",
-      "name": "Number 3 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_4",
@@ -153,29 +74,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_4",
-      "name": "Number 4 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_4",
-      "name": "Number 4 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_5",
@@ -186,29 +86,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_5",
-      "name": "Number 5 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_5",
-      "name": "Number 5 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_6",
@@ -219,29 +98,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_6",
-      "name": "Number 6 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_6",
-      "name": "Number 6 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_7",
@@ -252,29 +110,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_7",
-      "name": "Number 7 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_7",
-      "name": "Number 7 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_8",
@@ -285,29 +122,8 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
-    },
-    {
-      "id": "num_italic_8",
-      "name": "Number 8 italic",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "italic"
-      ],
-      "aspect": 0.9286
-    },
-    {
-      "id": "num_outline_8",
-      "name": "Number 8 outline",
-      "category": "Numbers",
-      "tint": true,
-      "tags": [
-        "number",
-        "outline"
-      ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_block_9",
@@ -318,7 +134,246 @@
         "number",
         "block"
       ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_0",
+      "name": "Number 0 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_1",
+      "name": "Number 1 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_2",
+      "name": "Number 2 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_3",
+      "name": "Number 3 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_4",
+      "name": "Number 4 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_5",
+      "name": "Number 5 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_6",
+      "name": "Number 6 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_7",
+      "name": "Number 7 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_8",
+      "name": "Number 8 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_digital_9",
+      "name": "Number 9 digital",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "digital",
+        "mono"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_0",
+      "name": "Number 0 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_1",
+      "name": "Number 1 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_2",
+      "name": "Number 2 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_3",
+      "name": "Number 3 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_4",
+      "name": "Number 4 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_5",
+      "name": "Number 5 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_6",
+      "name": "Number 6 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_7",
+      "name": "Number 7 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_italic_8",
+      "name": "Number 8 italic",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "italic"
+      ],
+      "aspect": 0.9286,
+      "keepReadable": true
     },
     {
       "id": "num_italic_9",
@@ -329,7 +384,116 @@
         "number",
         "italic"
       ],
-      "aspect": 0.9286
+      "aspect": 0.9286,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_0",
+      "name": "Number 0 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_1",
+      "name": "Number 1 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_2",
+      "name": "Number 2 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_3",
+      "name": "Number 3 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_4",
+      "name": "Number 4 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_5",
+      "name": "Number 5 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_6",
+      "name": "Number 6 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_7",
+      "name": "Number 7 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_outline_8",
+      "name": "Number 8 outline",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "outline"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "num_outline_9",
@@ -340,29 +504,128 @@
         "number",
         "outline"
       ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
-      "id": "plate_roundel",
-      "name": "Roundel",
+      "id": "num_stencil_0",
+      "name": "Number 0 stencil",
       "category": "Numbers",
       "tint": true,
       "tags": [
-        "number plate",
-        "circle"
+        "number",
+        "stencil"
       ],
-      "aspect": 1.0
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
-      "id": "plate_ring",
-      "name": "Roundel ring",
+      "id": "num_stencil_1",
+      "name": "Number 1 stencil",
       "category": "Numbers",
       "tint": true,
       "tags": [
-        "number plate",
-        "ring"
+        "number",
+        "stencil"
       ],
-      "aspect": 1.0
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_2",
+      "name": "Number 2 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_3",
+      "name": "Number 3 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_4",
+      "name": "Number 4 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_5",
+      "name": "Number 5 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_6",
+      "name": "Number 6 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_7",
+      "name": "Number 7 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_8",
+      "name": "Number 8 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
+    },
+    {
+      "id": "num_stencil_9",
+      "name": "Number 9 stencil",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number",
+        "stencil"
+      ],
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "plate_door",
@@ -373,7 +636,8 @@
         "number plate",
         "rally"
       ],
-      "aspect": 1.4
+      "aspect": 1.4,
+      "keepReadable": true
     },
     {
       "id": "plate_door_frame",
@@ -384,7 +648,8 @@
         "number plate",
         "frame"
       ],
-      "aspect": 1.4
+      "aspect": 1.4,
+      "keepReadable": true
     },
     {
       "id": "plate_oval",
@@ -394,7 +659,32 @@
       "tags": [
         "number plate"
       ],
-      "aspect": 1.5789
+      "aspect": 1.5789,
+      "keepReadable": true
+    },
+    {
+      "id": "plate_ring",
+      "name": "Roundel ring",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number plate",
+        "ring"
+      ],
+      "aspect": 1.0,
+      "keepReadable": true
+    },
+    {
+      "id": "plate_roundel",
+      "name": "Roundel",
+      "category": "Numbers",
+      "tint": true,
+      "tags": [
+        "number plate",
+        "circle"
+      ],
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "letter_a",
@@ -405,7 +695,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7143
+      "aspect": 0.7143,
+      "keepReadable": true
     },
     {
       "id": "letter_b",
@@ -416,7 +707,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7
+      "aspect": 0.7,
+      "keepReadable": true
     },
     {
       "id": "letter_c",
@@ -427,7 +719,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6929
+      "aspect": 0.6929,
+      "keepReadable": true
     },
     {
       "id": "letter_d",
@@ -438,7 +731,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7071
+      "aspect": 0.7071,
+      "keepReadable": true
     },
     {
       "id": "letter_e",
@@ -449,7 +743,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6595
+      "aspect": 0.6595,
+      "keepReadable": true
     },
     {
       "id": "letter_f",
@@ -460,7 +755,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6357
+      "aspect": 0.6357,
+      "keepReadable": true
     },
     {
       "id": "letter_g",
@@ -471,7 +767,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6952
+      "aspect": 0.6952,
+      "keepReadable": true
     },
     {
       "id": "letter_h",
@@ -482,7 +779,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7119
+      "aspect": 0.7119,
+      "keepReadable": true
     },
     {
       "id": "letter_i",
@@ -493,7 +791,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.3905
+      "aspect": 0.3905,
+      "keepReadable": true
     },
     {
       "id": "letter_j",
@@ -504,7 +803,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6762
+      "aspect": 0.6762,
+      "keepReadable": true
     },
     {
       "id": "letter_k",
@@ -515,7 +815,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7262
+      "aspect": 0.7262,
+      "keepReadable": true
     },
     {
       "id": "letter_l",
@@ -526,7 +827,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6429
+      "aspect": 0.6429,
+      "keepReadable": true
     },
     {
       "id": "letter_m",
@@ -537,7 +839,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.8
+      "aspect": 0.8,
+      "keepReadable": true
     },
     {
       "id": "letter_n",
@@ -548,7 +851,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7571
+      "aspect": 0.7571,
+      "keepReadable": true
     },
     {
       "id": "letter_o",
@@ -559,7 +863,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7024
+      "aspect": 0.7024,
+      "keepReadable": true
     },
     {
       "id": "letter_p",
@@ -570,7 +875,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6929
+      "aspect": 0.6929,
+      "keepReadable": true
     },
     {
       "id": "letter_q",
@@ -581,7 +887,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6881
+      "aspect": 0.6881,
+      "keepReadable": true
     },
     {
       "id": "letter_r",
@@ -592,7 +899,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7
+      "aspect": 0.7,
+      "keepReadable": true
     },
     {
       "id": "letter_s",
@@ -603,7 +911,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6667
+      "aspect": 0.6667,
+      "keepReadable": true
     },
     {
       "id": "letter_t",
@@ -614,7 +923,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6976
+      "aspect": 0.6976,
+      "keepReadable": true
     },
     {
       "id": "letter_u",
@@ -625,7 +935,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7119
+      "aspect": 0.7119,
+      "keepReadable": true
     },
     {
       "id": "letter_v",
@@ -636,7 +947,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7238
+      "aspect": 0.7238,
+      "keepReadable": true
     },
     {
       "id": "letter_w",
@@ -647,7 +959,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.981
+      "aspect": 0.981,
+      "keepReadable": true
     },
     {
       "id": "letter_x",
@@ -658,7 +971,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7048
+      "aspect": 0.7048,
+      "keepReadable": true
     },
     {
       "id": "letter_y",
@@ -669,7 +983,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.7048
+      "aspect": 0.7048,
+      "keepReadable": true
     },
     {
       "id": "letter_z",
@@ -680,7 +995,8 @@
         "letter",
         "name"
       ],
-      "aspect": 0.6238
+      "aspect": 0.6238,
+      "keepReadable": true
     },
     {
       "id": "letter_dash",
@@ -691,7 +1007,8 @@
         "letter",
         "sign"
       ],
-      "aspect": 0.5214
+      "aspect": 0.5214,
+      "keepReadable": true
     },
     {
       "id": "letter_dot",
@@ -702,7 +1019,8 @@
         "letter",
         "sign"
       ],
-      "aspect": 0.381
+      "aspect": 0.381,
+      "keepReadable": true
     },
     {
       "id": "letter_exclamation",
@@ -713,7 +1031,8 @@
         "letter",
         "sign"
       ],
-      "aspect": 0.4548
+      "aspect": 0.4548,
+      "keepReadable": true
     },
     {
       "id": "letter_hash",
@@ -724,7 +1043,8 @@
         "letter",
         "sign"
       ],
-      "aspect": 0.8881
+      "aspect": 0.8881,
+      "keepReadable": true
     },
     {
       "id": "letter_ampersand",
@@ -735,7 +1055,825 @@
         "letter",
         "sign"
       ],
-      "aspect": 0.8714
+      "aspect": 0.8714,
+      "keepReadable": true
+    },
+    {
+      "id": "word_rally",
+      "name": "Rally",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.8769,
+      "keepReadable": true
+    },
+    {
+      "id": "word_racing",
+      "name": "Racing",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.3,
+      "keepReadable": true
+    },
+    {
+      "id": "word_team",
+      "name": "Team",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.4577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_driver",
+      "name": "Driver",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.2385,
+      "keepReadable": true
+    },
+    {
+      "id": "word_co_driver",
+      "name": "Co-Driver",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.7731,
+      "keepReadable": true
+    },
+    {
+      "id": "word_nitro",
+      "name": "Nitro",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.7346,
+      "keepReadable": true
+    },
+    {
+      "id": "word_turbo",
+      "name": "Turbo",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.9692,
+      "keepReadable": true
+    },
+    {
+      "id": "word_4x4",
+      "name": "4X4",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 1.8654,
+      "keepReadable": true
+    },
+    {
+      "id": "word_fuel",
+      "name": "Fuel",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.2577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_no_step",
+      "name": "No Step",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.7577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_speed",
+      "name": "Speed",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.8538,
+      "keepReadable": true
+    },
+    {
+      "id": "word_legend",
+      "name": "Legend",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.4538,
+      "keepReadable": true
+    },
+    {
+      "id": "word_rookie",
+      "name": "Rookie",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.2423,
+      "keepReadable": true
+    },
+    {
+      "id": "word_champion",
+      "name": "Champion",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.5346,
+      "keepReadable": true
+    },
+    {
+      "id": "word_brake_late",
+      "name": "Brake Late",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 5.4,
+      "keepReadable": true
+    },
+    {
+      "id": "word_flat_out",
+      "name": "Flat Out",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.2577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_sideways",
+      "name": "Sideways",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.5577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_q3rally",
+      "name": "Q3RALLY",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.9577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_ladder",
+      "name": "Ladder",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.4654,
+      "keepReadable": true
+    },
+    {
+      "id": "word_derby",
+      "name": "Derby",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.9346,
+      "keepReadable": true
+    },
+    {
+      "id": "word_drag",
+      "name": "Drag",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.4115,
+      "keepReadable": true
+    },
+    {
+      "id": "word_autoball",
+      "name": "Autoball",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.5923,
+      "keepReadable": true
+    },
+    {
+      "id": "word_ghost",
+      "name": "Ghost",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.9385,
+      "keepReadable": true
+    },
+    {
+      "id": "word_pit_crew",
+      "name": "Pit Crew",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.2692,
+      "keepReadable": true
+    },
+    {
+      "id": "word_tow",
+      "name": "Tow",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "tow",
+        "arrow"
+      ],
+      "aspect": 3.0346,
+      "keepReadable": true
+    },
+    {
+      "id": "word_drift",
+      "name": "Drift",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.6308,
+      "keepReadable": true
+    },
+    {
+      "id": "word_jump",
+      "name": "Jump",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.4654,
+      "keepReadable": true
+    },
+    {
+      "id": "word_boost",
+      "name": "Boost",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.9308,
+      "keepReadable": true
+    },
+    {
+      "id": "word_launch",
+      "name": "Launch",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.5538,
+      "keepReadable": true
+    },
+    {
+      "id": "word_gravel",
+      "name": "Gravel",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.4692,
+      "keepReadable": true
+    },
+    {
+      "id": "word_snow",
+      "name": "Snow",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.6692,
+      "keepReadable": true
+    },
+    {
+      "id": "word_night_stage",
+      "name": "Night Stage",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 5.7577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_apex",
+      "name": "Apex",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.3692,
+      "keepReadable": true
+    },
+    {
+      "id": "word_oversteer",
+      "name": "Oversteer",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 5.1038,
+      "keepReadable": true
+    },
+    {
+      "id": "word_handbrake",
+      "name": "Handbrake",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 5.3038,
+      "keepReadable": true
+    },
+    {
+      "id": "word_send_it",
+      "name": "Send It",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.4885,
+      "keepReadable": true
+    },
+    {
+      "id": "word_full_send",
+      "name": "Full Send",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.75,
+      "keepReadable": true
+    },
+    {
+      "id": "word_max_attack",
+      "name": "Max Attack",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 5.6231,
+      "keepReadable": true
+    },
+    {
+      "id": "word_winner",
+      "name": "Winner",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.5654,
+      "keepReadable": true
+    },
+    {
+      "id": "word_p1",
+      "name": "P1",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 1.0423,
+      "keepReadable": true
+    },
+    {
+      "id": "word_gg",
+      "name": "GG",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 1.2538,
+      "keepReadable": true
+    },
+    {
+      "id": "word_gl_hf",
+      "name": "GL HF",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.5462,
+      "keepReadable": true
+    },
+    {
+      "id": "word_frag",
+      "name": "Frag",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.3462,
+      "keepReadable": true
+    },
+    {
+      "id": "word_respawn",
+      "name": "Respawn",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.3346,
+      "keepReadable": true
+    },
+    {
+      "id": "word_hot_rod",
+      "name": "Hot Rod",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 3.8,
+      "keepReadable": true
+    },
+    {
+      "id": "word_student_driver",
+      "name": "Student Driver",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 7.4462,
+      "keepReadable": true
+    },
+    {
+      "id": "word_junkyard",
+      "name": "Junkyard",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.7462,
+      "keepReadable": true
+    },
+    {
+      "id": "word_scrap",
+      "name": "Scrap",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 2.9308,
+      "keepReadable": true
+    },
+    {
+      "id": "word_low_fuel",
+      "name": "Low Fuel",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.4154,
+      "keepReadable": true
+    },
+    {
+      "id": "word_no_brakes",
+      "name": "No Brakes",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.9346,
+      "keepReadable": true
+    },
+    {
+      "id": "word_shortcut",
+      "name": "Shortcut",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.6385,
+      "keepReadable": true
+    },
+    {
+      "id": "word_wrong_way",
+      "name": "Wrong Way",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 5.4846,
+      "keepReadable": true
+    },
+    {
+      "id": "word_race_team",
+      "name": "Race Team",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.9423,
+      "keepReadable": true
+    },
+    {
+      "id": "word_off_road",
+      "name": "Off Road",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.2577,
+      "keepReadable": true
+    },
+    {
+      "id": "word_stage_one",
+      "name": "Stage One",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text"
+      ],
+      "aspect": 4.8654,
+      "keepReadable": true
+    },
+    {
+      "id": "word_rally_italic",
+      "name": "Rally italic",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text",
+        "italic"
+      ],
+      "aspect": 3.1846,
+      "keepReadable": true
+    },
+    {
+      "id": "word_racing_italic",
+      "name": "Racing italic",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text",
+        "italic"
+      ],
+      "aspect": 3.6077,
+      "keepReadable": true
+    },
+    {
+      "id": "word_turbo_italic",
+      "name": "Turbo italic",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text",
+        "italic"
+      ],
+      "aspect": 3.2769,
+      "keepReadable": true
+    },
+    {
+      "id": "word_speed_italic",
+      "name": "Speed italic",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "text",
+        "italic"
+      ],
+      "aspect": 3.1615,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_sys_ok",
+      "name": "SYS OK",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 3.8923,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_ecu",
+      "name": "ECU",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 2.0231,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_rpm",
+      "name": "RPM",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 2.0231,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_km_h",
+      "name": "KM/H",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 2.6462,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_lap_1_3",
+      "name": "LAP 1/3",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 4.5154,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_best_lap",
+      "name": "BEST LAP",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 5.1385,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_v0_9",
+      "name": "V0.9",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 2.6462,
+      "keepReadable": true
+    },
+    {
+      "id": "word_mono_pit_in",
+      "name": "PIT IN",
+      "category": "Words",
+      "tint": true,
+      "tags": [
+        "word",
+        "mono",
+        "digital"
+      ],
+      "aspect": 3.8923,
+      "keepReadable": true
     },
     {
       "id": "stripe_single",
@@ -835,6 +1973,138 @@
       "aspect": 6.25
     },
     {
+      "id": "checker_band",
+      "name": "Checkered band",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "checkered",
+        "finish"
+      ],
+      "aspect": 6.6667
+    },
+    {
+      "id": "checker_fade",
+      "name": "Checkered fade",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "checkered",
+        "fade"
+      ],
+      "aspect": 6.6667
+    },
+    {
+      "id": "stripe_sash",
+      "name": "Diagonal sash",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "diagonal"
+      ],
+      "aspect": 2.0
+    },
+    {
+      "id": "stripe_zigzag",
+      "name": "Zigzag",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "zigzag"
+      ],
+      "aspect": 6.25
+    },
+    {
+      "id": "stripe_wave",
+      "name": "Wave stripe",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "wave"
+      ],
+      "aspect": 5.0
+    },
+    {
+      "id": "stripe_offset",
+      "name": "Offset stripes",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "racing"
+      ],
+      "aspect": 4.5455
+    },
+    {
+      "id": "stripe_saw",
+      "name": "Sawtooth",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "teeth"
+      ],
+      "aspect": 5.5556
+    },
+    {
+      "id": "stripe_scallop",
+      "name": "Scallops",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "retro"
+      ],
+      "aspect": 7.1429
+    },
+    {
+      "id": "stripe_spear",
+      "name": "Spear",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "taper"
+      ],
+      "aspect": 7.1429
+    },
+    {
+      "id": "stripe_dashed",
+      "name": "Dashed line",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "stripe",
+        "road"
+      ],
+      "aspect": 16.6667
+    },
+    {
+      "id": "stripe_barcode",
+      "name": "Barcode",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "barcode",
+        "tech"
+      ],
+      "aspect": 2.7273
+    },
+    {
+      "id": "stripe_bars_vertical",
+      "name": "Vertical bars",
+      "category": "Stripes",
+      "tint": true,
+      "tags": [
+        "bars",
+        "steps"
+      ],
+      "aspect": 1.5
+    },
+    {
       "id": "chevron_single",
       "name": "Chevron",
       "category": "Shapes",
@@ -866,28 +2136,6 @@
         "arrow"
       ],
       "aspect": 2.0
-    },
-    {
-      "id": "checker_band",
-      "name": "Checkered band",
-      "category": "Stripes",
-      "tint": true,
-      "tags": [
-        "checkered",
-        "finish"
-      ],
-      "aspect": 6.6667
-    },
-    {
-      "id": "checker_fade",
-      "name": "Checkered fade",
-      "category": "Stripes",
-      "tint": true,
-      "tags": [
-        "checkered",
-        "fade"
-      ],
-      "aspect": 6.6667
     },
     {
       "id": "halftone",
@@ -1086,280 +2334,896 @@
       "aspect": 0.9091
     },
     {
-      "id": "word_rally",
-      "name": "Rally",
-      "category": "Words",
+      "id": "gear",
+      "name": "Gear",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "gear",
+        "mechanic"
       ],
-      "aspect": 2.8769
+      "aspect": 1.0
     },
     {
-      "id": "word_racing",
-      "name": "Racing",
-      "category": "Words",
+      "id": "wrench",
+      "name": "Wrench",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "wrench",
+        "mechanic",
+        "tool"
       ],
-      "aspect": 3.3
+      "aspect": 1.0
     },
     {
-      "id": "word_team",
-      "name": "Team",
-      "category": "Words",
+      "id": "wrenches_crossed",
+      "name": "Crossed wrenches",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "wrench",
+        "mechanic",
+        "pit crew"
       ],
-      "aspect": 2.4577
+      "aspect": 1.0
     },
     {
-      "id": "word_driver",
-      "name": "Driver",
-      "category": "Words",
+      "id": "piston",
+      "name": "Piston",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "piston",
+        "engine"
       ],
-      "aspect": 3.2385
+      "aspect": 0.64
     },
     {
-      "id": "word_co_driver",
-      "name": "Co-Driver",
-      "category": "Words",
+      "id": "spark_plug",
+      "name": "Spark plug",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "spark plug",
+        "engine"
       ],
-      "aspect": 4.7731
+      "aspect": 0.4074
     },
     {
-      "id": "word_nitro",
-      "name": "Nitro",
-      "category": "Words",
+      "id": "steering_wheel",
+      "name": "Steering wheel",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "steering wheel",
+        "driver"
       ],
-      "aspect": 2.7346
+      "aspect": 1.0
     },
     {
-      "id": "word_turbo",
+      "id": "tyre",
+      "name": "Tyre",
+      "category": "Shapes",
+      "tint": true,
+      "tags": [
+        "tyre",
+        "wheel"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "turbo",
       "name": "Turbo",
-      "category": "Words",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "turbo",
+        "engine",
+        "boost"
       ],
-      "aspect": 2.9692
+      "aspect": 1.0909
     },
     {
-      "id": "word_4x4",
-      "name": "4X4",
-      "category": "Words",
+      "id": "horseshoe",
+      "name": "Horseshoe",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "luck",
+        "horseshoe"
       ],
-      "aspect": 1.8654
+      "aspect": 0.9091
     },
     {
-      "id": "word_fuel",
-      "name": "Fuel",
-      "category": "Words",
+      "id": "clover",
+      "name": "Four-leaf clover",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "luck",
+        "clover"
       ],
-      "aspect": 2.2577
+      "aspect": 0.8696
     },
     {
-      "id": "word_no_step",
-      "name": "No Step",
-      "category": "Words",
+      "id": "dice_1",
+      "name": "Dice 1",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "dice",
+        "luck"
       ],
-      "aspect": 3.7577
+      "aspect": 1.0
     },
     {
-      "id": "word_speed",
-      "name": "Speed",
-      "category": "Words",
+      "id": "dice_6",
+      "name": "Dice 6",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "dice",
+        "luck"
       ],
-      "aspect": 2.8538
+      "aspect": 1.0
     },
     {
-      "id": "word_legend",
-      "name": "Legend",
-      "category": "Words",
+      "id": "heart",
+      "name": "Heart",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "heart",
+        "love"
       ],
-      "aspect": 3.4538
+      "aspect": 1.1
     },
     {
-      "id": "word_rookie",
-      "name": "Rookie",
-      "category": "Words",
+      "id": "crosshair",
+      "name": "Crosshair",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "crosshair",
+        "target",
+        "aim"
       ],
-      "aspect": 3.2423
+      "aspect": 1.0
     },
     {
-      "id": "word_champion",
-      "name": "Champion",
-      "category": "Words",
+      "id": "target",
+      "name": "Target",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "target",
+        "bullseye"
       ],
-      "aspect": 4.5346
+      "aspect": 1.0
     },
     {
-      "id": "word_brake_late",
-      "name": "Brake Late",
-      "category": "Words",
+      "id": "shield",
+      "name": "Shield",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "shield",
+        "crest"
       ],
-      "aspect": 5.4
+      "aspect": 0.8696
     },
     {
-      "id": "word_flat_out",
-      "name": "Flat Out",
-      "category": "Words",
+      "id": "shield_outline",
+      "name": "Shield outline",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "shield",
+        "crest",
+        "outline"
       ],
-      "aspect": 4.2577
+      "aspect": 0.8696
     },
     {
-      "id": "word_sideways",
-      "name": "Sideways",
-      "category": "Words",
+      "id": "sunburst",
+      "name": "Sunburst",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "sun",
+        "rays",
+        "retro"
       ],
-      "aspect": 4.5577
+      "aspect": 1.0
     },
     {
-      "id": "word_q3rally",
-      "name": "Q3RALLY",
-      "category": "Words",
+      "id": "burst",
+      "name": "Burst",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "burst",
+        "comic",
+        "boom"
       ],
-      "aspect": 3.9577
+      "aspect": 1.3043
     },
     {
-      "id": "word_ladder",
-      "name": "Ladder",
-      "category": "Words",
-      "tint": true,
+      "id": "burst_boom",
+      "name": "Boom!",
+      "category": "Shapes",
+      "tint": false,
       "tags": [
-        "word",
-        "text"
+        "burst",
+        "comic",
+        "boom",
+        "derby"
       ],
-      "aspect": 3.4654
+      "aspect": 1.3043
     },
     {
-      "id": "word_derby",
-      "name": "Derby",
-      "category": "Words",
+      "id": "paw",
+      "name": "Paw print",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "paw",
+        "animal"
       ],
-      "aspect": 2.9346
+      "aspect": 1.0
     },
     {
-      "id": "word_drag",
-      "name": "Drag",
-      "category": "Words",
+      "id": "rocket",
+      "name": "Rocket",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "rocket",
+        "boost",
+        "space"
       ],
-      "aspect": 2.4115
+      "aspect": 0.5769
     },
     {
-      "id": "word_autoball",
-      "name": "Autoball",
-      "category": "Words",
+      "id": "eight_ball",
+      "name": "Eight ball",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "8 ball",
+        "luck",
+        "pool"
       ],
-      "aspect": 4.5923
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
-      "id": "word_ghost",
-      "name": "Ghost",
-      "category": "Words",
+      "id": "spade",
+      "name": "Spade",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "spade",
+        "cards",
+        "ace"
       ],
-      "aspect": 2.9385
+      "aspect": 0.9091
     },
     {
-      "id": "word_pit_crew",
-      "name": "Pit Crew",
-      "category": "Words",
+      "id": "snowflake",
+      "name": "Snowflake",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "text"
+        "snow",
+        "winter",
+        "rally"
       ],
-      "aspect": 4.2692
+      "aspect": 1.0
     },
     {
-      "id": "word_tow",
-      "name": "Tow",
-      "category": "Words",
+      "id": "mountains",
+      "name": "Mountains",
+      "category": "Shapes",
       "tint": true,
       "tags": [
-        "word",
-        "tow",
-        "arrow"
+        "mountain",
+        "gravel",
+        "offroad"
       ],
-      "aspect": 3.0346
+      "aspect": 1.7647
+    },
+    {
+      "id": "moon",
+      "name": "Crescent moon",
+      "category": "Shapes",
+      "tint": true,
+      "tags": [
+        "moon",
+        "night"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "sun",
+      "name": "Sun",
+      "category": "Shapes",
+      "tint": true,
+      "tags": [
+        "sun",
+        "day"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "flame_single",
+      "name": "Flame",
+      "category": "Shapes",
+      "tint": true,
+      "tags": [
+        "flame",
+        "fire",
+        "hot"
+      ],
+      "aspect": 0.6667
+    },
+    {
+      "id": "drop",
+      "name": "Oil drop",
+      "category": "Shapes",
+      "tint": true,
+      "tags": [
+        "oil",
+        "drop",
+        "fuel"
+      ],
+      "aspect": 0.6957
+    },
+    {
+      "id": "pat_camo",
+      "name": "Camouflage",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "camo",
+        "military"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_digicamo",
+      "name": "Digital camo",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "camo",
+        "pixel"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_tiger",
+      "name": "Tiger stripes",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "tiger",
+        "animal"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_zebra",
+      "name": "Zebra",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "zebra",
+        "animal"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_leopard",
+      "name": "Leopard",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "leopard",
+        "animal"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_carbon",
+      "name": "Carbon weave",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "carbon",
+        "weave"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_polka",
+      "name": "Polka dots",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "dots"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_stars",
+      "name": "Star field",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "stars",
+        "space"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_triangles",
+      "name": "Triangle fade",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "triangles",
+        "geometric",
+        "fade"
+      ],
+      "aspect": 1.7667
+    },
+    {
+      "id": "pat_waves",
+      "name": "Waves",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "waves",
+        "lines"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_hazard",
+      "name": "Hazard stripes",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "hazard",
+        "warning",
+        "stripes"
+      ],
+      "aspect": 3.3333
+    },
+    {
+      "id": "pat_topo",
+      "name": "Contour lines",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "topographic",
+        "map"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "pat_drips",
+      "name": "Paint drips",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "drips",
+        "paint"
+      ],
+      "aspect": 1.7857
+    },
+    {
+      "id": "pat_scratches",
+      "name": "Scratches",
+      "category": "Patterns",
+      "tint": true,
+      "tags": [
+        "scratches",
+        "worn",
+        "derby"
+      ],
+      "aspect": 1.6667
+    },
+    {
+      "id": "icon_gun",
+      "name": "Gun",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "gun"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_mine",
+      "name": "Mine",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "mine"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_smoke",
+      "name": "Smoke",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "smoke"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_box",
+      "name": "Box",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "box"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_note",
+      "name": "Note",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "note"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_flag",
+      "name": "Flag",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "flag"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_trophy",
+      "name": "Trophy",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "trophy"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_medal",
+      "name": "Medal",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "medal"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_nos",
+      "name": "Nitro bottle",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "nos"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_hill",
+      "name": "Hill",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "hill"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_ball",
+      "name": "Ball",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "ball"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "icon_zone",
+      "name": "Zone",
+      "category": "Icons",
+      "tint": true,
+      "tags": [
+        "icon",
+        "hud",
+        "zone"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "pace_left_1",
+      "name": "Left 1",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "left"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_left_2",
+      "name": "Left 2",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "left"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_left_3",
+      "name": "Left 3",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "left"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_left_4",
+      "name": "Left 4",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "left"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_left_5",
+      "name": "Left 5",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "left"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_left_6",
+      "name": "Left 6",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "left"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_left_square",
+      "name": "Square left",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "square",
+        "left"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "pace_left_hairpin",
+      "name": "Hairpin left",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "hairpin",
+        "left"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "pace_right_1",
+      "name": "Right 1",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "right"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_right_2",
+      "name": "Right 2",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "right"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_right_3",
+      "name": "Right 3",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "right"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_right_4",
+      "name": "Right 4",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "right"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_right_5",
+      "name": "Right 5",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "right"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_right_6",
+      "name": "Right 6",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "right"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_right_square",
+      "name": "Square right",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "square",
+        "right"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "pace_right_hairpin",
+      "name": "Hairpin right",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "corner",
+        "hairpin",
+        "right"
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "pace_crest",
+      "name": "Crest",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "crest"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_jump",
+      "name": "Jump",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "jump"
+      ],
+      "aspect": 1.25,
+      "keepReadable": true
+    },
+    {
+      "id": "pace_caution",
+      "name": "Caution",
+      "category": "Pace notes",
+      "tint": true,
+      "tags": [
+        "pace note",
+        "caution",
+        "warning"
+      ],
+      "aspect": 1.15,
+      "keepReadable": true
     },
     {
       "id": "flag_de",
@@ -1681,6 +3545,270 @@
       "aspect": 1.5
     },
     {
+      "id": "flag_ru",
+      "name": "Russia",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "russia"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_th",
+      "name": "Thailand",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "thailand"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_ng",
+      "name": "Nigeria",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "nigeria"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_co",
+      "name": "Colombia",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "colombia"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_cl",
+      "name": "Chile",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "chile"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_gr",
+      "name": "Greece",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "greece"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_tr",
+      "name": "Turkey",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "turkey"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_in",
+      "name": "India",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "india"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_cn",
+      "name": "China",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "china"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_sco",
+      "name": "Scotland",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "scotland"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_eng",
+      "name": "England",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "england"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_za",
+      "name": "South Africa",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "south africa"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "flag_au",
+      "name": "Australia",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "australia"
+      ],
+      "aspect": 2.0
+    },
+    {
+      "id": "flag_nz",
+      "name": "New Zealand",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "new zealand"
+      ],
+      "aspect": 2.0
+    },
+    {
+      "id": "flag_pride",
+      "name": "Rainbow",
+      "category": "Flags",
+      "tint": false,
+      "tags": [
+        "flag",
+        "rainbow"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_green",
+      "name": "Green flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_yellow",
+      "name": "Yellow flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_red",
+      "name": "Red flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_blue",
+      "name": "Blue flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_white",
+      "name": "White flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_black",
+      "name": "Black flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_meatball",
+      "name": "Black flag with orange disc",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_warning",
+      "name": "Black and white flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "raceflag_surface",
+      "name": "Slippery surface flag",
+      "category": "Race flags",
+      "tint": false,
+      "tags": [
+        "race flag",
+        "marshal"
+      ],
+      "aspect": 1.5
+    },
+    {
       "id": "world_red_mesa_oil",
       "name": "Red Mesa Oil",
       "category": "Q3Rally world",
@@ -1689,7 +3817,8 @@
         "sponsor",
         "oil"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_dry_lake",
@@ -1700,7 +3829,8 @@
         "sponsor",
         "driving school"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_timber_run",
@@ -1711,7 +3841,8 @@
         "sponsor",
         "forest"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_autoball",
@@ -1722,7 +3853,8 @@
         "sponsor",
         "autoball"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_cooling_tower",
@@ -1733,7 +3865,8 @@
         "sponsor",
         "energy"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_trophy_square",
@@ -1744,7 +3877,8 @@
         "sponsor",
         "trophy"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_driving_school",
@@ -1755,7 +3889,8 @@
         "driving school",
         "learner"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_ghost_racing",
@@ -1765,7 +3900,8 @@
       "tags": [
         "ghost"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "world_night_city",
@@ -1776,7 +3912,8 @@
         "sponsor",
         "city"
       ],
-      "aspect": 3.4615
+      "aspect": 3.4615,
+      "keepReadable": true
     },
     {
       "id": "world_desert_dragway",
@@ -1787,7 +3924,8 @@
         "sponsor",
         "drag"
       ],
-      "aspect": 3.4615
+      "aspect": 3.4615,
+      "keepReadable": true
     },
     {
       "id": "world_canyon_cruise",
@@ -1798,7 +3936,8 @@
         "sponsor",
         "canyon"
       ],
-      "aspect": 3.4615
+      "aspect": 3.4615,
+      "keepReadable": true
     },
     {
       "id": "world_nitro",
@@ -1809,7 +3948,8 @@
         "nitro",
         "boost"
       ],
-      "aspect": 2.6923
+      "aspect": 2.6923,
+      "keepReadable": true
     },
     {
       "id": "world_q3rally",
@@ -1820,7 +3960,8 @@
         "q3rally",
         "logo"
       ],
-      "aspect": 3.4615
+      "aspect": 3.4615,
+      "keepReadable": true
     },
     {
       "id": "world_ladder",
@@ -1830,7 +3971,8 @@
       "tags": [
         "ladder"
       ],
-      "aspect": 2.6923
+      "aspect": 2.6923,
+      "keepReadable": true
     },
     {
       "id": "world_windscreen",
@@ -1842,7 +3984,129 @@
         "banner",
         "q3rally"
       ],
-      "aspect": 7.0
+      "aspect": 7.0,
+      "keepReadable": true
+    },
+    {
+      "id": "world_dustbowl",
+      "name": "Dustbowl Garage",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "sponsor",
+        "garage"
+      ],
+      "aspect": 2.0,
+      "keepReadable": true
+    },
+    {
+      "id": "world_midnight_diner",
+      "name": "Midnight Diner",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "sponsor",
+        "diner"
+      ],
+      "aspect": 2.0,
+      "keepReadable": true
+    },
+    {
+      "id": "world_gravel_king",
+      "name": "Gravel King Tyres",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "sponsor",
+        "tyres"
+      ],
+      "aspect": 2.0,
+      "keepReadable": true
+    },
+    {
+      "id": "world_scrapyard",
+      "name": "Scrapyard Salvage",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "sponsor",
+        "derby",
+        "junkyard"
+      ],
+      "aspect": 0.8929,
+      "keepReadable": true
+    },
+    {
+      "id": "world_hairpin_coffee",
+      "name": "Hairpin Coffee",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "sponsor",
+        "coffee"
+      ],
+      "aspect": 0.8929,
+      "keepReadable": true
+    },
+    {
+      "id": "world_derby_kings",
+      "name": "Derby Kings",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "sponsor",
+        "derby"
+      ],
+      "aspect": 0.8929,
+      "keepReadable": true
+    },
+    {
+      "id": "world_pit_crew",
+      "name": "Q3Rally Pit Crew",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "q3rally",
+        "pit crew"
+      ],
+      "aspect": 0.8929,
+      "keepReadable": true
+    },
+    {
+      "id": "world_mesa_radio",
+      "name": "Mesa Ridge Radio",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "sponsor",
+        "radio"
+      ],
+      "aspect": 3.0,
+      "keepReadable": true
+    },
+    {
+      "id": "world_q3rally_v09",
+      "name": "Q3Rally v0.9",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "q3rally",
+        "release"
+      ],
+      "aspect": 3.0,
+      "keepReadable": true
+    },
+    {
+      "id": "world_ladder_season",
+      "name": "Ladder Season",
+      "category": "Q3Rally world",
+      "tint": false,
+      "tags": [
+        "ladder",
+        "ranked"
+      ],
+      "aspect": 3.0,
+      "keepReadable": true
     },
     {
       "id": "mark_extinguisher",
@@ -1854,7 +4118,8 @@
         "extinguisher",
         "rally"
       ],
-      "aspect": 1.0
+      "aspect": 1.0,
+      "keepReadable": true
     },
     {
       "id": "mark_cutoff",
@@ -1878,7 +4143,8 @@
         "arrow",
         "rally"
       ],
-      "aspect": 2.3077
+      "aspect": 2.3077,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_apos",
@@ -1890,7 +4156,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_aneg",
@@ -1902,7 +4169,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_bpos",
@@ -1914,7 +4182,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_bneg",
@@ -1926,7 +4195,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_0pos",
@@ -1938,7 +4208,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_0neg",
@@ -1950,7 +4221,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_abpos",
@@ -1962,7 +4234,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_blood_abneg",
@@ -1974,7 +4247,8 @@
         "driver",
         "rally"
       ],
-      "aspect": 1.8
+      "aspect": 1.8,
+      "keepReadable": true
     },
     {
       "id": "mark_name_strip",
@@ -1998,7 +4272,441 @@
         "rally",
         "door"
       ],
-      "aspect": 1.4
+      "aspect": 1.4,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_sos",
+      "name": "SOS board",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "safety",
+        "sos",
+        "rally"
+      ],
+      "aspect": 1.4286,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_ok",
+      "name": "OK board",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "safety",
+        "ok",
+        "rally"
+      ],
+      "aspect": 1.4286,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_class_1",
+      "name": "Class 1",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "class",
+        "rally"
+      ],
+      "aspect": 1.0,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_class_2",
+      "name": "Class 2",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "class",
+        "rally"
+      ],
+      "aspect": 1.0,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_class_3",
+      "name": "Class 3",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "class",
+        "rally"
+      ],
+      "aspect": 1.0,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_class_4",
+      "name": "Class 4",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "class",
+        "rally"
+      ],
+      "aspect": 1.0,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_jack",
+      "name": "Jack point",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "jack",
+        "service"
+      ],
+      "aspect": 1.1538,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_petrol",
+      "name": "Petrol",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "fuel",
+        "filler"
+      ],
+      "aspect": 2.5,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_diesel",
+      "name": "Diesel",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "fuel",
+        "filler"
+      ],
+      "aspect": 2.5,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_race_fuel",
+      "name": "Race Fuel",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "fuel",
+        "filler"
+      ],
+      "aspect": 2.5,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_plate_eu",
+      "name": "Licence plate",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "licence plate",
+        "number plate"
+      ],
+      "aspect": 4.7273,
+      "keepReadable": true
+    },
+    {
+      "id": "mark_stage_plate",
+      "name": "Stage plate",
+      "category": "Rally markings",
+      "tint": false,
+      "tags": [
+        "number plate",
+        "rally",
+        "stage"
+      ],
+      "aspect": 1.9048,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_distance",
+      "name": "Distance Driven",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "distance"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_kills",
+      "name": "Kills",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "kills"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_wins",
+      "name": "Wins",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "wins"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_sprint",
+      "name": "Sprint Wins",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "sprint"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_flags",
+      "name": "Flag Captures",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "flags"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_assists",
+      "name": "Flag Assists",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "assists"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_fuel",
+      "name": "Fuel Burned",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "fuel"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_accuracy",
+      "name": "Accuracy",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "accuracy"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_excellent",
+      "name": "Excellent",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "excellent"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_impressive",
+      "name": "Impressive",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "impressive"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_perfect",
+      "name": "Perfect",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "perfect"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_podium",
+      "name": "Podiums",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "podium"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_speed",
+      "name": "Top Speed",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "speed"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_drag",
+      "name": "Drag Wins",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "drag"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_derby",
+      "name": "Derby Wrecks",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "derby"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_survivor",
+      "name": "Last One Standing",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "survivor"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_zones",
+      "name": "Zone Holder",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "zones"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_autoball",
+      "name": "Autoball Goals",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "autoball"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_team",
+      "name": "Team Wins",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "team"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_nos",
+      "name": "Nitro Burned",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "nos"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_school",
+      "name": "Driving School",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "school"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
+    },
+    {
+      "id": "ach_ghost",
+      "name": "Ghost Beaten",
+      "category": "Achievements",
+      "tint": false,
+      "tags": [
+        "achievement",
+        "medal",
+        "ghost"
+      ],
+      "aspect": 0.8163,
+      "keepReadable": true
     },
     {
       "id": "medal_bronze",

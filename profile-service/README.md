@@ -63,6 +63,9 @@ want to edit from the list. In the preview, drag with the left mouse button
 to orbit and with the right mouse button to place the selected layer. On
 a touchscreen, use **Place sticker by touch**. Free placement follows
 the editable body textures of the original vehicle.
+Use **Copy to other side** for separately textured side panels. The
+**Keep lettering readable** option starts enabled for decals with text,
+including sponsor logos and rally markings.
 The source pack is available in `artwork/paintshop-sticker-source.zip`.
 Schema v12 stores a separate panel color for every vehicle. The Paintshop
 offers **Custom roof color** or **Custom hood color** for open and glass-roofed cars.
