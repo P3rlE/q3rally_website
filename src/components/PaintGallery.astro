@@ -1,0 +1,130 @@
+---
+import catalog from '../data/garageCatalog.json';
+import templates from '../data/paintshopVehicles.json';
+---
+<section id="paint-gallery" class="gallery-room" data-paint-gallery aria-label="Public gallery" hidden>
+  <div class="gallery-layout">
+    <section class="showcase" aria-label="Selected design" data-gallery-showcase>
+      <div class="gallery-stage">
+        <div class="gallery-showroom" data-gallery-showroom hidden></div>
+        <img class="gallery-preview-image" data-gallery-preview-image width="128" height="128" alt="" hidden />
+        <div class="gallery-empty" data-gallery-empty>
+          <p role="status" data-gallery-empty-status>Loading the public gallery…</p>
+          <button type="button" class="secondary" data-gallery-clear-filter hidden>Show all vehicles</button>
+          <a href="#paintshop" data-gallery-open-paintshop hidden>Open Paintshop</a>
+        </div>
+      </div>
+      <div class="stage-controls" data-gallery-controls hidden>
+        <p role="status" data-gallery-preview-status></p>
+        <button type="button" class="secondary" data-gallery-reset hidden>Reset view</button>
+      </div>
+      <div class="gallery-details" data-gallery-details hidden>
+        <div class="gallery-caption">
+          <h2 data-gallery-title></h2>
+          <p data-gallery-credit></p>
+          <p class="rank-hint" data-gallery-rank hidden></p>
+        </div>
+        <div class="gallery-actions">
+          <button type="button" data-install-design hidden>Choose garage bay</button>
+          <button type="button" class="secondary" data-download-design>Download PK3</button>
+          <a href="#web-profile" data-gallery-sign-in>Sign in to add to your garage</a>
+        </div>
+        <p role="status" data-design-status></p>
+      </div>
+    </section>
+    <aside class="gallery-browser" aria-label="Browse designs">
+      <label>Vehicle
+        <select data-gallery-vehicle>
+          <option value="">All vehicles</option>
+          {Object.entries(catalog.vehicles).filter(([id]) => Object.hasOwn(templates, id)).map(([id, car]) =>
+            <option value={id}>{car.name}</option>)}
+        </select>
+      </label>
+      <p role="status" data-gallery-status></p>
+      <div class="gallery-list" data-gallery-list aria-label="Published designs"></div>
+      <button class="secondary" type="button" data-gallery-next hidden>Load more</button>
+      <template data-gallery-card>
+        <button type="button" class="secondary gallery-card" aria-pressed="false" data-gallery-select>
+          <img alt="" width="68" height="68" loading="lazy" />
+          <span class="card-content">
+            <strong data-design-title></strong>
+            <span data-design-credit></span>
+          </span>
+        </button>
+      </template>
+    </aside>
+  </div>
+  <dialog class="gallery-destination" data-gallery-destination aria-labelledby="gallery-destination-title">
+    <form data-gallery-bay-form>
+      <h3 id="gallery-destination-title">Choose a garage bay</h3>
+      <p data-gallery-install-title></p>
+      <label>Destination <select data-gallery-bay-slot disabled></select></label>
+      <div class="gallery-actions">
+        <button type="submit" data-gallery-bay-confirm disabled>Save to bay</button>
+        <button type="button" class="secondary" data-gallery-bay-cancel>Cancel</button>
+      </div>
+      <p role="status" data-gallery-bay-status></p>
+    </form>
+  </dialog>
+</section>
+
+<style>
+  [hidden] { display: none !important; }
+  .gallery-room { border: 1px solid var(--line); background: #101113; }
+  .gallery-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(17rem, 1fr); align-items: start; }
+  .showcase { position: sticky; top: 60px; min-width: 0; background: #131416; scroll-margin-top: 60px; }
+  .gallery-stage {
+    display: grid;
+    align-items: stretch;
+    justify-items: center;
+    height: min(clamp(18rem, 36vw, 36rem), max(14rem, calc(100svh - 17rem)));
+    background: radial-gradient(ellipse at 50% 46%, #282d34, #141619 72%);
+    overflow: hidden;
+  }
+  .gallery-showroom { width: 100%; height: 100%; min-width: 0; min-height: 0; }
+  .gallery-showroom :global(div), .gallery-showroom :global(canvas) { width: 100%; height: 100%; }
+  .gallery-showroom :global(canvas) { display: block; cursor: grab; }
+  .gallery-showroom :global(canvas:active) { cursor: grabbing; }
+  .gallery-preview-image { align-self: center; display: block; width: min(48%, 15rem); height: auto; margin: .75rem; background: #191c21; }
+  .gallery-empty { align-self: center; display: grid; justify-items: center; gap: .75rem; padding: 1rem; text-align: center; }
+  .stage-controls, .gallery-details { border-top: 1px solid var(--line); padding-inline: clamp(.85rem, 2vw, 1.3rem); }
+  .stage-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .4rem; min-height: 2.8rem; padding-block: .4rem; background: #111214;
+  }
+  .stage-controls button { padding: .25rem .55rem; }
+  .gallery-details { display: grid; gap: .7rem; padding-block: .85rem 1rem; }
+  .gallery-caption { min-width: 0; overflow-wrap: anywhere; }
+  h2 { margin: 0 0 .2rem; font: 800 clamp(1.7rem, 3vw, 2.5rem)/1.02 'Barlow Condensed', sans-serif; }
+  .gallery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }
+  .gallery-browser { display: grid; gap: .9rem; min-width: 0; padding: 1.1rem; border-left: 1px solid var(--line); background: var(--panel); }
+  label { display: grid; gap: .4rem; font-weight: 700; }
+  select, button { background: #111; color: inherit; border: 1px solid var(--line); font: inherit; padding: .55rem .65rem; }
+  button { font-weight: 700; cursor: pointer; }
+  button:not(.secondary) { color: #141414; background: var(--accent, #ff5800); border-color: transparent; }
+  .gallery-destination { width: min(94vw, 29rem); margin: auto; padding: 1.25rem; border: 1px solid #6b3d25; background: #171717; color: #fff; }
+  .gallery-destination::backdrop { background: #000a; }
+  .gallery-destination form, .gallery-destination label { display: grid; gap: .6rem; }
+  .gallery-destination p, .gallery-destination h3 { margin: 0; }
+  .gallery-destination p:empty { display: none; }
+  .gallery-destination .gallery-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  button:disabled { opacity: .48; cursor: default; }
+  [data-gallery-next] { justify-self: start; }
+  .gallery-list { display: grid; gap: .55rem; }
+  .gallery-card { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-items: center; gap: .7rem; text-align: left; }
+  .gallery-card[aria-pressed='true'] { border-color: var(--accent); background: #302018; }
+  .gallery-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #191c21; }
+  .card-content { display: grid; gap: .17rem; min-width: 0; overflow-wrap: anywhere; }
+  .card-content strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.22rem; line-height: 1.1; }
+  p { margin: 0; }
+  p, a, button, .card-content span { font-size: .92rem; }
+  [data-design-credit], [data-gallery-credit], [data-gallery-preview-status] { color: var(--muted, #b3b3b3); }
+  .rank-hint { color: #ffad79; }
+  p:empty, .gallery-list:empty { display: none; }
+  @media (max-width: 760px) {
+    .gallery-layout { grid-template-columns: minmax(0, 1fr); }
+    .showcase { position: static; }
+    .gallery-stage { height: clamp(13rem, 55vw, 22rem); }
+    .gallery-browser { border-left: 0; border-top: 1px solid var(--line); padding: .9rem; }
+  }
+</style>

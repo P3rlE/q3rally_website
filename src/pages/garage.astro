@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
+import Paintshop from '../components/Paintshop.astro';
+import PaintGallery from '../components/PaintGallery.astro';
 import catalog from '../data/garageCatalog.json';
 import { getLatestBuild } from '../lib/sanity.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const build = await getLatestBuild();
-const paints = Object.entries(catalog.vehicles.alpine.paints);
 const wheels = Object.entries(catalog.wheels);
 
 ---
@@ -21,80 +22,69 @@ const wheels = Object.entries(catalog.wheels);
   <section class="garage" data-garage data-assets={base + '/garage/'} data-api={base + '/api/profile.php'}>
     <header class="garage-header">
       <div>
-        <p class="eyebrow">01 / WEB GARAGE</p>
         <h1>Your <em>garage.</em></h1>
-        <p class="intro">Choose a vehicle, then save its paint and wheels to your web profile.</p>
       </div>
       <div class="header-actions">
-        <a href="#web-profile" data-profile-link>Web profile <span aria-hidden="true">↓</span></a>
+        <button type="button" class="secondary" data-profile-link>Web profile</button>
         <button type="button" class="secondary" data-logout hidden>Sign out</button>
       </div>
     </header>
-    <div class="garage-grid">
-      <section class="preview" aria-label="Selected setup">
-        <div class="preview-heading">
-          <p class="eyebrow">SHOWROOM</p>
-          <h2 data-vehicle-name>Alpine</h2>
+    <nav class="room-nav" data-room-nav aria-label="Garage rooms">
+      <a href="#garage-room" aria-current="location">Garage</a>
+      <a href="#paintshop" data-paintshop-link>Paintshop</a>
+      <a href="#paint-gallery" data-gallery-link>Public gallery</a>
+    </nav>
+    <section id="garage-room" data-garage-room aria-label="Garage">
+    <section class="favorites" aria-labelledby="garage-favorites" data-favorites>
+      <div class="favorites-heading">
+        <h2 id="garage-favorites">Garage bays</h2>
+        <div class="favorites-actions">
+          <button type="button" class="secondary" data-bay-overview hidden>All bays</button>
+          <button type="button" class="secondary" data-refresh-favorites hidden>Refresh favorites</button>
+          <button type="button" class="secondary" data-favorites-sign-in>Sign in</button>
         </div>
-        <figure class="car">
-          <img data-preview="paint" src={base + '/garage/alpine-blue.png'} alt="Alpine in blue" />
-          <figcaption data-label="paint">Blue</figcaption>
-        </figure>
-        <div class="showroom-3d" data-showroom hidden></div>
-        <div class="showroom-actions">
-          <button type="button" class="secondary" data-3d-toggle>3D view</button>
-          <button type="button" class="secondary" data-3d-reset hidden>Reset view</button>
-          <p role="status" data-3d-status></p>
-        </div>
-        <figure class="wheel">
-          <img data-preview="wheels" src={base + '/garage/wheels-svt_cobra.png'} alt="SVT Cobra" />
-          <figcaption data-label="wheels">SVT Cobra</figcaption>
-        </figure>
-      </section>
-      <form data-setup>
-        <p class="eyebrow">02 / CONFIGURATION</p>
-        <h2>Make it yours</h2>
-        <label class="vehicle-picker">
-          Vehicle
-          <select name="vehicle">
-            {Object.entries(catalog.vehicles).map(([id, car]) => <option value={id}>{car.name}</option>)}
-          </select>
-        </label>
-        <fieldset>
-          <legend>Paint</legend>
-          <div class="choices" data-paints>
-            {paints.map(([id, paint], index) => (
-              <label>
-                <input type="radio" name="paint" value={id} checked={index === 0}
-                  data-image={base + '/garage/' + paint.image} data-name={paint.name} />
-                <span class="tile"><img src={base + '/garage/' + paint.image} alt="" /><span>{paint.name}</span></span>
-              </label>
-            ))}
+      </div>
+      <div class="favorites-showroom" data-favorites-showroom></div>
+      <p role="status" data-bay-status></p>
+      <p role="status" data-favorites-status>Sign in to save vehicles and sync with Tryout.</p>
+      <div class="favorite-list" data-favorites-list></div>
+      <section class="bay-controls" data-bay-controls aria-labelledby="selected-bay" hidden>
+        <div class="bay-heading">
+          <h3 id="selected-bay" data-bay-heading tabindex="-1"></h3>
+          <div class="favorites-actions">
+            <button type="button" class="secondary" data-bay-edit></button>
+            <button type="button" class="secondary" data-bay-paintshop>Open in Paintshop</button>
+            <button type="button" data-bay-use>Use in Tryout</button>
           </div>
-        </fieldset>
-        <fieldset>
-          <legend>Wheels</legend>
-          <label class="wheel-filter">Find wheels
-            <input type="search" data-wheel-filter placeholder="Search by name" autocomplete="off" />
+        </div>
+        <form data-bay-form hidden>
+          <label>Vehicle
+            <select name="vehicle">
+              {Object.entries(catalog.vehicles).map(([id, car]) =>
+                <option value={id}>{car.name}{'unlockRank' in car ? ' · ' + car.unlockRank : ''}</option>)}
+            </select>
           </label>
-          <p data-wheel-count aria-live="polite">{wheels.length} wheel sets</p>
-          <div class="choices wheel-choices">
-            {wheels.map(([id, name], index) => (
-              <label>
-                <input type="radio" name="wheels" value={id} checked={index === 0}
-                  data-image={base + '/garage/wheels-' + id + '.png'} data-name={name} />
-                <span class="tile"><img src={base + '/garage/wheels-' + id + '.png'} alt="" loading="lazy" /><span>{name}</span></span>
-              </label>
-            ))}
+          <label>Paint <select name="paint"></select></label>
+          <label>Wheels
+            <select name="wheels">
+              {wheels.map(([id, name]) => <option value={id}>{name}</option>)}
+            </select>
+          </label>
+          <div class="favorites-actions">
+            <button type="submit" data-bay-save></button>
+            <button type="button" class="secondary" data-bay-cancel>Cancel</button>
           </div>
-        </fieldset>
-        <button type="submit" disabled>Save to web profile</button>
-        <p role="status">Preview setup</p>
-      </form>
-    </div>
+        </form>
+        <p data-bay-sync hidden></p>
+        <p role="status" data-bay-feedback></p>
+      </section>
+    </section>
+    </section>
+    <Paintshop />
+    <PaintGallery />
     <details id="web-profile" data-profile>
       <summary>Web profile</summary>
-    <form data-account>
+    <form method="post" data-account>
       <fieldset>
         <legend>Web profile</legend>
         <label data-email>Email <input name="email" type="email" autocomplete="username" required /></label>
@@ -111,7 +101,7 @@ const wheels = Object.entries(catalog.wheels);
     </details>
     <details data-devices hidden>
       <summary>Game connection</summary>
-      <form data-link-device>
+      <form method="post" data-link-device>
         <label>Q3Rally device code
           <input name="code" required minlength="10" maxlength="10" pattern="[0-9A-Fa-f]{10}" autocomplete="off" spellcheck="false" />
         </label>
@@ -126,183 +116,149 @@ const wheels = Object.entries(catalog.wheels);
 
 <script>
   import catalog from '../data/garageCatalog.json';
+  import { initPaintshop } from '../scripts/paintshop';
+  import { initPaintGallery } from '../scripts/paintGallery';
+  import type { GarageFavorite } from '../scripts/garageBay';
 
   function setupGarage(garage: HTMLElement) {
+    const paintshop = initPaintshop(garage, request, () => gallery.refresh(), receiveBays, returnToBay);
+    const gallery = initPaintGallery(garage, request, paintshop.addGalleryDesign, openProfile, receiveBays);
+    const roomNav = garage.querySelector<HTMLElement>('[data-room-nav]')!;
+    const garageRoom = garage.querySelector<HTMLElement>('[data-garage-room]')!;
+    const roomLinks = roomNav.querySelectorAll<HTMLAnchorElement>('a');
     const account = garage.querySelector<HTMLFormElement>('[data-account]')!;
-    const form = garage.querySelector<HTMLFormElement>('[data-setup]')!;
     const profile = garage.querySelector<HTMLDetailsElement>('[data-profile]')!;
-    const profileLink = garage.querySelector<HTMLAnchorElement>('[data-profile-link]')!;
+    const profileLink = garage.querySelector<HTMLButtonElement>('[data-profile-link]')!;
     const logout = garage.querySelector<HTMLButtonElement>('[data-logout]')!;
     const accountStatus = garage.querySelector<HTMLElement>('[data-account-status]')!;
-    const status = form.querySelector<HTMLElement>('[role="status"]')!;
     const devices = garage.querySelector<HTMLElement>('[data-devices]')!;
     const link = devices.querySelector<HTMLFormElement>('[data-link-device]')!;
     const revoke = devices.querySelector<HTMLButtonElement>('[data-revoke]')!;
     const deviceStatus = link.querySelector<HTMLElement>('[role="status"]')!;
-    const save = form.querySelector<HTMLButtonElement>('button')!;
+    const favorites = garage.querySelector<HTMLElement>('[data-favorites]')!;
+    const favoriteList = favorites.querySelector<HTMLElement>('[data-favorites-list]')!;
+    const favoriteStatus = favorites.querySelector<HTMLElement>('[data-favorites-status]')!;
+    const refreshFavoritesButton = favorites.querySelector<HTMLButtonElement>('[data-refresh-favorites]')!;
+    const favoritesSignIn = favorites.querySelector<HTMLButtonElement>('[data-favorites-sign-in]')!;
+    const bayContainer = favorites.querySelector<HTMLElement>('[data-favorites-showroom]')!;
+    const bayStatus = favorites.querySelector<HTMLElement>('[data-bay-status]')!;
+    const overview = favorites.querySelector<HTMLButtonElement>('[data-bay-overview]')!;
+    let favoritesRequest = 0;
+    let favoritesSignedIn = false;
+    let favoritesLoaded = false;
+    let favoriteRows: GarageFavorite[] = [];
+    let selectedBay: number | null = null;
+    let bayLoad: Promise<Awaited<ReturnType<typeof import('../scripts/garageBay').openGarageBay>> | undefined> | undefined;
+    let bayViewer: Awaited<ReturnType<typeof import('../scripts/garageBay').openGarageBay>> | undefined;
+    let bayRevision = 0;
+    let displayedRows: GarageFavorite[] | undefined;
     const email = account.querySelector<HTMLInputElement>('[name="email"]')!;
     const password = account.querySelector<HTMLInputElement>('[name="password"]')!;
     const forgot = account.querySelector<HTMLButtonElement>('[data-forgot]')!;
     const actions = [...account.querySelectorAll<HTMLButtonElement>('button[name="action"]')];
-    const vehicle = form.querySelector<HTMLSelectElement>('select[name="vehicle"]')!;
-    const wheelFilter = form.querySelector<HTMLInputElement>('[data-wheel-filter]')!;
-    const wheelCount = form.querySelector<HTMLElement>('[data-wheel-count]')!;
-    const wheelOptions = [...form.querySelectorAll<HTMLInputElement>('[name="wheels"]')];
+    const bayControls = favorites.querySelector<HTMLElement>('[data-bay-controls]')!;
+    const bayHeading = bayControls.querySelector<HTMLElement>('[data-bay-heading]')!;
+    const bayEdit = bayControls.querySelector<HTMLButtonElement>('[data-bay-edit]')!;
+    const bayPaintshop = bayControls.querySelector<HTMLButtonElement>('[data-bay-paintshop]')!;
+    const bayUse = bayControls.querySelector<HTMLButtonElement>('[data-bay-use]')!;
+    const baySync = bayControls.querySelector<HTMLElement>('[data-bay-sync]')!;
+    const bayFeedback = bayControls.querySelector<HTMLElement>('[data-bay-feedback]')!;
+    const form = bayControls.querySelector<HTMLFormElement>('[data-bay-form]')!;
+    const save = form.querySelector<HTMLButtonElement>('[data-bay-save]')!;
+    const vehicle = form.querySelector<HTMLSelectElement>('[name="vehicle"]')!;
+    const paint = form.querySelector<HTMLSelectElement>('[name="paint"]')!;
+    const wheels = form.querySelector<HTMLSelectElement>('[name="wheels"]')!;
+    const vehicles: Record<string, { name: string; paints: Record<string, { name: string }> }> = catalog.vehicles;
+    const wheelNames: Record<string, string> = catalog.wheels;
+    let editReference: ReturnType<typeof bayReference> | undefined;
+    let bayBusy = false;
+    let accountVersion = 0;
+    let jumpToBay = false;
 
-    function filterWheels() {
-      const terms = wheelFilter.value.trim().toLowerCase().split(/\s+/);
-      let visible = 0;
-      for (const wheel of wheelOptions) {
-        const matches = terms.every(term => (wheel.dataset.name + ' ' + wheel.value).toLowerCase().includes(term));
-        wheel.closest('label')!.hidden = !matches && !wheel.checked;
-        if (matches) visible++;
+    function bayFavorite(slot: number | null) {
+      return favoriteRows.find(row => row.slot === slot);
+    }
+
+    function bayReference(slot: number, current?: GarageFavorite) {
+      return { slot: String(slot), revision: current ? String(current.revision) : 'empty' };
+    }
+
+    function configureOptions(current?: GarageFavorite) {
+      const options = Object.entries(vehicles[vehicle.value].paints).map(([id, item]) => new Option(item.name, id));
+      if (current && !options.some(option => option.value === current.paint)) {
+        options.unshift(new Option(current.paintName || title(current.paint), current.paint));
       }
-      wheelCount.textContent = visible ? visible + (visible === 1 ? ' matching wheel set' : ' matching wheel sets') : 'No matching wheel sets';
-    }
-    wheelFilter.addEventListener('input', filterWheels);
-
-    const paints = form.querySelector<HTMLElement>('[data-paints]')!;
-    const vehicleName = garage.querySelector<HTMLElement>('[data-vehicle-name]')!;
-    const showroom = garage.querySelector<HTMLElement>('[data-showroom]')!;
-    const showroomToggle = garage.querySelector<HTMLButtonElement>('[data-3d-toggle]')!;
-    const showroomReset = garage.querySelector<HTMLButtonElement>('[data-3d-reset]')!;
-    const showroomStatus = garage.querySelector<HTMLElement>('[data-3d-status]')!;
-    const carImage = garage.querySelector<HTMLImageElement>('[data-preview="paint"]')!;
-    let viewer: Awaited<ReturnType<typeof import('../scripts/vehicleShowroom').openVehicleShowroom>> | undefined;
-    let viewerVehicle = '';
-    let use3d = false;
-    let renderVersion = 0;
-    let loadVersion = 0;
-
-    function showPhoto() {
-      renderVersion++;
-      viewer?.hide();
-      showroom.hidden = true;
-      carImage.classList.remove('showroom-inactive');
-      showroomReset.hidden = true;
-      showroomToggle.textContent = '3D view';
-      showroomStatus.textContent = '';
-    }
-
-    function closeShowroom() {
-      use3d = false;
-      loadVersion++;
-      showroomToggle.disabled = false;
-      showPhoto();
-    }
-
-    async function refreshShowroom() {
-      if (!viewer || !use3d || viewerVehicle !== vehicle.value) return;
-      const version = ++renderVersion;
-      const fields = new FormData(form);
-      try {
-        await viewer.update(String(fields.get('paint')), String(fields.get('wheels')));
-        if (version !== renderVersion) return;
-        showroom.hidden = false;
-        carImage.classList.add('showroom-inactive');
-        showroomReset.hidden = false;
-        showroomToggle.textContent = 'Photo view';
-        showroomStatus.textContent = 'Drag to orbit · scroll or pinch to zoom';
-        viewer.show();
-      } catch {
-        if (version !== renderVersion) return;
-        closeShowroom();
-        showroomStatus.textContent = '3D preview unavailable. Showing the vehicle image.';
+      paint.replaceChildren(...options);
+      if (current) paint.value = current.paint;
+      wheels.querySelector('[data-current-wheel]')?.remove();
+      if (current && !wheelNames[current.wheels]) {
+        const option = new Option(title(current.wheels), current.wheels);
+        option.dataset.currentWheel = '';
+        wheels.prepend(option);
       }
+      wheels.value = current?.wheels ?? 'svt_cobra';
     }
 
-    async function loadShowroom() {
-      const selected = vehicle.value;
-      const version = ++loadVersion;
-      showPhoto();
-      showroomToggle.disabled = true;
-      showroomStatus.textContent = 'Loading 3D view…';
+    function updateBayControls() {
+      bayControls.hidden = selectedBay === null;
+      if (selectedBay === null) return;
+      const current = bayFavorite(selectedBay);
+      const car = current ? vehicles[current.vehicle]?.name ?? title(current.vehicle) : 'Empty';
+      bayHeading.textContent = 'Bay ' + (selectedBay + 1) + ' · ' + car;
+      bayEdit.textContent = current ? 'Edit setup' : 'Add vehicle';
+      bayEdit.disabled = favoritesSignedIn && (!favoritesLoaded || bayBusy);
+      bayPaintshop.hidden = !current || !(current.vehicle in vehicles);
+      bayUse.hidden = !current || !!current.readyForGame;
+      bayPaintshop.disabled = bayUse.disabled = bayBusy;
+      for (const control of [vehicle, paint, wheels, save]) control.disabled = bayBusy;
+      baySync.hidden = !current?.readyForGame;
+      baySync.textContent = current?.readyForGame
+        ? 'Ready in Tryout. Choose ' + car + ' and select Load web setup and favorites, then Apply setup.'
+        : '';
+    }
+
+    function returnToBay(slot: number) {
+      selectBay(slot, false);
+      jumpToBay = true;
+      if (location.hash === '#garage-room') showRoom(false);
+      else location.hash = '#garage-room';
+    }
+
+    function receiveBays(slot: number, rows: GarageFavorite[] | undefined, navigate = true) {
+      if (!favoritesSignedIn || !rows) return;
+      favoritesRequest++;
+      refreshFavoritesButton.disabled = false;
+      favoriteRows = rows;
+      favoritesLoaded = true;
+      favoriteStatus.textContent = '';
+      renderFavoriteCards();
+      if (navigate) returnToBay(slot);
+      else selectBay(slot, false);
+      void renderGarageBays();
+    }
+
+    async function runBayAction(action: () => Promise<void>) {
+      if (bayBusy) return;
+      const version = accountVersion;
+      bayBusy = true;
+      bayFeedback.textContent = '';
+      updateBayControls();
       try {
-        if (!viewer || viewerVehicle !== selected) {
-          viewer?.dispose();
-          viewer = undefined;
-          const { openVehicleShowroom } = await import('../scripts/vehicleShowroom');
-          if (version !== loadVersion) return;
-          const next = await openVehicleShowroom(showroom, garage.dataset.assets + 'showroom/', selected, vehicleName.textContent || selected);
-          if (version !== loadVersion) {
-            next.dispose();
-            return;
-          }
-          viewer = next;
-          viewerVehicle = selected;
-        }
-        await refreshShowroom();
-      } catch {
-        if (version !== loadVersion) return;
-        closeShowroom();
-        showroomStatus.textContent = '3D preview unavailable. Showing the vehicle image.';
+        await action();
+      } catch (error) {
+        if (version === accountVersion) bayFeedback.textContent = error instanceof Error ? error.message : String(error);
       } finally {
-        if (version === loadVersion) showroomToggle.disabled = false;
+        if (version === accountVersion) {
+          bayBusy = false;
+          updateBayControls();
+        }
       }
     }
 
-    showroomToggle.addEventListener('click', () => {
-      if (use3d) closeShowroom();
-      else {
-        use3d = true;
-        void loadShowroom();
-      }
-    });
-    showroomReset.addEventListener('click', () => viewer?.reset());
-    showroom.addEventListener('webglcontextlost', event => {
-      event.preventDefault();
-      closeShowroom();
-      viewer?.dispose();
-      viewer = undefined;
-      showroomStatus.textContent = '3D preview unavailable. Showing the vehicle image.';
-    }, true);
-    type Setup = { vehicle: string; paint: string; wheels: string };
-    const saved = new Map<string, Setup>();
-    const vehicles: Record<string, { name: string; paints: Record<string, { name: string; image: string }> }> = catalog.vehicles;
-
-    function choices() { return [...form.querySelectorAll<HTMLInputElement>('input[type="radio"]')]; }
-
-    function showVehicle() {
-      const car = vehicles[vehicle.value];
-      if (!car) return;
-      const template = paints.querySelector('label')!.cloneNode(true) as HTMLLabelElement;
-      const setup = saved.get(vehicle.value);
-      paints.replaceChildren(...Object.entries(car.paints).map(([id, paint], index) => {
-        const label = template.cloneNode(true) as HTMLLabelElement;
-        const input = label.querySelector('input')!;
-        const source = garage.dataset.assets + paint.image;
-        input.value = id;
-        input.checked = setup?.paint && car.paints[setup.paint] ? setup.paint === id : index === 0;
-        input.dataset.image = source;
-        input.dataset.name = paint.name;
-        label.querySelector('img')!.src = source;
-        label.querySelector('.tile span')!.textContent = paint.name;
-        return label;
-      }));
-      for (const [index, wheel] of wheelOptions.entries()) {
-        wheel.checked = setup?.wheels ? setup.wheels === wheel.value : index === 0;
-      }
-      filterWheels();
-      vehicleName.textContent = car.name;
-
-      status.textContent = setup ? 'Saved setup loaded.' : 'Preview setup';
-      refresh();
-    }
     const linkParams = new URLSearchParams(location.hash.slice(1));
     let mode = linkParams.has('reset') ? 'reset_password' : linkParams.has('verify') ? 'verify' : 'login';
     let token = linkParams.get(mode === 'reset_password' ? 'reset' : 'verify');
     if (token) history.replaceState(null, '', location.pathname + location.search);
-
-    function refresh() {
-      for (const input of choices().filter(choice => choice.checked)) {
-        const image = garage.querySelector<HTMLImageElement>('[data-preview="' + input.name + '"]')!;
-        const caption = garage.querySelector('[data-label="' + input.name + '"]')!;
-        image.src = input.dataset.image!;
-        image.alt = input.name === 'paint' ? vehicleName.textContent + ' in ' + input.dataset.name : input.dataset.name!;
-        caption.textContent = input.dataset.name!;
-      }
-      void refreshShowroom();
-    }
 
     async function request(body?: Record<string, FormDataEntryValue | null>) {
       const response = await fetch(garage.dataset.api!, body ? {
@@ -315,15 +271,154 @@ const wheels = Object.entries(catalog.wheels);
       return result;
     }
 
+    const title = (id: string) => id.replace(/[_-]+/g, ' ').replace(/\b[a-z]/g, first => first.toUpperCase());
+
+    function selectBay(slot: number | null, smooth = true) {
+      selectedBay = slot;
+      editReference = undefined;
+      form.hidden = true;
+      bayFeedback.textContent = '';
+      updateBayControls();
+      bayViewer?.focus(slot, smooth);
+      overview.hidden = slot === null;
+      for (const button of favoriteList.querySelectorAll<HTMLButtonElement>('[data-bay-slot]')) {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.baySlot) === slot));
+      }
+    }
+
+    function favoriteCard(slot: number, favorite?: GarageFavorite) {
+      const article = document.createElement('article');
+      const heading = document.createElement('h3');
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'bay-select';
+      card.dataset.baySlot = String(slot);
+      card.setAttribute('aria-pressed', String(selectedBay === slot));
+      card.addEventListener('click', () => {
+        selectBay(slot);
+        if (!favorite && favoritesSignedIn && favoritesLoaded) bayEdit.click();
+      });
+      const label = document.createElement('span');
+      label.textContent = 'Bay ' + (slot + 1);
+      const car = favorite && vehicles[favorite.vehicle];
+      const name = document.createElement('strong');
+      name.textContent = favorite ? (car?.name ?? title(favorite.vehicle)) : 'Empty';
+      card.append(label, name);
+      heading.append(card);
+      article.append(heading);
+      if (!favorite) {
+        return article;
+      }
+      const specs = document.createElement('dl');
+      const paint = favorite.paintName || car?.paints[favorite.paint]?.name ||
+        (favorite.paint.startsWith('paintshop_') ? 'Paintshop ' + favorite.paint.slice(10, 16).toUpperCase() : title(favorite.paint));
+      const wheels = (catalog.wheels as Record<string, string>)[favorite.wheels] || title(favorite.wheels);
+      for (const [label, value] of [['Paint', paint], ['Wheels', wheels], ['Driver', title(favorite.head)], ['License plate', title(favorite.plate)]]) {
+        const term = document.createElement('dt');
+        const detail = document.createElement('dd');
+        term.textContent = label;
+        detail.textContent = value;
+        specs.append(term, detail);
+      }
+      const note = document.createElement('p');
+      note.dataset.bayNote = String(slot);
+      note.hidden = true;
+      article.append(specs);
+      if (favorite.readyForGame) {
+        const ready = document.createElement('p');
+        ready.className = 'bay-ready';
+        ready.textContent = 'Ready in Tryout';
+        article.append(ready);
+      }
+      article.append(note);
+      return article;
+    }
+
+    function renderFavoriteCards() {
+      const bySlot = new Map(favoriteRows.map(row => [row.slot, row]));
+      favoriteList.replaceChildren(...Array.from({ length: 4 }, (_, slot) => favoriteCard(slot, bySlot.get(slot))));
+    }
+
+    async function renderGarageBays() {
+      if (garageRoom.hidden && !bayViewer) return;
+      if (!bayLoad) {
+        bayStatus.textContent = 'Loading 3D garage…';
+        bayLoad = import('../scripts/garageBay').then(({ openGarageBay }) => {
+          bayViewer = openGarageBay(bayContainer, garage.dataset.assets + 'showroom/', garage.dataset.api!, selectBay);
+          bayViewer.setVisible(!garageRoom.hidden);
+          bayViewer.focus(selectedBay, false);
+          return bayViewer;
+        }).catch(() => {
+          bayContainer.hidden = true;
+          bayStatus.textContent = '3D preview unavailable. Your favorites are listed below.';
+          return undefined;
+        });
+      }
+      const viewer = await bayLoad;
+      if (!viewer || displayedRows === favoriteRows) return;
+      const revision = ++bayRevision;
+      displayedRows = favoriteRows;
+      bayStatus.textContent = favoriteRows.length ? 'Parking favorite vehicles…' : '';
+      const notes = await viewer.setFavorites(favoriteRows);
+      if (revision !== bayRevision) return;
+      for (const { slot, message } of notes) {
+        const note = favoriteList.querySelector<HTMLElement>('[data-bay-note="' + slot + '"]');
+        if (note) {
+          note.textContent = message;
+          note.hidden = !message;
+        }
+      }
+      bayStatus.textContent = '';
+    }
+
+    async function refreshFavorites() {
+      if (!favoritesSignedIn || garageRoom.hidden) return;
+      const revision = ++favoritesRequest;
+      favoriteStatus.textContent = 'Loading game favorites…';
+      refreshFavoritesButton.disabled = true;
+      try {
+        const result = await request({ action: 'favorites_list' });
+        if (revision !== favoritesRequest) return;
+        favoriteRows = result.favorites as GarageFavorite[];
+        favoritesLoaded = true;
+        renderFavoriteCards();
+        updateBayControls();
+        void renderGarageBays();
+        favoriteStatus.textContent = favoriteRows.length ? '' : 'Choose a bay to add your first vehicle.';
+      } catch (error) {
+        if (revision === favoritesRequest) favoriteStatus.textContent = String(error instanceof Error ? error.message : error);
+      } finally {
+        if (revision === favoritesRequest) refreshFavoritesButton.disabled = false;
+      }
+    }
+    refreshFavoritesButton.addEventListener('click', () => { void refreshFavorites(); });
+    overview.addEventListener('click', () => selectBay(null));
+    favoritesSignIn.addEventListener('click', openProfile);
+    renderFavoriteCards();
+
     async function showAccount(signedIn: boolean) {
       profile.hidden = signedIn;
       profileLink.hidden = signedIn;
       account.hidden = signedIn;
       logout.hidden = !signedIn;
-      save.disabled = !signedIn;
       devices.hidden = !signedIn;
+      if (signedIn !== favoritesSignedIn) accountVersion++;
+      favoritesSignedIn = signedIn;
+      favoritesSignIn.hidden = signedIn;
+      refreshFavoritesButton.hidden = !signedIn;
+      paintshop.setSignedIn(signedIn);
+      gallery.setSignedIn(signedIn);
       if (!signedIn) devices.removeAttribute('open');
       if (!signedIn) {
+        favoritesRequest++;
+        bayBusy = false;
+        favoritesLoaded = false;
+        favoriteRows = [];
+        selectBay(null);
+        renderFavoriteCards();
+        void renderGarageBays();
+        favoriteStatus.textContent = 'Sign in to save vehicles and sync with Tryout.';
+        refreshFavoritesButton.disabled = false;
         link.reset();
         deviceStatus.textContent = 'Enter the code shown by your copy of Q3Rally.';
       }
@@ -339,15 +434,46 @@ const wheels = Object.entries(catalog.wheels);
       for (const button of actions) {
         button.hidden = mode === 'login' ? !['login', 'register'].includes(button.value) : button.value !== mode;
       }
-      if (signedIn) {
-        const { setups } = await request({ action: 'garage_list' });
-        saved.clear();
-        for (const setup of setups as Setup[]) saved.set(setup.vehicle, setup);
-        showVehicle();
+      if (signedIn) void refreshFavorites();
+    }
+
+    function openProfile() {
+      profile.open = true;
+      profile.scrollIntoView({ block: 'center' });
+      (email.disabled ? password : email).focus({ preventScroll: true });
+    }
+
+    profileLink.addEventListener('click', openProfile);
+
+    function showRoom(scroll: boolean) {
+      const hash = location.hash;
+      const room = hash === '#paintshop' || hash === '#paint-gallery' ? hash : '#garage-room';
+      garageRoom.hidden = room !== '#garage-room';
+      paintshop.setVisible(room === '#paintshop');
+      gallery.setVisible(room === '#paint-gallery');
+      for (const link of roomLinks) {
+        if (link.hash === room) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      if (scroll && !jumpToBay) roomNav.scrollIntoView({ block: 'start' });
+      bayViewer?.setVisible(!garageRoom.hidden);
+      if (!garageRoom.hidden) {
+        if (jumpToBay) {
+          jumpToBay = false;
+          bayHeading.focus({ preventScroll: true });
+          favorites.scrollIntoView({ block: 'start' });
+        }
+        void renderGarageBays();
+        if (!favoritesLoaded) void refreshFavorites();
       }
     }
 
-    profileLink.addEventListener('click', () => { profile.open = true; });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#web-profile') openProfile();
+      else showRoom(true);
+    });
+    showRoom(location.hash === '#paintshop' || location.hash === '#paint-gallery');
+    if (location.hash === '#web-profile') openProfile();
 
     forgot.addEventListener('click', () => {
       mode = mode === 'request_reset' ? 'login' : 'request_reset';
@@ -380,10 +506,6 @@ const wheels = Object.entries(catalog.wheels);
     logout.addEventListener('click', async () => {
       try {
         await request({ action: 'logout' });
-        saved.clear();
-        closeShowroom();
-        form.reset();
-        showVehicle();
         await showAccount(false);
         accountStatus.textContent = 'Signed out.';
       } catch (error) {
@@ -416,31 +538,57 @@ const wheels = Object.entries(catalog.wheels);
       }
     });
 
-    form.addEventListener('change', event => {
-      if (event.target === vehicle) {
-        showVehicle();
-        if (use3d) void loadShowroom();
-      }
-      else {
-        filterWheels();
-        refresh();
-        status.textContent = 'Preview setup';
-      }
+    bayEdit.addEventListener('click', () => {
+      if (!favoritesSignedIn) return openProfile();
+      if (selectedBay === null) return;
+      const current = bayFavorite(selectedBay);
+      editReference = bayReference(selectedBay, current);
+      vehicle.value = current && vehicles[current.vehicle] ? current.vehicle : 'alpine';
+      configureOptions(current?.vehicle === vehicle.value ? current : undefined);
+      save.textContent = 'Save to Bay ' + (selectedBay + 1);
+      form.hidden = false;
+      vehicle.focus();
     });
-    form.addEventListener('submit', async event => {
+    form.querySelector('[data-bay-cancel]')!.addEventListener('click', () => {
+      form.hidden = true;
+      bayEdit.focus();
+    });
+    vehicle.addEventListener('change', () => {
+      const current = bayFavorite(selectedBay);
+      configureOptions(current?.vehicle === vehicle.value ? current : undefined);
+    });
+    form.addEventListener('submit', event => {
       event.preventDefault();
-      save.disabled = true;
-      try {
-        const fields = Object.fromEntries(new FormData(form));
-        const { setup } = await request({ ...fields, action: 'garage' });
-        const id = String(fields.vehicle);
-        saved.set(id, { vehicle: id, ...setup });
-        if (vehicle.value === id) status.textContent = 'Setup saved to your web profile.';
-      } catch (error) {
-        status.textContent = String(error instanceof Error ? error.message : error);
-      } finally {
-        save.disabled = logout.hidden;
-      }
+      if (selectedBay === null || !editReference) return;
+      const slot = selectedBay;
+      const version = accountVersion;
+      const body = { action: 'favorite_save', ...editReference, vehicle: vehicle.value, paint: paint.value, wheels: wheels.value };
+      void runBayAction(async () => {
+        const { favorites } = await request(body);
+        if (version === accountVersion) receiveBays(slot, favorites);
+      });
+    });
+    bayUse.addEventListener('click', () => {
+      if (selectedBay === null) return;
+      const slot = selectedBay;
+      const version = accountVersion;
+      void runBayAction(async () => {
+        const { favorites } = await request({ action: 'favorite_apply', ...bayReference(slot, bayFavorite(slot)) });
+        if (version === accountVersion) receiveBays(slot, favorites, false);
+      });
+    });
+    bayPaintshop.addEventListener('click', () => {
+      const current = bayFavorite(selectedBay);
+      if (!current) return;
+      const version = accountVersion;
+      void runBayAction(async () => {
+        const { design } = current.paint.startsWith('paintshop_')
+          ? await request({ action: 'favorite_design', ...bayReference(current.slot, current) })
+          : { design: undefined };
+        if (version !== accountVersion || selectedBay !== current.slot || garageRoom.hidden) return;
+        paintshop.editFavorite(current, design);
+        location.hash = '#paintshop';
+      });
     });
 
     if (token) {
@@ -488,95 +636,51 @@ const wheels = Object.entries(catalog.wheels);
   .garage-topbar i { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--orange); }
   .preview-status { color: var(--orange); text-align: right; }
   .garage-surface { background: var(--black) var(--stripe); }
-  .header-actions { flex-shrink: 0; }
-  .header-actions a { display: inline-block; border: 1px solid #444; padding: .65rem .9rem; color: var(--white); }
+  .header-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
   .garage-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
-  .eyebrow { margin: 0; color: var(--accent); font: 400 .75rem/1.4 'Share Tech Mono', monospace; letter-spacing: .16em; }
+  .room-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin: 1.25rem 0 1rem;
+    border: 1px solid var(--line);
+    background: var(--line);
+    scroll-margin-top: calc(60px + .65rem);
+  }
+  .room-nav a {
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    padding: .55rem;
+    border-bottom: 2px solid transparent;
+    background: #141414;
+    color: #bfbfbd;
+    font: 800 clamp(1rem, 2.2vw, 1.28rem)/1.1 'Barlow Condensed', sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .035em;
+  }
+  .room-nav a:hover { background: #1d1b19; color: #fff; }
+  .room-nav a[aria-current] {
+    border-bottom-color: var(--accent);
+    background: #271a14;
+    color: #fff;
+  }
+  .room-nav a:focus-visible { z-index: 1; outline: 2px solid var(--accent); outline-offset: -2px; }
   h1, h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; line-height: .95; margin: .45rem 0; text-transform: uppercase; }
   h1 { font-size: clamp(2.4rem, 7vw, 5.5rem); text-transform: uppercase; }
   h1 em { color: var(--accent); }
   h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
-  .intro, [role="status"] { color: var(--muted); }
-  .garage-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
-  .preview, [data-setup], details { border: 1px solid var(--line); background: var(--panel); }
-  .preview, [data-setup] { position: relative; }
-  .preview::after, [data-setup]::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--accent), var(--accent)) top left / 10px 2px,
-      linear-gradient(var(--accent), var(--accent)) top left / 2px 10px,
-      linear-gradient(var(--accent), var(--accent)) top right / 10px 2px,
-      linear-gradient(var(--accent), var(--accent)) top right / 2px 10px,
-      linear-gradient(var(--accent), var(--accent)) bottom left / 10px 2px,
-      linear-gradient(var(--accent), var(--accent)) bottom left / 2px 10px,
-      linear-gradient(var(--accent), var(--accent)) bottom right / 10px 2px,
-      linear-gradient(var(--accent), var(--accent)) bottom right / 2px 10px;
-    background-repeat: no-repeat;
-  }
-  .preview {
-    position: relative;
-    display: grid;
-    align-content: center;
-    overflow: hidden;
-    isolation: isolate;
-    min-height: 23rem;
-    background: radial-gradient(ellipse at 50% 45%, #38312d, #161616 65%);
-    padding: 1.25rem;
-  }
-  .preview::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: repeating-linear-gradient(130deg, transparent 0 17px, #ffffff08 17px 18px);
-    mask-image: linear-gradient(to bottom, #000, transparent 75%);
-  }
-  .preview-heading { position: absolute; top: 1.25rem; left: 1.25rem; }
-  figure { margin: 0; }
-  figure img { display: block; object-fit: contain; width: 100%; }
-  .car { margin: 2rem auto 1.5rem; width: min(100%, 26rem); }
-  .car img { height: clamp(13rem, 30vw, 24rem); filter: drop-shadow(0 1.5rem 1.4rem #0009); }
-  .car img.showroom-inactive { visibility: hidden; }
-  .showroom-3d { position: absolute; inset: 3.5rem 0 2.75rem; }
-  .showroom-3d :global(canvas) { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
-  .showroom-3d :global(canvas:active) { cursor: grabbing; }
-  .showroom-actions { position: absolute; top: 1rem; right: 1rem; max-width: 55%; text-align: right; pointer-events: none; }
-  .showroom-actions button { pointer-events: auto; }
-  .showroom-actions [role="status"] { font-size: .72rem; }
-  .car figcaption { position: absolute; bottom: 1.25rem; left: 1.25rem; }
-  .wheel { position: absolute; right: 1.25rem; bottom: 1rem; text-align: center; }
-  .wheel img { height: 3.5rem; }
-  figcaption { color: var(--muted); font-size: .8rem; }
-  [data-setup], [data-account], [data-link-device] { padding: 1.25rem; }
-  [data-setup] h2 { margin-bottom: 1.5rem; }
+  [role="status"] { color: var(--muted); }
+  details { border: 1px solid var(--line); background: var(--panel); }
+  [data-account], [data-link-device] { padding: 1.25rem; }
   fieldset { border: 0; min-width: 0; margin: 0 0 1.15rem; padding: 0; }
   legend { font-weight: 700; margin-bottom: .55rem; }
-  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr)); gap: .45rem; }
-  .choices label { position: relative; cursor: pointer; }
-  .choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .tile {
-    display: grid;
-    place-items: center;
-    align-content: start;
-    height: 100%;
-    gap: .25rem;
-    padding: .45rem .2rem;
-    border: 1px solid var(--line);
-    background: #202020;
-    text-align: center;
-    font-size: .75rem;
-  }
-  .tile img { width: 100%; height: 2.8rem; object-fit: contain; }
-  .choices label:hover .tile { background: #292929; }
-  .choices input:checked + .tile { border-color: var(--accent); background: #322119; box-shadow: inset 0 -2px var(--accent); }
-  .choices input:focus-visible + .tile, button:focus-visible, summary:focus-visible, input:focus-visible {
+  button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
     outline: 2px solid white;
     outline-offset: 2px;
   }
-  button, .header-actions a {
+  button {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800;
     letter-spacing: .08em;
@@ -594,23 +698,60 @@ const wheels = Object.entries(catalog.wheels);
     background: #202020;
     color: #eee;
   }
-  [data-setup] > button { width: 100%; }
   [hidden] { display: none !important; }
   button:disabled { opacity: .5; cursor: default; }
   [data-account], details { margin-top: 1rem; }
   [data-account] label, [data-link-device] label { display: grid; gap: .25rem; margin-bottom: .6rem; max-width: 23rem; }
-  .vehicle-picker { display: grid; gap: .3rem; margin-bottom: 1.15rem; font-weight: 700; }
-  .wheel-filter { display: grid; gap: .25rem; font-size: .8rem; }
-  [data-wheel-count] { margin: .3rem 0; color: var(--muted); font-size: .75rem; }
-  .wheel-choices { grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); max-height: 11rem; overflow-y: auto; padding: 3px; }
-  [data-paints] { grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); }
   input:not([type="radio"]), select { padding: .5rem; border: 1px solid var(--line); background: #111; color: white; font: inherit; }
   [data-account-status] { padding: 0 1.25rem .85rem; }
+  .favorites { scroll-margin-top: calc(60px + .65rem); display: grid; gap: .75rem; margin-bottom: 1rem; padding: 1.25rem; border: 1px solid var(--line); background: var(--panel); }
+  .favorites-heading { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+  .favorites-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .bay-controls { padding: 1rem; border: 1px solid #6b3d25; background: #141414; }
+  .bay-heading { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; }
+  [data-bay-sync] { margin: .65rem 0 0; color: #ffbc9b; font-size: .88rem; }
+  .bay-heading h3 { margin: 0; font: 800 1.35rem 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+  [data-bay-form] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin-top: 1rem; }
+  [data-bay-form] label { display: grid; gap: .25rem; min-width: 0; }
+  [data-bay-form] select { width: 100%; }
+  [data-bay-form] .favorites-actions { grid-column: 1 / -1; }
+  .favorites-showroom { height: clamp(17rem, 34vw, 35rem); background: #151719; border: 1px solid var(--line); }
+  .favorites-showroom :global(canvas) { display: block; width: 100%; height: 100%; cursor: grab; }
+  .favorites-showroom :global(canvas:active) { cursor: grabbing; }
+  [data-favorites-status]:empty, [data-bay-status]:empty, [data-bay-feedback]:empty { display: none; }
+  .favorite-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .favorite-list :global(article) { padding: .8rem 1rem; border: 1px solid var(--line); background: #111; }
+  .favorite-list :global(h3) { margin: 0 0 .55rem; }
+  .favorite-list :global(p) { color: var(--muted); }
+  .favorite-list :global(.bay-select) {
+    display: grid;
+    gap: .15rem;
+    width: 100%;
+    padding: .45rem .55rem;
+    border: 1px solid #444;
+    background: #181818;
+    color: #fff;
+    text-align: left;
+  }
+  .favorite-list :global(.bay-select[aria-pressed='true']) { border-color: var(--accent); background: #372016; }
+  .favorite-list :global(.bay-select span) { color: #f3a880; font-size: .73rem; }
+  .favorite-list :global(.bay-select strong) { overflow-wrap: anywhere; }
+  .favorite-list :global(.bay-ready) { margin: .55rem 0 0; color: #ffbc9b; font-size: .78rem; }
+  .favorite-list :global([data-bay-note]) { font-size: .8rem; margin-top: .55rem; }
+  .favorite-list :global(dl) { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; margin: 0; }
+  .favorite-list :global(dt) { color: #aaa; }
+  .favorite-list :global(dd) { margin: 0; overflow-wrap: anywhere; }
   summary { padding: .85rem 1.25rem; cursor: pointer; font-weight: 700; }
   [role="status"] { margin: .65rem 0 0; font-size: .875rem; }
+  @media (max-width: 70rem) {
+    .favorite-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 48rem) {
-    .garage-grid { grid-template-columns: 1fr; }
     .garage-header { flex-wrap: wrap; }
-    .preview { min-height: 19rem; }
+    .favorites { padding: .9rem; }
+    .favorites-showroom { height: clamp(12rem, 48vw, 17rem); }
+  }
+  @media (max-width: 32rem) {
+    .favorite-list { grid-template-columns: 1fr; }
   }
 </style>

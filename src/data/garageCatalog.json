@@ -53,6 +53,32 @@
         }
       }
     },
+    "bountyhunter": {
+      "name": "Bountyhunter",
+      "unlockRank": "Street Newbie",
+      "paints": {
+        "desert": {
+          "name": "Desert",
+          "image": "vehicles/bountyhunter/desert.png"
+        },
+        "ghost": {
+          "name": "Ghost",
+          "image": "vehicles/bountyhunter/ghost.png"
+        },
+        "highway": {
+          "name": "Highway",
+          "image": "vehicles/bountyhunter/highway.png"
+        },
+        "redline": {
+          "name": "Redline",
+          "image": "vehicles/bountyhunter/redline.png"
+        },
+        "sheriff": {
+          "name": "Sheriff",
+          "image": "vehicles/bountyhunter/sheriff.png"
+        }
+      }
+    },
     "camaro": {
       "name": "Camaro",
       "paints": {
@@ -103,6 +129,97 @@
         "yellow": {
           "name": "Yellow",
           "image": "vehicles/camaro/yellow.png"
+        }
+      }
+    },
+    "cobra": {
+      "name": "Cobra",
+      "paints": {
+        "blue": {
+          "name": "Blue",
+          "image": "vehicles/cobra/blue.png"
+        },
+        "green": {
+          "name": "Green",
+          "image": "vehicles/cobra/green.png"
+        },
+        "rally01": {
+          "name": "Rally 01",
+          "image": "vehicles/cobra/rally01.png"
+        },
+        "rally07": {
+          "name": "Rally 07",
+          "image": "vehicles/cobra/rally07.png"
+        },
+        "rally13": {
+          "name": "Rally 13",
+          "image": "vehicles/cobra/rally13.png"
+        },
+        "rally27": {
+          "name": "Rally 27",
+          "image": "vehicles/cobra/rally27.png"
+        },
+        "rally44": {
+          "name": "Rally 44",
+          "image": "vehicles/cobra/rally44.png"
+        },
+        "rally88": {
+          "name": "Rally 88",
+          "image": "vehicles/cobra/rally88.png"
+        },
+        "red": {
+          "name": "Red",
+          "image": "vehicles/cobra/red.png"
+        },
+        "yellow": {
+          "name": "Yellow",
+          "image": "vehicles/cobra/yellow.png"
+        }
+      }
+    },
+    "cutlass": {
+      "name": "Cutlass",
+      "unlockRank": "Track Learner",
+      "paints": {
+        "blue": {
+          "name": "Blue",
+          "image": "vehicles/cutlass/blue.png"
+        },
+        "green": {
+          "name": "Green",
+          "image": "vehicles/cutlass/green.png"
+        },
+        "rally01": {
+          "name": "Rally 01",
+          "image": "vehicles/cutlass/rally01.png"
+        },
+        "rally07": {
+          "name": "Rally 07",
+          "image": "vehicles/cutlass/rally07.png"
+        },
+        "rally13": {
+          "name": "Rally 13",
+          "image": "vehicles/cutlass/rally13.png"
+        },
+        "rally27": {
+          "name": "Rally 27",
+          "image": "vehicles/cutlass/rally27.png"
+        },
+        "rally44": {
+          "name": "Rally 44",
+          "image": "vehicles/cutlass/rally44.png"
+        },
+        "rally88": {
+          "name": "Rally 88",
+          "image": "vehicles/cutlass/rally88.png"
+        },
+        "red": {
+          "name": "Red",
+          "image": "vehicles/cutlass/red.png"
+        },
+        "yellow": {
+          "name": "Yellow",
+          "image": "vehicles/cutlass/yellow.png"
         }
       }
     },
@@ -258,6 +375,98 @@
         "yellow": {
           "name": "Yellow",
           "image": "vehicles/gremlin/yellow.png"
+        }
+      }
+    },
+    "gt500": {
+      "name": "GT500",
+      "unlockRank": "Track Dominator",
+      "paints": {
+        "blue": {
+          "name": "Blue",
+          "image": "vehicles/gt500/blue.png"
+        },
+        "green": {
+          "name": "Green",
+          "image": "vehicles/gt500/green.png"
+        },
+        "rally01": {
+          "name": "Rally 01",
+          "image": "vehicles/gt500/rally01.png"
+        },
+        "rally07": {
+          "name": "Rally 07",
+          "image": "vehicles/gt500/rally07.png"
+        },
+        "rally13": {
+          "name": "Rally 13",
+          "image": "vehicles/gt500/rally13.png"
+        },
+        "rally27": {
+          "name": "Rally 27",
+          "image": "vehicles/gt500/rally27.png"
+        },
+        "rally44": {
+          "name": "Rally 44",
+          "image": "vehicles/gt500/rally44.png"
+        },
+        "rally88": {
+          "name": "Rally 88",
+          "image": "vehicles/gt500/rally88.png"
+        },
+        "red": {
+          "name": "Red",
+          "image": "vehicles/gt500/red.png"
+        },
+        "yellow": {
+          "name": "Yellow",
+          "image": "vehicles/gt500/yellow.png"
+        }
+      }
+    },
+    "gtr": {
+      "name": "GT-R",
+      "unlockRank": "Grand Champion",
+      "paints": {
+        "blue": {
+          "name": "Blue",
+          "image": "vehicles/gtr/blue.png"
+        },
+        "green": {
+          "name": "Green",
+          "image": "vehicles/gtr/green.png"
+        },
+        "rally01": {
+          "name": "Rally 01",
+          "image": "vehicles/gtr/rally01.png"
+        },
+        "rally07": {
+          "name": "Rally 07",
+          "image": "vehicles/gtr/rally07.png"
+        },
+        "rally13": {
+          "name": "Rally 13",
+          "image": "vehicles/gtr/rally13.png"
+        },
+        "rally27": {
+          "name": "Rally 27",
+          "image": "vehicles/gtr/rally27.png"
+        },
+        "rally44": {
+          "name": "Rally 44",
+          "image": "vehicles/gtr/rally44.png"
+        },
+        "rally88": {
+          "name": "Rally 88",
+          "image": "vehicles/gtr/rally88.png"
+        },
+        "red": {
+          "name": "Red",
+          "image": "vehicles/gtr/red.png"
+        },
+        "yellow": {
+          "name": "Yellow",
+          "image": "vehicles/gtr/yellow.png"
         }
       }
     },
@@ -472,6 +681,52 @@
         }
       }
     },
+    "mustang": {
+      "name": "Mustang",
+      "unlockRank": "Pro Racer",
+      "paints": {
+        "blue": {
+          "name": "Blue",
+          "image": "vehicles/mustang/blue.png"
+        },
+        "green": {
+          "name": "Green",
+          "image": "vehicles/mustang/green.png"
+        },
+        "rally01": {
+          "name": "Rally 01",
+          "image": "vehicles/mustang/rally01.png"
+        },
+        "rally07": {
+          "name": "Rally 07",
+          "image": "vehicles/mustang/rally07.png"
+        },
+        "rally13": {
+          "name": "Rally 13",
+          "image": "vehicles/mustang/rally13.png"
+        },
+        "rally27": {
+          "name": "Rally 27",
+          "image": "vehicles/mustang/rally27.png"
+        },
+        "rally44": {
+          "name": "Rally 44",
+          "image": "vehicles/mustang/rally44.png"
+        },
+        "rally88": {
+          "name": "Rally 88",
+          "image": "vehicles/mustang/rally88.png"
+        },
+        "red": {
+          "name": "Red",
+          "image": "vehicles/mustang/red.png"
+        },
+        "yellow": {
+          "name": "Yellow",
+          "image": "vehicles/mustang/yellow.png"
+        }
+      }
+    },
     "raptor": {
       "name": "Raptor",
       "paints": {
@@ -598,6 +853,52 @@
         }
       }
     },
+    "ridgeback": {
+      "name": "Ridgeback",
+      "unlockRank": "Street Racer",
+      "paints": {
+        "blue": {
+          "name": "Blue",
+          "image": "vehicles/ridgeback/blue.png"
+        },
+        "green": {
+          "name": "Green",
+          "image": "vehicles/ridgeback/green.png"
+        },
+        "rally01": {
+          "name": "Rally 01",
+          "image": "vehicles/ridgeback/rally01.png"
+        },
+        "rally07": {
+          "name": "Rally 07",
+          "image": "vehicles/ridgeback/rally07.png"
+        },
+        "rally13": {
+          "name": "Rally 13",
+          "image": "vehicles/ridgeback/rally13.png"
+        },
+        "rally27": {
+          "name": "Rally 27",
+          "image": "vehicles/ridgeback/rally27.png"
+        },
+        "rally44": {
+          "name": "Rally 44",
+          "image": "vehicles/ridgeback/rally44.png"
+        },
+        "rally88": {
+          "name": "Rally 88",
+          "image": "vehicles/ridgeback/rally88.png"
+        },
+        "red": {
+          "name": "Red",
+          "image": "vehicles/ridgeback/red.png"
+        },
+        "yellow": {
+          "name": "Yellow",
+          "image": "vehicles/ridgeback/yellow.png"
+        }
+      }
+    },
     "roadster": {
       "name": "Roadster",
       "paints": {
@@ -713,6 +1014,52 @@
         "yellow": {
           "name": "Yellow",
           "image": "vehicles/sidepipe/yellow.png"
+        }
+      }
+    },
+    "skyline": {
+      "name": "Skyline",
+      "unlockRank": "Racing Legend",
+      "paints": {
+        "blue": {
+          "name": "Blue",
+          "image": "vehicles/skyline/blue.png"
+        },
+        "green": {
+          "name": "Green",
+          "image": "vehicles/skyline/green.png"
+        },
+        "rally01": {
+          "name": "Rally 01",
+          "image": "vehicles/skyline/rally01.png"
+        },
+        "rally07": {
+          "name": "Rally 07",
+          "image": "vehicles/skyline/rally07.png"
+        },
+        "rally13": {
+          "name": "Rally 13",
+          "image": "vehicles/skyline/rally13.png"
+        },
+        "rally27": {
+          "name": "Rally 27",
+          "image": "vehicles/skyline/rally27.png"
+        },
+        "rally44": {
+          "name": "Rally 44",
+          "image": "vehicles/skyline/rally44.png"
+        },
+        "rally88": {
+          "name": "Rally 88",
+          "image": "vehicles/skyline/rally88.png"
+        },
+        "red": {
+          "name": "Red",
+          "image": "vehicles/skyline/red.png"
+        },
+        "yellow": {
+          "name": "Yellow",
+          "image": "vehicles/skyline/yellow.png"
         }
       }
     },

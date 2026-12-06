@@ -1,0 +1,254 @@
+---
+import catalog from '../data/garageCatalog.json';
+import templates from '../data/paintshopVehicles.json';
+import stickerSet from '../data/paintshopStickers.json';
+
+const stickerSliders = [
+  { field: 'x', label: 'Horizontal offset', min: -100, max: 100, value: 0, unit: '' },
+  { field: 'y', label: 'Vertical offset', min: -100, max: 100, value: 0, unit: '' },
+  { field: 'scale', label: 'Size', min: 10, max: 100, value: 65, unit: '%' },
+  { field: 'rotation', label: 'Rotation', min: -180, max: 180, value: 0, unit: '°' },
+];
+---
+<section id="paintshop" class="paintshop-room" data-paintshop aria-label="Paintshop" hidden>
+  <div class="paintshop-grid">
+    <div class="paintshop-preview">
+      <div class="preview-tools" hidden data-preview-tools>
+        <div class="mouse-gestures">
+          <span><strong>Left drag</strong> Orbit</span>
+          <span><strong>Right drag</strong> Place sticker</span>
+        </div>
+        <button type="button" class="secondary touch-placement" data-touch-placement aria-pressed="false" disabled>Place sticker by touch</button>
+        <button type="button" class="secondary reset-view" data-reset-paint-view>Reset view</button>
+      </div>
+      <div data-paintshop-showroom hidden></div>
+      <canvas data-paintshop-texture width="512" height="512" aria-label="Vehicle paint texture"></canvas>
+      <p data-preview-status role="status">Loading vehicle preview…</p>
+    </div>
+    <form data-paintshop-form>
+      <div class="paintshop-bay" data-paintshop-bay hidden>
+        <strong data-paintshop-bay-name></strong>
+        <button type="button" class="secondary" data-paintshop-back>Back to garage</button>
+      </div>
+      <label>Vehicle
+        <select name="vehicle" aria-describedby="paintshop-unlock">
+          {Object.entries(catalog.vehicles).filter(([id]) => Object.hasOwn(templates, id)).map(([id, car]) =>
+            <option value={id}>{car.name}{'unlockRank' in car ? ' · Locked' : ''}</option>)}
+        </select>
+      </label>
+      <p id="paintshop-unlock" data-paintshop-unlock role="status" hidden></p>
+      <label data-my-designs hidden>
+        My designs
+        <select name="id"><option value="">New design</option></select>
+      </label>
+      <label>Design name
+        <input name="name" maxlength="48" placeholder="e.g. Night Rally" required />
+      </label>
+      <details class="paint-tool" name="paintshop-tool">
+        <summary>Paint color</summary>
+        <div class="tool-fields">
+          <label>Body color
+            <input name="baseColor" type="color" value="#eb531b" />
+          </label>
+          <div class="roof-options" data-roof-options hidden>
+            <label class="paint-toggle">
+              <input name="customRoof" type="checkbox" />
+              <span data-roof-label>Custom roof color</span>
+            </label>
+            <input name="roofColor" type="color" value="#24252a" aria-label="Roof color" disabled />
+          </div>
+        </div>
+      </details>
+      <details class="paint-tool" name="paintshop-tool">
+        <summary>Racing stripes</summary>
+        <div class="tool-fields">
+          <label class="paint-toggle">
+            <input name="showStripes" type="checkbox" checked />
+            Show stripes
+          </label>
+          <div class="stripe-options">
+            <label>Stripe pattern
+              <select name="stripePattern">
+                <option value="single">Single</option>
+                <option value="twin" selected>Twin</option>
+              </select>
+            </label>
+            <label>Stripe color
+              <input name="stripeColor" type="color" value="#f4eee3" />
+            </label>
+          </div>
+        </div>
+      </details>
+      <details class="paint-tool" name="paintshop-tool">
+        <summary>Race number</summary>
+        <div class="tool-fields">
+          <label>Number
+            <input name="raceNumber" inputmode="numeric" pattern="[0-9]{0,3}" maxlength="3" placeholder="Optional" />
+          </label>
+          <label>Position
+            <select name="numberPosition"></select>
+          </label>
+        </div>
+      </details>
+      <details class="paint-tool" name="paintshop-tool" data-sticker-editor>
+        <summary>Stickers</summary>
+        <div class="tool-fields">
+          <label>Category
+            <select data-sticker-category>{stickerSet.categories.map(category => <option>{category}</option>)}</select>
+          </label>
+          <div class="sticker-picker">
+            <label>Motif <select data-sticker-motif></select></label>
+            <img data-sticker-sample alt="" width="44" height="44" />
+          </div>
+          <button type="button" class="secondary" data-sticker-add>Add sticker</button>
+          <div class="sticker-stack">
+            <p data-sticker-count aria-live="polite">0 / 8 stickers</p>
+            <ol class="sticker-layers" data-sticker-layers aria-label="Sticker layers"></ol>
+            <template data-sticker-layer-template>
+              <li>
+                <button type="button" class="secondary sticker-layer" aria-pressed="false" data-sticker-select>
+                  <img alt="" width="30" height="30" />
+                  <span></span>
+                </button>
+                <button type="button" class="secondary sticker-remove" data-sticker-remove>Remove</button>
+              </li>
+            </template>
+          </div>
+          <div class="sticker-fields" data-sticker-selection hidden>
+            <label>Surface <select data-sticker-surface></select></label>
+            <button type="button" class="secondary" data-sticker-copy disabled>Copy to other side</button>
+            <div class="sticker-sliders">
+              {stickerSliders.map(({ field, label, min, max, value, unit }) => (
+                <div class="sticker-slider">
+                  <label for={'sticker-' + field}>{label}</label>
+                  <output for={'sticker-' + field} data-unit={unit} aria-hidden="true">{value}{unit}</output>
+                  <input id={'sticker-' + field} type="range" min={min} max={max} step="1" value={value}
+                    data-sticker-transform={field} />
+                </div>
+              ))}
+            </div>
+            <button type="button" class="secondary sticker-reset" data-sticker-reset>Reset sliders</button>
+            <label data-sticker-tint>Sticker color <input data-sticker-color type="color" value="#ffffff" /></label>
+          </div>
+          <p role="status" data-sticker-status></p>
+        </div>
+      </details>
+      <div class="paintshop-actions">
+        <button type="submit" disabled>Save private design</button>
+        <button type="button" class="secondary" data-save-private hidden>Save private design</button>
+        <button type="button" class="secondary" data-activate-paint disabled>Use in game</button>
+        <button type="button" class="secondary" data-export-paint disabled>Download PK3</button>
+        <button type="button" class="secondary" data-delete-paint hidden>Delete design</button>
+      </div>
+      <p role="status" data-paint-status>Sign in to save designs to your web profile.</p>
+      <details class="paint-tool" name="paintshop-tool" data-paint-publication hidden>
+        <summary>Publish to gallery</summary>
+        <div class="tool-fields">
+          <label>Creator name
+            <input type="text" name="author" maxlength="32" autocomplete="nickname" placeholder="Public display name" />
+          </label>
+          <div class="actions">
+            <button type="button" class="secondary" data-publish-paint>Publish saved design</button>
+            <button type="button" class="secondary" data-unpublish-paint hidden>Unpublish</button>
+          </div>
+          <p data-publication-status role="status"></p>
+        </div>
+      </details>
+      <p class="install">With a linked game, choose the same vehicle in the game garage and click <strong>Load web setup and favorites</strong>.</p>
+      <p class="install">To install a PK3, close Q3Rally, put it in your <code>baseq3r</code> folder, then restart and choose the new paint in the game garage.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  [hidden] { display: none !important; }
+  .paintshop-room { border: 1px solid var(--line); }
+  .paintshop-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(17rem, 1fr); align-items: start; background: #101010; }
+  .paintshop-preview, form { min-width: 0; padding: 1.25rem; }
+  .paintshop-preview { position: sticky; top: 60px; z-index: 2; background: #101010; }
+  .preview-tools, .mouse-gestures { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+  .preview-tools { min-height: 2.5rem; padding: .5rem .65rem; border: 1px solid var(--line); border-bottom: 0; background: #191919; }
+  .mouse-gestures { font-size: .88rem; color: var(--muted); }
+  .mouse-gestures strong { color: #f0eeec; margin-right: .18rem; }
+  .preview-tools button { padding: .35rem .7rem; font-size: .88rem; }
+  .preview-tools button[aria-pressed='true'] { border-color: var(--accent); color: #ffb995; }
+  .preview-tools .reset-view { margin-inline-start: auto; }
+  .touch-placement { display: none; }
+  @media (any-pointer: coarse) {
+    .touch-placement { display: inline-flex; }
+  }
+  @media (pointer: coarse) {
+    .mouse-gestures { display: none; }
+  }
+  [data-paintshop-showroom], canvas {
+    display: block;
+    width: 100%;
+    height: min(clamp(15rem, 36vw, 33rem), max(8rem, calc(100svh - 13rem)));
+    object-fit: contain;
+    touch-action: none;
+    background: radial-gradient(ellipse at 50% 42%, #292b2f, #131416 71%);
+    border: 1px solid var(--line);
+  }
+  [data-paintshop-showroom] :global(canvas) { display: block; width: 100%; height: 100%; cursor: grab; }
+  [data-paintshop-showroom] :global(canvas:active) { cursor: grabbing; }
+  [data-paintshop-showroom][data-placement-active] :global(canvas) { cursor: crosshair; }
+  form, label { display: grid; gap: .55rem; }
+  form { align-content: start; gap: 1rem; background: var(--panel); border-left: 1px solid var(--line); }
+  .stripe-options, .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .paintshop-bay { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .65rem; border: 1px solid #6b3d25; background: #261b15; }
+  .paintshop-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+  .paintshop-actions button[type='submit'], .paintshop-actions [data-delete-paint] { grid-column: 1 / -1; }
+  .paint-tool { margin: 0; border: 1px solid var(--line); background: #131313; }
+  .paint-tool summary { padding: .8rem; cursor: pointer; font-weight: 700; }
+  .paint-tool[open] > summary { color: #ffbc9b; background: #1d1714; }
+  .paint-tool > .tool-fields { padding: .8rem; border-top: 1px solid var(--line); }
+  .tool-fields, .sticker-fields { display: grid; min-width: 0; gap: .75rem; }
+  .sticker-picker { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: .6rem; align-items: end; }
+  .sticker-picker img { background: #343840; object-fit: contain; padding: .15rem; }
+  .sticker-stack { display: grid; gap: .4rem; }
+  .sticker-stack p { color: var(--muted); }
+  .sticker-layers { display: grid; gap: .3rem; max-height: 11rem; overflow: auto; margin: 0; padding: 2px; list-style: none; }
+  .sticker-layers:empty { display: none; }
+  .sticker-layers li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem; }
+  .sticker-layer { display: flex; align-items: center; gap: .65rem; width: 100%; padding: .35rem .5rem; text-align: left; }
+  .sticker-layer span { overflow-wrap: anywhere; }
+  .sticker-layer[aria-pressed='true'] { border-color: var(--accent); background: #322018; }
+  .sticker-layer img { flex: none; object-fit: contain; background: #343840; padding: .15rem; }
+  .sticker-remove { padding: .35rem .65rem; font-size: .88rem; }
+  .sticker-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .sticker-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .22rem .35rem; }
+  .sticker-slider label, .sticker-slider output { font-size: .88rem; }
+  .sticker-slider output { color: #ffbc9b; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sticker-slider input { grid-column: 1 / -1; width: 100%; padding: 0; accent-color: var(--accent); }
+  .sticker-reset { justify-self: start; font-size: .88rem; }
+  [data-sticker-status]:empty { display: none; }
+  .stripe-options label { flex: 1 1 7rem; }
+  .roof-options { display: grid; grid-template-columns: minmax(0, 1fr) 4rem; align-items: center; gap: .55rem; }
+  .paint-toggle { display: flex; align-items: center; gap: .55rem; }
+  .paint-toggle input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--accent, #ff5800); }
+  select, input {
+    background: #111;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    font: inherit;
+    padding: .55rem .65rem;
+    min-width: 0;
+  }
+  input[type='color'] { width: 100%; height: 2.4rem; padding: .2rem; cursor: pointer; }
+  .roof-options :disabled, .stripe-options :disabled { opacity: .48; cursor: default; }
+  button { background: var(--accent, #ff5800); border: 1px solid transparent; padding: .55rem .8rem; color: #141414; font: inherit; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #111; border-color: var(--line); color: inherit; }
+  button:disabled { opacity: .48; cursor: default; }
+  p { margin: 0; font-size: .92rem; }
+  [data-paintshop-unlock] { color: #ffad79; }
+  [data-preview-status] { min-height: 2.7em; margin: 0; padding: .4rem .55rem; border: 1px solid var(--line); border-top: 0; background: #191919; }
+  .install { color: var(--muted, #b3b3b3); line-height: 1.5; }
+  @media (max-width: 760px) {
+    .paintshop-grid { grid-template-columns: minmax(0, 1fr); }
+    .paintshop-preview { padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
+    form { border-left: 0; padding: 1rem; }
+    [data-paintshop-showroom], canvas { height: clamp(7rem, 28svh, 15rem); }
+    form :is(button, input, select) { scroll-margin-top: calc(60px + clamp(7rem, 28svh, 15rem) + 6.5rem); }
+  }
+</style>
