@@ -92,7 +92,8 @@ function deviceRequest(PDO $db, string $action, array $input, int $now, int $sch
         reply(400, ['error' => 'Invalid vehicle']);
     }
     $slotColumn = $schema >= 14 ? ', favorite_slot' : '';
-    $setup = query($db, 'SELECT paint, wheels' . $slotColumn . ' FROM garage_setups WHERE profile_id = ? AND vehicle = ?',
+    $extrasColumns = $schema >= 15 ? ', head, plate' : '';
+    $setup = query($db, 'SELECT paint, wheels' . $slotColumn . $extrasColumns . ' FROM garage_setups WHERE profile_id = ? AND vehicle = ?',
         [$device['profile_id'], $vehicle])->fetch(PDO::FETCH_ASSOC);
     $paintshop = $input['paintshop'] ?? null;
     $paintshopSupported = $paintshop === 4
@@ -108,7 +109,7 @@ function deviceRequest(PDO $db, string $action, array $input, int $now, int $sch
         $active = query($db, 'SELECT paint, checksum FROM paintshop_active WHERE profile_id = ? AND vehicle = ?',
             [$device['profile_id'], $vehicle])->fetch(PDO::FETCH_ASSOC);
         if ($active) {
-            $setup = ['paint' => $active['paint'], 'wheels' => $setup['wheels'] ?? 'svt_cobra',
+            $setup = [...($setup ?: []), 'paint' => $active['paint'], 'wheels' => $setup['wheels'] ?? 'svt_cobra',
                 'paintshopChecksum' => $active['checksum']];
         }
     }
@@ -173,7 +174,7 @@ try {
     $db->exec('PRAGMA busy_timeout = 5000');
     $db->exec('PRAGMA foreign_keys = ON');
     $schema = (int) $db->query('PRAGMA user_version')->fetchColumn();
-    if (!in_array($schema, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], true)) {
+    if (!in_array($schema, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], true)) {
         reply(503, ['error' => 'Profile service unavailable']);
     }
 
@@ -392,8 +393,9 @@ try {
         if (!$profile) {
             reply(401, ['error' => 'Sign in to use your web garage']);
         }
+        $extrasColumns = $schema >= 15 ? ', head, plate' : '';
         if ($action === 'garage_list') {
-            $rows = query($db, 'SELECT vehicle, paint, wheels FROM garage_setups WHERE profile_id = ?',
+            $rows = query($db, 'SELECT vehicle, paint, wheels' . $extrasColumns . ' FROM garage_setups WHERE profile_id = ?',
                 [$profile])->fetchAll(PDO::FETCH_ASSOC);
             reply(200, ['setups' => $rows]);
         }
@@ -423,7 +425,7 @@ try {
             }
             $db->commit();
         }
-        $setup = query($db, 'SELECT paint, wheels FROM garage_setups WHERE profile_id = ? AND vehicle = ?',
+        $setup = query($db, 'SELECT paint, wheels' . $extrasColumns . ' FROM garage_setups WHERE profile_id = ? AND vehicle = ?',
             [$profile, $vehicle])->fetch(PDO::FETCH_ASSOC);
         reply(200, ['setup' => $setup ?: null]);
     }

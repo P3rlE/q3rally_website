@@ -27,6 +27,41 @@ def tga(size, color):
 
 
 class PaintshopSyncTest(unittest.TestCase):
+    def test_deployed_garage_migration_keeps_favorites_and_stock_equipment(self):
+        php = [os.environ.get('PHP', 'php')]
+        if os.environ.get('PHP_PDO_SQLITE'):
+            php += ['-d', 'extension=' + os.environ['PHP_PDO_SQLITE']]
+        with tempfile.TemporaryDirectory() as state:
+            path = Path(state) / 'profiles.sqlite'
+            with closing(sqlite3.connect(path)) as db, db:
+                schemas = ('schema.sql', 'schema-v2.sql', 'schema-v3.sql', 'schema-v4.sql')
+                for schema in schemas:
+                    db.executescript((ROOT / 'profile-service' / schema).read_text())
+                db.executescript("""
+                    ALTER TABLE garage_setups ADD COLUMN head TEXT NOT NULL DEFAULT 'doom';
+                    ALTER TABLE garage_setups ADD COLUMN plate TEXT NOT NULL DEFAULT 'usa_california';
+                    CREATE TABLE garage_favorites (
+                        profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
+                        slot INTEGER NOT NULL CHECK(slot BETWEEN 0 AND 3), vehicle TEXT NOT NULL, paint TEXT NOT NULL,
+                        wheels TEXT NOT NULL, head TEXT NOT NULL, plate TEXT NOT NULL, updated_at INTEGER NOT NULL,
+                        PRIMARY KEY(profile_id, slot)
+                    );
+                    PRAGMA user_version=5;
+                    INSERT INTO accounts VALUES ('driver', 'driver@example.invalid', 'fixture', 1, 1);
+                    INSERT INTO profiles VALUES ('driver-profile', 'driver');
+                    INSERT INTO garage_setups VALUES ('driver-profile', 'alpine', 'blue', 'svt_cobra', 1, 'doom', 'eu_austria');
+                    INSERT INTO garage_favorites VALUES ('driver-profile', 2, 'viper', 'red', 'bbs_lm', 'sarge', 'eu_france', 1);
+                """)
+            for _ in range(2):
+                subprocess.run([*php, str(ROOT / 'profile-service/init-db.php'), state], check=True, capture_output=True)
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(db.execute('PRAGMA user_version').fetchone(), (15,))
+                self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(), [])
+                self.assertEqual(db.execute('SELECT vehicle, paint, wheels, head, plate FROM garage_setups').fetchone(),
+                                 ('alpine', 'blue', 'svt_cobra', 'doom', 'eu_austria'))
+                self.assertEqual(db.execute('SELECT slot, vehicle, paint, wheels, head, plate FROM profile_favorites').fetchall(),
+                                 [(2, 'viper', 'red', 'bbs_lm', 'sarge', 'eu_france')])
+
     def test_only_linked_device_retrieves_the_selected_revision(self):
         php = [os.environ.get('PHP', 'php')]
         if os.environ.get('PHP_PDO_SQLITE'):
@@ -288,8 +323,8 @@ class PaintshopSyncTest(unittest.TestCase):
                     self.assertEqual(post(favorite_paint, owner)[0], 404)
                     self.assertEqual(post(download, request_origin='')[0], 404)
 
-                    stock = {'action': 'favorite_save', 'slot': '1', 'revision': 'empty',
-                             'vehicle': 'alpine', 'paint': 'blue', 'wheels': 'bbs_lm'}
+                    stock = {'action': 'favorite_save', 'slot': '1', 'revision': 'empty', 'vehicle': 'alpine',
+                             'paint': 'blue', 'wheels': 'bbs_lm', 'head': 'doom', 'plate': 'eu_austria'}
                     code, response, _ = post(stock, owner)
                     self.assertEqual(code, 200)
                     bay = next(row for row in response['favorites'] if row['slot'] == 1)
@@ -299,6 +334,7 @@ class PaintshopSyncTest(unittest.TestCase):
                     self.assertEqual(post(revised, owner, modified_upload, bay=bay)[0], 200)
                     queued = post(setup, request_origin='')[1]['setup']
                     self.assertEqual(queued['wheels'], 'bbs_lm')
+                    self.assertEqual((queued['head'], queued['plate']), ('doom', 'eu_austria'))
                     queued_download = dict(download, paint=queued['paint'], checksum=queued['paintshopChecksum'])
                     self.assertEqual(post(queued_download, request_origin='')[:2], (200, modified_upload))
                     status, result, _ = post(dict(favorite, slot=2, paint=queued['paint']), request_origin='')

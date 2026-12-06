@@ -46,11 +46,11 @@ function queueFavoriteSetup(PDO $db, string $profile, int $slot, string $vehicle
 
 function writeFavoriteBay(
     PDO $db, string $profile, int $slot, ?array $current, string $vehicle, string $paint, string $wheels,
-    ?string $textures, ?array $design, int $now
+    ?string $textures, ?array $design, int $now, ?string $head = null, ?string $plate = null
 ): void {
     $sameVehicle = ($current['vehicle'] ?? null) === $vehicle;
-    $head = $sameVehicle ? $current['head'] : 'classic';
-    $plate = $sameVehicle ? $current['plate'] : 'usa_california';
+    $head ??= $sameVehicle ? $current['head'] : 'classic';
+    $plate ??= $sameVehicle ? $current['plate'] : 'usa_california';
     $samePaint = $sameVehicle && $current['paint'] === $paint;
     $name = $design['name'] ?? ($samePaint ? $current['paint_name'] : null);
     $snapshot = $design ? json_encode($design, JSON_THROW_ON_ERROR) : ($samePaint ? $current['paint_design'] : null);
@@ -121,7 +121,14 @@ function favoriteBayRequest(PDO $db, string $profile, string $action, array $inp
                 || !is_string($wheels) || (!$keepWheels && !isset($catalog['wheels'][$wheels]))) {
                 reply(400, ['error' => 'Choose a valid vehicle, paint and wheel set']);
             }
-            writeFavoriteBay($db, $profile, $slot, $current, $vehicle, $paint, $wheels, null, null, $now);
+            $extras = json_decode(file_get_contents(__DIR__ . '/../src/data/garageExtras.json'), true, 512, JSON_THROW_ON_ERROR);
+            $head = $input['head'] ?? null;
+            $plate = $input['plate'] ?? null;
+            if (($head !== null && (!is_string($head) || (!isset($extras['heads'][$head]) && $head !== ($current['head'] ?? null))))
+                || ($plate !== null && (!is_string($plate) || (!isset($extras['plates'][$plate]) && $plate !== ($current['plate'] ?? null))))) {
+                reply(400, ['error' => 'Choose a valid driver and license plate']);
+            }
+            writeFavoriteBay($db, $profile, $slot, $current, $vehicle, $paint, $wheels, null, null, $now, $head, $plate);
         }
         $db->exec('COMMIT');
     } catch (Throwable $error) {
