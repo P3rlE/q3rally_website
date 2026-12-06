@@ -26,6 +26,7 @@ export function initStickerEditor(
   const status = editor.querySelector<HTMLElement>('[data-sticker-status]')!;
   const reset = editor.querySelector<HTMLButtonElement>('[data-sticker-reset]')!;
   const copy = editor.querySelector<HTMLButtonElement>('[data-sticker-copy]')!;
+  const keepReadable = editor.querySelector<HTMLInputElement>('[data-sticker-readable]')!;
   const fields = ['x', 'y', 'scale', 'rotation'] as const;
   const sliders = fields.map(field => ({
     field,
@@ -100,16 +101,21 @@ export function initStickerEditor(
     colorLabel.hidden = !motifs.get(active.id)?.tint;
   }
 
-  function updateLayers(index = stickers.length - 1) {
+  function selectLayer(index: number) {
     activeIndex = index;
+    const sticker = activeSticker();
+    keepReadable.checked = Boolean(sticker && motifs.get(sticker.id)?.keepReadable);
+    showLayer();
+  }
+
+  function updateLayers(index = stickers.length - 1) {
     layers.replaceChildren(...stickers.map((item, index) => {
       const row = layerTemplate.content.cloneNode(true) as DocumentFragment;
       const label = (index + 1) + '. ' + motifs.get(item.id)?.name;
       row.querySelector('img')!.src = imageURL(item.id);
       row.querySelector('span')!.textContent = label;
       row.querySelector('[data-sticker-select]')!.addEventListener('click', () => {
-        activeIndex = index;
-        showLayer();
+        if (index !== activeIndex) selectLayer(index);
       });
       const remove = row.querySelector<HTMLButtonElement>('[data-sticker-remove]')!;
       remove.setAttribute('aria-label', 'Remove sticker ' + label);
@@ -120,7 +126,7 @@ export function initStickerEditor(
     add.textContent = stickers.length ? 'Add another sticker' : 'Add sticker';
     count.textContent = stickers.length + ' / ' + maxStickers + ' stickers';
     status.textContent = '';
-    showLayer();
+    selectLayer(index);
   }
 
   function changed() {
@@ -173,9 +179,7 @@ export function initStickerEditor(
       y: limitedOffset(sticker.x * right.y + sticker.y * down.y),
       rotation: Math.round(Math.atan2(-downX, downY) * 180 / Math.PI),
     };
-    const category = motifs.get(sticker.id)?.category;
-    const readable = category === 'Numbers' || category === 'Letters' || category === 'Words';
-    const flip = readable ? !flipX : flipX;
+    const flip = keepReadable.checked ? !flipX : flipX;
     if (flip !== Boolean(sticker.flipX)) layer.flipX = true;
     else delete layer.flipX;
     stickers.push(layer);

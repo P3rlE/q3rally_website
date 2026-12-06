@@ -9,6 +9,23 @@ const templates = JSON.parse(readFileSync(new URL('../src/data/paintshopVehicles
 const catalog = JSON.parse(readFileSync(new URL('../src/data/garageCatalog.json', import.meta.url), 'utf8'));
 const showroom = JSON.parse(readFileSync(new URL('../public/garage/showroom/materials.json', import.meta.url), 'utf8'));
 
+test('sticker catalogue includes PNG assets and defaults to readable copies for lettered artwork', () => {
+  const { stickers, categories } = JSON.parse(readFileSync(new URL('../src/data/paintshopStickers.json', import.meta.url), 'utf8'));
+  const motifs = new Map(stickers.map(sticker => [sticker.id, sticker]));
+  assert.equal(motifs.size, stickers.length);
+  assert.deepEqual(new Set(stickers.map(sticker => sticker.category)), new Set(categories));
+  for (const { id } of stickers) {
+    const png = readFileSync(new URL('../public/garage/stickers/' + id + '.png', import.meta.url));
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', id);
+  }
+  for (const id of ['word_speed', 'world_dustbowl', 'mark_tow', 'ach_distance', 'pace_left_3']) {
+    assert.equal(motifs.get(id).keepReadable, true, id);
+  }
+  for (const id of ['stripe_fade', 'pat_tiger', 'pace_left_hairpin']) {
+    assert.equal(Boolean(motifs.get(id).keepReadable), false, id);
+  }
+});
+
 test('copies a door sticker across the model into the matching texture and UV axes', () => {
   function door(name, z, uv) {
     const geometry = new BufferGeometry();

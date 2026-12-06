@@ -116,7 +116,10 @@ const stickerSliders = [
           </div>
           <div class="sticker-fields" data-sticker-selection hidden>
             <label>Surface <select data-sticker-surface></select></label>
-            <button type="button" class="secondary" data-sticker-copy disabled>Copy to other side</button>
+            <div class="sticker-copy-options">
+              <button type="button" class="secondary" data-sticker-copy disabled>Copy to other side</button>
+              <label class="paint-toggle"><input type="checkbox" data-sticker-readable /> Keep lettering readable</label>
+            </div>
             <div class="sticker-sliders">
               {stickerSliders.map(({ field, label, min, max, value, unit }) => (
                 <div class="sticker-slider">
@@ -215,6 +218,8 @@ const stickerSliders = [
   .sticker-layer[aria-pressed='true'] { border-color: var(--accent); background: #322018; }
   .sticker-layer img { flex: none; object-fit: contain; background: #343840; padding: .15rem; }
   .sticker-remove { padding: .35rem .65rem; font-size: .88rem; }
+  .sticker-copy-options { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }
+  .sticker-copy-options label { font-size: .88rem; }
   .sticker-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
   .sticker-slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .22rem .35rem; }
   .sticker-slider label, .sticker-slider output { font-size: .88rem; }

@@ -232,7 +232,8 @@ class PaintshopSyncTest(unittest.TestCase):
                     sticker = {'id': 'flag_de', 'surface': 'hood', 'x': 20, 'y': -12,
                                'scale': 70, 'rotation': 30, 'color': '#ffffff'}
                     placement = {'texture': 0, 'mesh': 'b_main_7', 'face': 10, 'u': 92, 'v': 322}
-                    recipe = json.dumps([sticker, dict(sticker, placement=placement, flipX=True)], separators=(',', ':'))
+                    recipe = json.dumps([sticker, dict(sticker, placement=placement, flipX=True),
+                                         dict(sticker, id='mark_sos', placement=placement)], separators=(',', ':'))
                     self.assertEqual(post(dict(reenabled, stickers=json.dumps([dict(sticker, id='../x')])), owner)[0], 400)
                     self.assertEqual(post(dict(reenabled, stickers=json.dumps([dict(sticker, surface='window')])), owner)[0], 400)
                     self.assertEqual(post(dict(reenabled, stickers=json.dumps([sticker] * 9)), owner)[0], 400)
