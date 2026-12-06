@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import Paintshop from '../components/Paintshop.astro';
 import PaintGallery from '../components/PaintGallery.astro';
 import catalog from '../data/garageCatalog.json';
+import extras from '../data/garageExtras.json';
 import { getLatestBuild } from '../lib/sanity.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -68,6 +69,16 @@ const wheels = Object.entries(catalog.wheels);
           <label>Wheels
             <select name="wheels">
               {wheels.map(([id, name]) => <option value={id}>{name}</option>)}
+            </select>
+          </label>
+          <label>Driver
+            <select name="head">
+              {Object.entries(extras.heads).map(([id, option]) => <option value={id}>{option.name}</option>)}
+            </select>
+          </label>
+          <label>License plate
+            <select name="plate">
+              {Object.entries(extras.plates).map(([id, option]) => <option value={id}>{option.name}</option>)}
             </select>
           </label>
           <div class="favorites-actions">
@@ -168,8 +179,9 @@ const wheels = Object.entries(catalog.wheels);
     const vehicle = form.querySelector<HTMLSelectElement>('[name="vehicle"]')!;
     const paint = form.querySelector<HTMLSelectElement>('[name="paint"]')!;
     const wheels = form.querySelector<HTMLSelectElement>('[name="wheels"]')!;
+    const head = form.querySelector<HTMLSelectElement>('[name="head"]')!;
+    const plate = form.querySelector<HTMLSelectElement>('[name="plate"]')!;
     const vehicles: Record<string, { name: string; paints: Record<string, { name: string }> }> = catalog.vehicles;
-    const wheelNames: Record<string, string> = catalog.wheels;
     let editReference: ReturnType<typeof bayReference> | undefined;
     let bayBusy = false;
     let accountVersion = 0;
@@ -190,13 +202,19 @@ const wheels = Object.entries(catalog.wheels);
       }
       paint.replaceChildren(...options);
       if (current) paint.value = current.paint;
-      wheels.querySelector('[data-current-wheel]')?.remove();
-      if (current && !wheelNames[current.wheels]) {
-        const option = new Option(title(current.wheels), current.wheels);
-        option.dataset.currentWheel = '';
-        wheels.prepend(option);
+      for (const [select, value] of [
+        [wheels, current?.wheels ?? 'svt_cobra'],
+        [head, current?.head ?? 'classic'],
+        [plate, current?.plate ?? 'usa_california'],
+      ] as const) {
+        select.querySelector('[data-current-option]')?.remove();
+        if (![...select.options].some(option => option.value === value)) {
+          const option = new Option(title(value), value);
+          option.dataset.currentOption = '';
+          select.prepend(option);
+        }
+        select.value = value;
       }
-      wheels.value = current?.wheels ?? 'svt_cobra';
     }
 
     function updateBayControls() {
@@ -210,7 +228,7 @@ const wheels = Object.entries(catalog.wheels);
       bayPaintshop.hidden = !current || !(current.vehicle in vehicles);
       bayUse.hidden = !current || !!current.readyForGame;
       bayPaintshop.disabled = bayUse.disabled = bayBusy;
-      for (const control of [vehicle, paint, wheels, save]) control.disabled = bayBusy;
+      for (const control of [vehicle, paint, wheels, head, plate, save]) control.disabled = bayBusy;
       baySync.hidden = !current?.readyForGame;
       baySync.textContent = current?.readyForGame
         ? 'Ready in Tryout. Choose ' + car + ' and select Load web setup and favorites, then Apply setup.'
@@ -562,7 +580,8 @@ const wheels = Object.entries(catalog.wheels);
       if (selectedBay === null || !editReference) return;
       const slot = selectedBay;
       const version = accountVersion;
-      const body = { action: 'favorite_save', ...editReference, vehicle: vehicle.value, paint: paint.value, wheels: wheels.value };
+      const body = { action: 'favorite_save', ...editReference, vehicle: vehicle.value, paint: paint.value,
+        wheels: wheels.value, head: head.value, plate: plate.value };
       void runBayAction(async () => {
         const { favorites } = await request(body);
         if (version === accountVersion) receiveBays(slot, favorites);

@@ -102,12 +102,15 @@ replaces or withdraws the listing. The same driver rank requirements apply in Tr
 
 ## Garage bays
 
-Run the database initializer to upgrade to schema v14. The four bays in the
+Run the database initializer to upgrade to schema v15. The four bays in the
 web garage are the same slots listed as favorites in a linked Tryout client.
 Choose an empty bay to save a vehicle, stock paint and wheels. From an
 occupied bay, **Open in Paintshop** opens the saved design or starts a new
 one for that vehicle. **Save to Bay** saves the design and returns to the
 same bay. Existing device uploads also appear in these slots.
+
+The initializer imports favorites from the older deployed Garage schema
+and keeps its saved drivers and plates. Each bay can edit both selections.
 
 The garage marks the selected setup for each vehicle as **Ready in Tryout**.
 If several bays contain the same model, **Use in Tryout** selects the desired

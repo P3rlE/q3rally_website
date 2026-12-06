@@ -50,6 +50,12 @@ try {
         $version = 5;
     }
     if ($version === 5) {
+        // The first deployed Garage used version 5 for favorites before Paintshop reserved it.
+        $legacyGarage = $db->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'garage_favorites'")->fetchColumn();
+        $hasPaintshop = $db->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'paintshop_designs'")->fetchColumn();
+        if ($legacyGarage && !$hasPaintshop) {
+            $db->exec(file_get_contents(__DIR__ . '/schema-v5.sql'));
+        }
         $db->exec(file_get_contents(__DIR__ . '/schema-v6.sql'));
         $db->exec('PRAGMA user_version = 6');
         $version = 6;
@@ -92,7 +98,22 @@ try {
     if ($version === 13) {
         $db->exec(file_get_contents(__DIR__ . '/schema-v14.sql'));
         $db->exec('PRAGMA user_version = 14');
-    } elseif ($version !== 14) {
+        $version = 14;
+    }
+    if ($version === 14) {
+        $columns = $db->query("SELECT name FROM pragma_table_info('garage_setups')")->fetchAll(PDO::FETCH_COLUMN);
+        if (!in_array('head', $columns, true)) {
+            $db->exec("ALTER TABLE garage_setups ADD COLUMN head TEXT NOT NULL DEFAULT 'classic'");
+        }
+        if (!in_array('plate', $columns, true)) {
+            $db->exec("ALTER TABLE garage_setups ADD COLUMN plate TEXT NOT NULL DEFAULT 'usa_california'");
+        }
+        if ($db->query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'garage_favorites'")->fetchColumn()) {
+            $db->exec('INSERT OR IGNORE INTO profile_favorites (profile_id, slot, vehicle, paint, wheels, head, plate)
+                SELECT profile_id, slot, vehicle, paint, wheels, head, plate FROM garage_favorites');
+        }
+        $db->exec('PRAGMA user_version = 15');
+    } elseif ($version !== 15) {
         throw new RuntimeException("Unsupported schema version: $version");
     }
     $db->exec('COMMIT');
