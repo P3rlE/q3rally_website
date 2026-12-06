@@ -42,7 +42,57 @@ try {
     if ($version === 3) {
         $db->exec(file_get_contents(__DIR__ . '/schema-v4.sql'));
         $db->exec('PRAGMA user_version = 4');
-    } elseif ($version !== 4) {
+        $version = 4;
+    }
+    if ($version === 4) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v5.sql'));
+        $db->exec('PRAGMA user_version = 5');
+        $version = 5;
+    }
+    if ($version === 5) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v6.sql'));
+        $db->exec('PRAGMA user_version = 6');
+        $version = 6;
+    }
+    if ($version === 6) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v7.sql'));
+        $db->exec('PRAGMA user_version = 7');
+        $version = 7;
+    }
+    if ($version === 7) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v8.sql'));
+        $db->exec('PRAGMA user_version = 8');
+        $version = 8;
+    }
+    if ($version === 8) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v9.sql'));
+        $db->exec('PRAGMA user_version = 9');
+        $version = 9;
+    }
+    if ($version === 9) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v10.sql'));
+        $db->exec('PRAGMA user_version = 10');
+        $version = 10;
+    }
+    if ($version === 10) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v11.sql'));
+        $db->exec('PRAGMA user_version = 11');
+        $version = 11;
+    }
+    if ($version === 11) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v12.sql'));
+        $db->exec('PRAGMA user_version = 12');
+        $version = 12;
+    }
+    if ($version === 12) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v13.sql'));
+        $db->exec('PRAGMA user_version = 13');
+        $version = 13;
+    }
+    if ($version === 13) {
+        $db->exec(file_get_contents(__DIR__ . '/schema-v14.sql'));
+        $db->exec('PRAGMA user_version = 14');
+    } elseif ($version !== 14) {
         throw new RuntimeException("Unsupported schema version: $version");
     }
     $db->exec('COMMIT');

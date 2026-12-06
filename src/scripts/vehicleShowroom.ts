@@ -1,82 +1,81 @@
 import {
-  AmbientLight, Box3, Color, DirectionalLight, Mesh, MeshStandardMaterial,
-  PerspectiveCamera, RepeatWrapping, Scene, Sphere, SRGBColorSpace,
-  Texture, TextureLoader, WebGLRenderer,
+  AmbientLight, Box3, CanvasTexture, Color, DirectionalLight, Fog, Group,
+  PerspectiveCamera, Raycaster, Scene, Sphere, Vector2, Vector3, WebGLRenderer,
 } from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createPaintUvLayout, type PaintUvLayout } from './paintUv';
+import { configureVehicleTexture, loadShowroomVehicle, type BodyTexture } from './showroomVehicle';
+import { createPaintBooth } from './paintBooth';
+import { createGalleryStage } from './galleryStage';
 
-type Materials = {
-  vehicles: Record<string, Record<string, Record<string, string>>>;
-  wheels: Record<string, Record<string, string>>;
-};
+type PlacementOptions = { paint: string; textures: string[]; onLayout: (layout: PaintUvLayout) => void };
+type ShowroomOptions = { placement?: PlacementOptions; stage?: 'gallery' };
 
-let materials: Promise<Materials> | undefined;
+export async function openVehicleShowroom(container: HTMLElement, base: string, vehicle: string, label: string, options?: ShowroomOptions) {
+  const model = await loadShowroomVehicle(base, vehicle);
+  const { paints, meshes, surfaces } = model;
+  const placement = options?.placement;
+  const layout = placement && createPaintUvLayout(meshes, paints?.[placement.paint] ?? {}, placement.textures);
+  if (layout) placement?.onLayout(layout);
 
-function loadMaterials(base: string) {
-  materials ??= fetch(base + 'materials.json').then(response => {
-    if (!response.ok) throw new Error('Showroom materials unavailable');
-    return response.json() as Promise<Materials>;
-  }).catch(error => {
-    materials = undefined;
+  let renderer: WebGLRenderer;
+  try {
+    renderer = new WebGLRenderer({ alpha: true, antialias: true });
+  } catch (error) {
+    model.dispose();
     throw error;
-  });
-  return materials;
-}
-
-export async function openVehicleShowroom(container: HTMLElement, base: string, vehicle: string, label: string) {
-  const [model, variants] = await Promise.all([
-    new GLTFLoader().loadAsync(base + vehicle + '.glb'),
-    loadMaterials(base),
-  ]);
-  const paints = variants.vehicles[vehicle];
-
-  const renderer = new WebGLRenderer({ alpha: true, antialias: true });
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.domElement.setAttribute('aria-label', 'Rotatable 3D ' + label);
   const scene = new Scene();
-  const bounds = new Box3().setFromObject(model.scene).getBoundingSphere(new Sphere());
+  const box = new Box3().setFromObject(model.object);
+  const bounds = box.getBoundingSphere(new Sphere());
+  const booth = placement ? createPaintBooth(box, meshes) : undefined;
+  const gallery = options?.stage === 'gallery' ? createGalleryStage(box) : undefined;
+  const environment = booth ?? gallery;
+  const studioOffset = new Vector3(2.9, 1.05, 2.2);
+  const boothOffset = new Vector3(2.65, 1.62, 2.05);
+  const galleryOffset = new Vector3(2.83, 1.52, 2.37);
   const camera = new PerspectiveCamera(36, 1, bounds.radius / 20, bounds.radius * 20);
-  camera.position.copy(bounds.center);
-  camera.position.x += bounds.radius * 2.9;
-  camera.position.y += bounds.radius * 1.05;
-  camera.position.z += bounds.radius * 2.2;
+  if (environment) camera.zoom = gallery ? 1.3 : 1.4;
+  camera.position.copy(bounds.center).addScaledVector(booth ? boothOffset : gallery ? galleryOffset : studioOffset, bounds.radius);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(bounds.center);
   controls.minDistance = bounds.radius * 2.1;
   controls.maxDistance = bounds.radius * 7;
   controls.minPolarAngle = Math.PI / 8;
-  controls.maxPolarAngle = Math.PI / 1.8;
+  controls.maxPolarAngle = environment ? Math.PI / 2.1 : Math.PI / 1.8;
   controls.enablePan = false;
   controls.update();
   controls.saveState();
+  const thumbnailCamera = camera.clone();
+  thumbnailCamera.position.copy(bounds.center).addScaledVector(studioOffset, bounds.radius);
+  thumbnailCamera.lookAt(bounds.center);
+  thumbnailCamera.aspect = 1;
+  thumbnailCamera.zoom = 1.22;
+  thumbnailCamera.updateProjectionMatrix();
 
   const key = new DirectionalLight(0xfff2e5, 2.2);
   key.position.set(4, 6, 3);
   const fill = new DirectionalLight(0xdde8ff, 1.1);
   fill.position.set(-4, 3, -5);
-  scene.add(model.scene, key, fill, new AmbientLight(0xffffff, 1.35));
+  const studioLights = new Group();
+  studioLights.add(key, fill, new AmbientLight(0xffffff, 1.35));
+  scene.add(model.object, studioLights);
+  if (environment) {
+    studioLights.visible = false;
+    scene.background = new Color(gallery ? 0x15181c : 0x171a1d);
+    if (gallery) scene.fog = new Fog(scene.background, bounds.radius * 5, bounds.radius * 16);
+    scene.add(environment.root, environment.lights);
+  }
 
-  const surfaces: { name: string; material: MeshStandardMaterial }[] = [];
-  const originals = new Set<MeshStandardMaterial>();
-  model.scene.traverse(node => {
-    if (!(node instanceof Mesh)) return;
-    const name: string = node.userData.surface;
-    originals.add(node.material);
-    const material = new MeshStandardMaterial({ color: 0x3a3a3a, roughness: .78 });
-    node.material = material;
-    surfaces.push({ name, material });
-  });
-  for (const material of originals) material.dispose();
-
-  let textures = new Map<string, Texture>();
-  let generation = 0;
   let visible = false;
-  const loader = new TextureLoader();
 
   function render() {
-    if (visible) renderer.render(scene, camera);
+    if (!visible) return;
+    booth?.setCamera(camera.position);
+    renderer.render(scene, camera);
   }
 
   function resize() {
@@ -88,32 +87,13 @@ export async function openVehicleShowroom(container: HTMLElement, base: string, 
     render();
   }
 
-  async function update(paint: string, wheels: string) {
-    const current = ++generation;
-    const maps = { ...paints?.[paint], ...variants.wheels[wheels] };
-    if (!paints?.[paint] || !maps.w_rim) throw new Error('Unsupported showroom setup');
-    const next = new Map<string, Texture>();
-    const loaded = await Promise.allSettled([...new Set(Object.values(maps))].map(async filename => {
-      const texture = await loader.loadAsync(base + filename);
-      texture.colorSpace = SRGBColorSpace;
-      texture.flipY = false;
-      texture.wrapS = texture.wrapT = RepeatWrapping;
-      next.set(filename, texture);
-    }));
-    if (current !== generation || loaded.some(result => result.status === 'rejected')) {
-      for (const texture of next.values()) texture.dispose();
-      if (current === generation) throw new Error('Could not load showroom textures');
-      return;
-    }
-    for (const { name, material } of surfaces) {
-      material.map = next.get(maps[name]) ?? null;
-      material.color = new Color(material.map ? 0xffffff : 0x3a3a3a);
-      material.needsUpdate = true;
-    }
-    for (const texture of textures.values()) texture.dispose();
-    textures = next;
+  async function update(paint: string, wheels: string, body: BodyTexture[] = []) {
+    await model.update(paint, wheels, body);
     render();
   }
+
+  const ray = new Raycaster();
+  const pointer = new Vector2();
 
   container.append(renderer.domElement);
   const observer = new ResizeObserver(resize);
@@ -122,17 +102,70 @@ export async function openVehicleShowroom(container: HTMLElement, base: string, 
 
   return {
     update,
+    refreshBody() {
+      model.refreshBody();
+      render();
+    },
+    pickPaint(clientX: number, clientY: number) {
+      if (!layout) return;
+      const bounds = renderer.domElement.getBoundingClientRect();
+      const x = (clientX - bounds.left) / bounds.width;
+      const y = (clientY - bounds.top) / bounds.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1) return;
+      pointer.set(x * 2 - 1, 1 - y * 2);
+      ray.setFromCamera(pointer, camera);
+      const [hit] = ray.intersectObjects(meshes, false);
+      if (hit?.uv && hit.faceIndex != null) return layout.location(hit.object.name, hit.faceIndex, hit.uv);
+    },
+    thumbnail(target: CanvasRenderingContext2D, body: BodyTexture[], paint: string) {
+      if (!model.ready || !paints?.[paint]) return false;
+      const snapshots = new Map(body.map(({ canvas, texture }) => {
+        return [texture, configureVehicleTexture(new CanvasTexture(canvas))] as const;
+      }));
+      const bodySurfaces = surfaces.filter(({ name }) => snapshots.has(paints[paint][name]));
+      if (!bodySurfaces.length) return false;
+      const originalMaps = bodySurfaces.map(({ material }) => material.map);
+      const size = renderer.getSize(new Vector2());
+      const ratio = renderer.getPixelRatio();
+      const { width, height } = target.canvas;
+      const background = scene.background;
+      const fog = scene.fog;
+      try {
+        for (const { material, name } of bodySurfaces) material.map = snapshots.get(paints[paint][name])!;
+        if (environment) {
+          environment.root.visible = environment.lights.visible = false;
+          studioLights.visible = true;
+          scene.background = null;
+          scene.fog = null;
+        }
+        renderer.setPixelRatio(1);
+        renderer.setSize(width * 2, height * 2, false);
+        renderer.render(scene, thumbnailCamera);
+        target.drawImage(renderer.domElement, 0, 0, width, height);
+      } finally {
+        bodySurfaces.forEach(({ material }, index) => { material.map = originalMaps[index]; });
+        if (environment) {
+          environment.root.visible = environment.lights.visible = true;
+          studioLights.visible = false;
+          scene.background = background;
+          scene.fog = fog;
+        }
+        for (const snapshot of snapshots.values()) snapshot.dispose();
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(size.x, size.y, false);
+        render();
+      }
+      return true;
+    },
     show() { visible = true; resize(); },
-    hide() { visible = false; generation++; },
+    hide() { visible = false; model.cancelUpdate(); },
     reset() { controls.reset(); },
     dispose() {
       visible = false;
-      generation++;
       observer.disconnect();
       controls.dispose();
-      for (const texture of textures.values()) texture.dispose();
-      for (const { material } of surfaces) material.dispose();
-      model.scene.traverse(node => { if (node instanceof Mesh) node.geometry.dispose(); });
+      model.dispose();
+      environment?.dispose();
       renderer.domElement.remove();
       renderer.dispose();
       renderer.forceContextLoss();

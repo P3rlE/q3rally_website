@@ -48,7 +48,7 @@ function sendProfileMail(string $email, string $subject, string $message): void
     }
 }
 
-function deviceRequest(PDO $db, string $action, array $input, int $now): never
+function deviceRequest(PDO $db, string $action, array $input, int $now, int $schema): never
 {
     $source = hash('sha256', $_SERVER['REMOTE_ADDR'] ?? '');
     if ($action === 'device_start') {
@@ -73,13 +73,54 @@ function deviceRequest(PDO $db, string $action, array $input, int $now): never
     if ($device['profile_id'] === null) {
         reply(202, ['linked' => false]);
     }
+    if ($action === 'device_favorite') {
+        if ($schema < 7) {
+            reply(503, ['error' => 'Web favorites are unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/favorites.php';
+        saveDeviceFavorite($db, $device['profile_id'], $input, $schema);
+    }
+    if ($action === 'device_paintshop') {
+        if ($schema < 8) {
+            reply(404, ['error' => 'Paintshop design unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/paintshop.php';
+        sendPaintshopTextures($db, $device['profile_id'], $input, $schema);
+    }
     $vehicle = array_key_exists('vehicle', $input) ? $input['vehicle'] : 'alpine';
     if (!is_string($vehicle) || !preg_match('/^[a-z0-9_-]{1,48}$/D', $vehicle)) {
         reply(400, ['error' => 'Invalid vehicle']);
     }
-    $setup = query($db, 'SELECT paint, wheels FROM garage_setups WHERE profile_id = ? AND vehicle = ?',
+    $slotColumn = $schema >= 14 ? ', favorite_slot' : '';
+    $setup = query($db, 'SELECT paint, wheels' . $slotColumn . ' FROM garage_setups WHERE profile_id = ? AND vehicle = ?',
         [$device['profile_id'], $vehicle])->fetch(PDO::FETCH_ASSOC);
-    reply(200, ['linked' => true, 'vehicle' => $vehicle, 'setup' => $setup ?: null]);
+    $paintshop = $input['paintshop'] ?? null;
+    $paintshopSupported = $paintshop === 4
+        || ($paintshop === 3 && in_array($vehicle, [
+            'alpine', 'camaro', 'mini', 'murcielago', 'raptor', 'roadster', 'sidepipe', 'slingshot', 'viper',
+        ], true))
+        || ($paintshop === 2 && in_array($vehicle, ['alpine', 'viper', 'roadster'], true))
+        || ($paintshop === 1 && $vehicle === 'alpine');
+    if (isset($setup['favorite_slot'])) {
+        require_once __DIR__ . '/../profile-service/favorite-bays.php';
+        $setup = favoriteBayForDevice($db, $device['profile_id'], $vehicle, $setup, $paintshopSupported);
+    } elseif ($schema >= 8 && $paintshopSupported) {
+        $active = query($db, 'SELECT paint, checksum FROM paintshop_active WHERE profile_id = ? AND vehicle = ?',
+            [$device['profile_id'], $vehicle])->fetch(PDO::FETCH_ASSOC);
+        if ($active) {
+            $setup = ['paint' => $active['paint'], 'wheels' => $setup['wheels'] ?? 'svt_cobra',
+                'paintshopChecksum' => $active['checksum']];
+        }
+    }
+    if ($setup) {
+        unset($setup['favorite_slot']);
+    }
+    $response = ['linked' => true, 'vehicle' => $vehicle, 'setup' => $setup ?: null];
+    if ($schema >= 7) {
+        require_once __DIR__ . '/../profile-service/favorites.php';
+        $response['favorites'] = profileFavorites($db, $device['profile_id'], $schema);
+    }
+    reply(200, $response);
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? '';
@@ -91,19 +132,32 @@ if (!in_array($method, ['GET', 'POST'], true)) {
 
 $input = [];
 if ($method === 'POST') {
-    if (strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0])) !== 'application/json') {
+    $type = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]));
+    if ($type === 'application/octet-stream' && isset($_GET['paintshop_design'])) {
+        $input = ['action' => 'paintshop_activate', 'id' => $_GET['paintshop_design']];
+        if (isset($_GET['slot'])) {
+            $input['slot'] = $_GET['slot'];
+            $input['revision'] = $_GET['revision'] ?? null;
+        }
+    } elseif ($type === 'application/octet-stream' && isset($_GET['paintshop_publish'])) {
+        $input = ['action' => 'paintshop_gallery_publish', 'id' => $_GET['paintshop_publish']];
+    } elseif ($type === 'application/json') {
+        $raw = file_get_contents('php://input', false, null, 0, 4097);
+        if ($raw === false || strlen($raw) > 4096) {
+            reply(413, ['error' => 'Request too large']);
+        }
+        $input = json_decode($raw, true);
+        if (!is_array($input)) {
+            reply(400, ['error' => 'Invalid request']);
+        }
+        if (in_array($input['action'] ?? '', ['paintshop_activate', 'paintshop_gallery_publish'], true)) {
+            reply(415, ['error' => 'Paintshop texture data required']);
+        }
+    } else {
         reply(415, ['error' => 'JSON required']);
     }
-    $raw = file_get_contents('php://input', false, null, 0, 4097);
-    if ($raw === false || strlen($raw) > 4096) {
-        reply(413, ['error' => 'Request too large']);
-    }
-    $input = json_decode($raw, true);
-    if (!is_array($input)) {
-        reply(400, ['error' => 'Invalid request']);
-    }
     $requestOrigin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    $nativeAction = in_array($input['action'] ?? '', ['device_start', 'device_setup'], true);
+    $nativeAction = in_array($input['action'] ?? '', ['device_start', 'device_setup', 'device_paintshop', 'device_favorite'], true);
     if ($requestOrigin !== $origin && !($nativeAction && $requestOrigin === '')) {
         reply(403, ['error' => 'Same-origin requests only']);
     }
@@ -118,15 +172,31 @@ try {
     $db = new PDO('sqlite:' . $database, options: [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $db->exec('PRAGMA busy_timeout = 5000');
     $db->exec('PRAGMA foreign_keys = ON');
-    if ((int) $db->query('PRAGMA user_version')->fetchColumn() !== 4) {
+    $schema = (int) $db->query('PRAGMA user_version')->fetchColumn();
+    if (!in_array($schema, [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], true)) {
         reply(503, ['error' => 'Profile service unavailable']);
     }
 
     $now = time();
     $action = $method === 'GET' ? 'status' : ($input['action'] ?? '');
 
-    if ($action === 'device_start' || $action === 'device_setup') {
-        deviceRequest($db, $action, $input, $now);
+    if ($method === 'GET' && (isset($_GET['gallery_preview']) || isset($_GET['gallery_textures']))) {
+        if ($schema < 11) {
+            reply(503, ['error' => 'Paintshop gallery is unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/paintshop-gallery.php';
+        sendGalleryAsset($_GET, $db);
+    }
+    if ($action === 'paintshop_gallery_list') {
+        if ($schema < 11) {
+            reply(503, ['error' => 'Paintshop gallery is unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/paintshop-gallery.php';
+        listGallery($db, $input);
+    }
+
+    if (in_array($action, ['device_start', 'device_setup', 'device_paintshop', 'device_favorite'], true)) {
+        deviceRequest($db, $action, $input, $now, $schema);
     }
 
     session_name('Q3RALLYPROFILE');
@@ -150,6 +220,56 @@ try {
     }
     if ($action === 'status') {
         reply(200, ['signedIn' => $profile !== null]);
+    }
+    if ($action === 'favorites_list') {
+        if (!$profile) {
+            reply(401, ['error' => 'Sign in to view your game favorites']);
+        }
+        if ($schema < 7) {
+            reply(503, ['error' => 'Web favorites are unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/favorites.php';
+        reply(200, ['favorites' => profileFavorites($db, $profile, $schema)]);
+    }
+    if (in_array($action, ['favorite_save', 'favorite_apply', 'favorite_design'], true)) {
+        if (!$profile) {
+            reply(401, ['error' => 'Sign in to use your garage bays']);
+        }
+        if ($schema < 14) {
+            reply(503, ['error' => 'Garage bays are unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/favorite-bays.php';
+        favoriteBayRequest($db, $profile, $action, $input, $now, $schema);
+    }
+    if ($action === 'favorite_paint') {
+        if (!$profile) {
+            reply(401, ['error' => 'Sign in to view your game favorites']);
+        }
+        if ($schema < 13) {
+            reply(404, ['error' => 'Favorite paint version unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/favorites.php';
+        sendFavoritePaint($db, $profile, $input);
+    }
+    if (in_array($action, ['paintshop_list', 'paintshop_save', 'paintshop_delete', 'paintshop_activate'], true)) {
+        if (!$profile) {
+            reply(401, ['error' => 'Sign in to manage your paint designs']);
+        }
+        if ($schema < 9) {
+            reply(503, ['error' => 'Paintshop storage is unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/paintshop.php';
+        paintshopRequest($db, $profile, $action, $input, $schema);
+    }
+    if (in_array($action, ['paintshop_gallery_mine', 'paintshop_gallery_publish', 'paintshop_gallery_unpublish', 'paintshop_gallery_install'], true)) {
+        if (!$profile) {
+            reply(401, ['error' => 'Sign in to share or install a paint design']);
+        }
+        if ($schema < 11) {
+            reply(503, ['error' => 'Paintshop gallery is unavailable']);
+        }
+        require_once __DIR__ . '/../profile-service/paintshop-gallery.php';
+        galleryAccountRequest($db, $profile, $action, $input, $now, $schema);
     }
     if ($action === 'logout') {
         $_SESSION = [];
@@ -290,10 +410,18 @@ try {
                 || !is_string($wheels) || !isset($catalog['wheels'][$wheels])) {
                 reply(400, ['error' => 'Unknown paint or wheels for this vehicle']);
             }
-            query($db, 'INSERT INTO garage_setups VALUES (?, ?, ?, ?, ?)
+            $db->beginTransaction();
+            $bayReset = $schema >= 14 ? ', favorite_slot = NULL' : '';
+            query($db, 'INSERT INTO garage_setups (profile_id, vehicle, paint, wheels, updated_at) VALUES (?, ?, ?, ?, ?)
                 ON CONFLICT(profile_id, vehicle) DO UPDATE SET
-                paint = excluded.paint, wheels = excluded.wheels, updated_at = excluded.updated_at',
+                paint = excluded.paint, wheels = excluded.wheels, updated_at = excluded.updated_at' . $bayReset,
                 [$profile, $vehicle, $paint, $wheels, $now]);
+            if ($schema >= 8) {
+                query($db, 'DELETE FROM paintshop_active WHERE profile_id = ? AND vehicle = ?', [$profile, $vehicle]);
+            } elseif ($schema >= 6 && $vehicle === 'alpine') {
+                query($db, 'DELETE FROM paintshop_active WHERE profile_id = ?', [$profile]);
+            }
+            $db->commit();
         }
         $setup = query($db, 'SELECT paint, wheels FROM garage_setups WHERE profile_id = ? AND vehicle = ?',
             [$profile, $vehicle])->fetch(PDO::FETCH_ASSOC);

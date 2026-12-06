@@ -1,0 +1,1115 @@
+{
+  "alpine": {
+    "texture": "models-players-alpine-blue.webp",
+    "roofZone": {
+      "layer": 0,
+      "neutral": 234,
+      "outline": [
+        [210.4, 321.5], [212.5, 286.7], [220.7, 258.1], [224.3, 254.0],
+        [241.7, 256.5], [262.7, 256.0], [285.7, 252.9], [316.9, 255.5],
+        [334.3, 282.6], [341.0, 321.5], [334.3, 360.4], [316.9, 389.6],
+        [285.7, 392.2], [262.7, 389.1], [241.7, 388.6], [224.3, 392.2],
+        [220.7, 388.1], [212.5, 356.9]
+      ]
+    },
+    "stripeRegions": [
+      [
+        22,
+        149,
+        323
+      ],
+      [
+        424,
+        512,
+        323
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        274,
+        323,
+        60
+      ],
+      "hood": [
+        92,
+        322,
+        35
+      ]
+    },
+    "skin": {
+      "b_glass": "models/players/alpine/blueglass.tga",
+      "b_hglass": "models/players/alpine/bluehglass.tga",
+      "b_hlites": "models/players/alpine/bluehlite.tga",
+      "b_hliterecess": "",
+      "b_flites": "models/players/alpine/bluehlite.tga",
+      "b_main": "",
+      "b_int": "models/players/alpine/int.tga",
+      "b_tlites": "models/players/alpine/tlites.tga",
+      "b_wells": "",
+      "b_under": "models/players/alpine/under.tga",
+      "b_plate": "models/players/plates/default.tga"
+    }
+  },
+  "bountyhunter": {
+    "texture": "models-players-bountyhunter-highway_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "neutral": 227,
+      "outline": [
+        [309, 30], [311, 27], [323, 21], [430, 18], [446, 23],
+        [471, 39], [473, 42], [473, 166], [472, 168], [447, 188],
+        [430, 190], [323, 187], [311, 181], [309, 178], [307, 116]
+      ]
+    },
+    "stripeRegions": [
+      [
+        325,
+        463,
+        107
+      ]
+    ],
+    "basePaint": "highway",
+    "stripesCoverTrim": true,
+    "numbers": {
+      "roof": [
+        393,
+        107,
+        52,
+        -90
+      ]
+    },
+    "skin": {
+      "body": 0,
+      "parts": "models/players/bountyhunter/parts.tga"
+    }
+  },
+  "camaro": {
+    "texture": "models-players-camaro-body_blue.webp",
+    "extraTextures": [
+      "models-players-camaro-lines1_blue.webp",
+      "models-players-camaro-lines2_blue.webp",
+      "models-players-camaro-mirror_blue.webp"
+    ],
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [174, 238], [175, 232], [178, 230], [193, 226], [214, 223], [236, 221],
+        [276, 221], [298, 223], [319, 226], [334, 230], [337, 232], [338, 238],
+        [334, 309], [332, 324], [330, 332], [321, 338], [309, 339], [288, 340],
+        [224, 340], [203, 339], [191, 338], [182, 332], [180, 324], [178, 309]
+      ]
+    },
+    "stripeRegions": [
+      [
+        224,
+        334,
+        253,
+        1
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        253,
+        276,
+        42,
+        0
+      ]
+    },
+    "skin": {
+      "Base": 1,
+      "BLightL": "models/players/camaro/camarob.tga",
+      "BLightLG": "models/players/camaro/glass.tga",
+      "BLightR": "models/players/camaro/camarob.tga",
+      "BLightRG": "models/players/camaro/glass.tga",
+      "Body1": 0,
+      "Body2": 0,
+      "Body3": "models/players/camaro/camarom.tga",
+      "Body5": "models/players/camaro/doorline.tga",
+      "Body6": "models/players/camaro/black.tga",
+      "BumperF1": 2,
+      "BumperF2": 0,
+      "BumperF3": 0,
+      "BumperF4": "models/players/camaro/camarom.tga",
+      "BumperF5": "models/players/camaro/camarom.tga",
+      "BumperF6": "models/players/camaro/camarom.tga",
+      "BumperF8": "models/players/camaro/camarom.tga",
+      "BumperF9": "models/players/camaro/bottom.tga",
+      "BumperFB": "models/players/camaro/camarom.tga",
+      "BumperR1": 0,
+      "BumperR2": "models/players/camaro/camarom.tga",
+      "BumperR3": "models/players/camaro/camarom.tga",
+      "BumperR4": "models/players/camaro/camarom.tga",
+      "BumperR5": "models/players/camaro/camarom.tga",
+      "BumperR6": "models/players/camaro/bottom.tga",
+      "BumperRB": "models/players/camaro/camarom.tga",
+      "DoorL": 0,
+      "DoorLine2": "models/players/camaro/doorline.tga",
+      "DoorR": 0,
+      "Exhaust1": "models/players/camaro/camarom.tga",
+      "Exhaust2": "models/players/camaro/camarom.tga",
+      "HLightL1": "models/players/camaro/camaroh.tga",
+      "HLightL2": "models/players/camaro/chrome.tga",
+      "HLightLG": "models/players/camaro/chrome.tga",
+      "HLightR1": "models/players/camaro/camaroh.tga",
+      "HLightR2": "models/players/camaro/chrome.tga",
+      "HLightRG": "models/players/camaro/chrome.tga",
+      "Hood1": 0,
+      "Hood2": "models/players/camaro/camarom.tga",
+      "MirrorL1": 3,
+      "MirrorL2": "models/players/camaro/glass.tga",
+      "MirrorR1": 3,
+      "MirrorR2": "models/players/camaro/glass.tga",
+      "Roof1": 0,
+      "Roof2": "models/players/camaro/camarom.tga",
+      "Skirt1": 0,
+      "Skirt2": "models/players/camaro/black.tga",
+      "Skirt3": "models/players/camaro/bottom.tga",
+      "Spoiler": 1,
+      "WindF1": "models/players/camaro/glass.tga",
+      "WindF2": "models/players/camaro/black.tga",
+      "WindFL": "models/players/camaro/glass.tga",
+      "WindFR": "models/players/camaro/glass.tga",
+      "WindR": "models/players/camaro/glass.tga",
+      "WindRL": "models/players/camaro/glass.tga",
+      "WindRR": "models/players/camaro/glass.tga",
+      "Hood_Carb1": 0,
+      "Hood_Carb2": "models/players/camaro/camarom.tga"
+    }
+  },
+  "cobra": {
+    "texture": "models-players-cobra-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "panel": "hood",
+      "outline": [
+        [305, 244], [428, 244], [428, 361], [305, 361]
+      ]
+    },
+    "stripeRegions": [
+      [
+        47,
+        107,
+        299
+      ],
+      [
+        297,
+        414,
+        299
+      ]
+    ],
+    "numbers": {
+      "hood": [
+        373,
+        299,
+        36,
+        90
+      ],
+      "rear": [
+        78,
+        299,
+        25,
+        90
+      ]
+    },
+    "skin": {
+      "body_fl": 0,
+      "body_fr": 0,
+      "body_rl": 0,
+      "body_rr": 0,
+      "glass": "models/players/cobra/glass.tga",
+      "chrome": "models/players/cobra/chrome.tga",
+      "chrome2": "models/players/cobra/chrome.tga",
+      "parts": "models/players/cobra/parts.tga",
+      "parts2": "models/players/cobra/parts.tga",
+      "hlights": "models/players/cobra/parts.tga",
+      "rlights": "models/players/cobra/parts.tga",
+      "driver": "models/players/cobra/driver.tga"
+    }
+  },
+  "cutlass": {
+    "texture": "models-players-cutlass-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [141, 263], [144, 256], [148, 251], [156, 249], [270, 249],
+        [272, 250], [278, 292], [278, 318], [272, 360], [270, 361],
+        [156, 361], [148, 359], [144, 354], [141, 347], [139, 309]
+      ]
+    },
+    "stripeRegions": [
+      [
+        173,
+        266,
+        303
+      ],
+      [
+        315,
+        396,
+        303
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        217,
+        303,
+        34,
+        90
+      ],
+      "hood": [
+        357,
+        303,
+        32,
+        90
+      ]
+    },
+    "skin": {
+      "body_fl": 0,
+      "body_fr": 0,
+      "body_rl": 0,
+      "body_rr": 0,
+      "glass": "models/players/cutlass/glass.tga",
+      "chrome": "models/players/cutlass/chrome.tga",
+      "chrome2": "models/players/cutlass/chrome.tga",
+      "trim": "models/players/cutlass/trim.tga",
+      "black": "models/players/cutlass/black.tga",
+      "lights": "models/players/cutlass/lights.tga"
+    }
+  },
+  "db12": {
+    "texture": "models-players-db12-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "panel": "hood",
+      "outline": [
+        [284, 255], [373, 255], [385, 272], [390, 283], [390, 335],
+        [385, 345], [373, 362], [284, 362]
+      ]
+    },
+    "stripeRegions": [
+      [
+        299,
+        367,
+        307
+      ]
+    ],
+    "numbers": {
+      "hood": [
+        333,
+        307,
+        27,
+        90
+      ]
+    },
+    "skin": {
+      "body_fl": 0,
+      "body_fl2": 0,
+      "body_fr": 0,
+      "body_fr2": 0,
+      "body_rl": 0,
+      "body_rr": 0,
+      "glass": "models/players/db12/glass.tga",
+      "chrome": "models/players/db12/chrome.tga",
+      "parts": "models/players/db12/parts.tga",
+      "parts2": "models/players/db12/parts.tga",
+      "parts3": "models/players/db12/parts.tga",
+      "parts4": "models/players/db12/parts.tga",
+      "parts5": "models/players/db12/parts.tga",
+      "parts6": "models/players/db12/parts.tga",
+      "parts7": "models/players/db12/parts.tga",
+      "parts8": "models/players/db12/parts.tga",
+      "hlights": "models/players/db12/parts.tga",
+      "rlights": "models/players/db12/parts.tga"
+    }
+  },
+  "gravelord": {
+    "texture": "models-players-gravelord-blue.webp",
+    "roofZone": {
+      "layer": 0,
+      "neutral": 49,
+      "outline": [
+        [206, 259], [211, 249], [231, 242], [270, 238], [379, 237],
+        [416, 238], [417, 243], [417, 373], [416, 378], [379, 379],
+        [270, 378], [230, 374], [211, 367], [206, 357]
+      ]
+    },
+    "stripeRegions": [
+      [
+        68,
+        143,
+        310
+      ],
+      [
+        215,
+        400,
+        310
+      ]
+    ],
+    "stripesCoverTrim": true,
+    "numbers": {
+      "roof": [
+        296,
+        310,
+        40,
+        -90,
+        0,
+        1.24
+      ],
+      "hood": [
+        103,
+        310,
+        32,
+        -90,
+        0,
+        1.7
+      ]
+    },
+    "skin": {
+      "b_main": 0,
+      "b_windows": "models/players/gravelord/gb_windows.tga",
+      "b_under": "models/players/gravelord/bottom.tga",
+      "b_curtain1": "models/players/gravelord/curtain.tga",
+      "b_curtain2": "models/players/gravelord/curtain.tga",
+      "b_interior": "models/players/gravelord/interior.tga",
+      "b_coffin": "models/players/gravelord/no_coffin.tga",
+      "b_driver": "models/players/gravelord/driver.tga"
+    }
+  },
+  "gremlin": {
+    "texture": "models-players-gremlin-blue.webp",
+    "roofZone": {
+      "layer": 0,
+      "neutral": 63,
+      "outline": [
+        [245, 192], [459, 192], [459, 337], [431, 338], [259, 335],
+        [245, 262]
+      ]
+    },
+    "preserveViolet": true,
+    "stripeRegions": [
+      [
+        53,
+        139,
+        227
+      ],
+      [
+        275,
+        415,
+        227
+      ]
+    ],
+    "stripesCoverTrim": true,
+    "numbers": {
+      "roof": [
+        323,
+        227,
+        34,
+        -90
+      ],
+      "hood": [
+        101,
+        227,
+        34,
+        -90
+      ]
+    },
+    "skin": {
+      "b_main": 0
+    }
+  },
+  "gt500": {
+    "texture": "models-players-gt500-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "panel": "hood",
+      "outline": [
+        [284, 255], [380, 255], [380, 362], [286, 362]
+      ]
+    },
+    "stripeRegions": [
+      [
+        294,
+        356,
+        305
+      ]
+    ],
+    "numbers": {
+      "hood": [
+        326,
+        305,
+        25,
+        90
+      ]
+    },
+    "skin": {
+      "body_fl": 0,
+      "body_fr": 0,
+      "body_rl": 0,
+      "body_rr": 0,
+      "glass": "models/players/gt500/glass.tga",
+      "chrome": "models/players/gt500/chrome.tga",
+      "parts": "models/players/gt500/parts.tga",
+      "parts2": "models/players/gt500/parts.tga",
+      "parts3": "models/players/gt500/parts.tga",
+      "parts4": "models/players/gt500/parts.tga",
+      "hlights": "models/players/gt500/parts.tga",
+      "rlights": "models/players/gt500/parts.tga"
+    }
+  },
+  "gtr": {
+    "texture": "models-players-gtr-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [130, 265], [142, 258], [157, 255], [219, 257], [221, 259],
+        [231, 281], [233, 298], [232, 333], [229, 344], [222, 359],
+        [219, 362], [204, 364], [159, 365], [140, 361], [130, 355]
+      ]
+    },
+    "stripeRegions": [
+      [
+        154,
+        232,
+        307
+      ],
+      [
+        295,
+        357,
+        307
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        190,
+        307,
+        34,
+        90
+      ],
+      "hood": [
+        326,
+        307,
+        30,
+        90
+      ]
+    },
+    "skin": {
+      "body_fl": 0,
+      "body_fr": 0,
+      "body_rl": 0,
+      "body_rl2": 0,
+      "body_rr": 0,
+      "body_rr2": 0,
+      "glass": "models/players/gtr/glass.tga",
+      "chrome": "models/players/gtr/chrome.tga",
+      "parts": "models/players/gtr/parts.tga",
+      "parts2": "models/players/gtr/parts.tga",
+      "parts3": "models/players/gtr/parts.tga",
+      "parts4": "models/players/gtr/parts.tga",
+      "parts5": "models/players/gtr/parts.tga",
+      "parts6": "models/players/gtr/parts.tga",
+      "hlights": "models/players/gtr/parts.tga",
+      "rlights": "models/players/gtr/parts.tga"
+    }
+  },
+  "macdaddy": {
+    "texture": "models-players-macdaddy-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "neutral": 230,
+      "outline": [
+        [195, 281], [306, 281], [319, 282], [325, 287], [325, 412],
+        [319, 416], [306, 417], [195, 417]
+      ]
+    },
+    "stripeRegions": [
+      [
+        198,
+        305,
+        350
+      ],
+      [
+        409,
+        487,
+        351
+      ]
+    ],
+    "stripesCoverTrim": true,
+    "numbers": {
+      "roof": [
+        253,
+        350,
+        40,
+        -90
+      ],
+      "rear": [
+        448,
+        350,
+        29,
+        -90
+      ]
+    },
+    "skin": {
+      "b_main": 0,
+      "b_blower": 0,
+      "b_ornament": "textures/common/nodraw.tga",
+      "b_hlites": "models/players/macdaddy/blue_hlites.tga",
+      "b_tlites": "models/players/macdaddy/tlites.tga",
+      "b_under": "models/players/macdaddy/under.tga"
+    }
+  },
+  "mini": {
+    "texture": "models-players-mini-main_green.webp",
+    "roofZone": {
+      "layer": 1,
+      "neutral": 230,
+      "outline": [
+        [0, 164], [24, 15], [32, 0], [480, 0], [503, 15],
+        [511, 142], [511, 369], [503, 496], [481, 511], [32, 511],
+        [24, 496], [0, 347]
+      ]
+    },
+    "extraTextures": [
+      "models-players-mini-roof.webp"
+    ],
+    "basePaint": "green",
+    "tintChannels": [
+      "green",
+      "none"
+    ],
+    "stripeRegions": [
+      [
+        12,
+        132,
+        258
+      ],
+      [
+        174,
+        275,
+        302,
+        1
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        252,
+        264,
+        122,
+        -90,
+        1
+      ],
+      "hood": [
+        73,
+        260,
+        40,
+        -90
+      ]
+    },
+    "skin": {
+      "b_glass": "models/players/mini/glass_green.tga",
+      "b_intglass": "models/players/mini/glass_int.tga",
+      "b_main": 0,
+      "b_fbumper": 0,
+      "b_rbumper": 0,
+      "b_roof": 1,
+      "b_int": "models/players/mini/int.tga",
+      "b_under": "models/players/mini/under.tga",
+      "b_hlites": "models/players/mini/hlites_green.tga",
+      "b_tlites": "models/players/mini/tlites.tga",
+      "b_foglite": "models/players/mini/foglite.tga"
+    }
+  },
+  "murcielago": {
+    "texture": "models-players-murcielago-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [208, 238], [236, 232], [359, 228], [359, 378], [236, 374],
+        [208, 369]
+      ]
+    },
+    "extraTextures": [
+      "models-players-murcielago-blue_under.webp"
+    ],
+    "stripeRegions": [
+      [
+        26,
+        100,
+        306
+      ],
+      [
+        202,
+        345,
+        306
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        260,
+        306,
+        42,
+        -90
+      ],
+      "hood": [
+        63,
+        305,
+        28,
+        -90
+      ]
+    },
+    "skin": {
+      "b_main": 0,
+      "b_black": "models/players/murcielago/black.tga",
+      "b_mirror": 0,
+      "b_spoil": 0,
+      "b_tailpipe": 0,
+      "b_hlite": "models/players/murcielago/hlite.tga",
+      "b_hglass": "models/players/murcielago/hglass.tga",
+      "b_glass": "models/players/murcielago/glass.tga",
+      "b_under": 1,
+      "b_plate": 0,
+      "b_vent": 0,
+      "b_blite": "models/players/murcielago/blite.tga",
+      "b_indent": 0,
+      "b_blitec": "models/players/murcielago/blitec.tga"
+    }
+  },
+  "mustang": {
+    "texture": "models-players-mustang-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [156, 251], [271, 251], [277, 263], [279, 326], [277, 364],
+        [271, 376], [156, 376]
+      ]
+    },
+    "stripeRegions": [
+      [
+        171,
+        257,
+        310
+      ],
+      [
+        343,
+        415,
+        310
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        216,
+        310,
+        36,
+        90
+      ],
+      "hood": [
+        379,
+        310,
+        33,
+        90
+      ]
+    },
+    "skin": {
+      "bottom": "models/players/mustang/under.tga",
+      "glass": "models/players/mustang/glass.tga",
+      "bumpers": "models/players/mustang/chrome.tga",
+      "body": 0,
+      "roof": 0,
+      "hood": 0,
+      "ldoor": 0,
+      "rdoor": 0,
+      "hlights": "models/players/mustang/hlite.tga",
+      "ilights": "models/players/mustang/ilite.tga",
+      "rlights": "models/players/mustang/tlite.tga"
+    }
+  },
+  "raptor": {
+    "texture": "models-players-raptor-blue.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [346, 131], [389, 129], [443, 129], [485, 131], [482, 232],
+        [481, 235], [479, 236], [352, 236], [350, 235], [349, 232]
+      ]
+    },
+    "extraTextures": [
+      "models-players-raptor-blue_parts.webp"
+    ],
+    "stripeRegions": [
+      [
+        123,
+        229,
+        419,
+        1
+      ],
+      [
+        299,
+        410,
+        419,
+        1
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        419,
+        171,
+        45,
+        180
+      ],
+      "hood": [
+        419,
+        352,
+        43,
+        180
+      ]
+    },
+    "skin": {
+      "b_hlites": "models/players/raptor/hlites.tga",
+      "b_foglites": 0,
+      "b_flites": "models/players/raptor/flites.tga",
+      "b_rooflites": 0,
+      "b_rlites": "models/players/raptor/flites.tga",
+      "b_tlites": "models/players/raptor/tlites.tga",
+      "b_main": 0,
+      "b_facia": 1,
+      "b_spoiler": 1,
+      "b_brushgaurd": 1,
+      "b_under": "models/players/raptor/under.tga",
+      "b_exhaust": 0
+    }
+  },
+  "reaper": {
+    "texture": "models-players-reaper-main_blue.webp",
+    "roofZone": {
+      "layer": 0,
+      "panel": "hood",
+      "neutral": 89,
+      "outline": [
+        [50, 207], [163, 174], [192, 173], [193, 300], [192, 305],
+        [188, 306], [163, 304], [50, 270], [49, 252]
+      ]
+    },
+    "stripeRegions": [
+      [
+        55,
+        155,
+        241
+      ]
+    ],
+    "stripesCoverTrim": true,
+    "numbers": {
+      "hood": [
+        117,
+        241,
+        34,
+        -90,
+        0,
+        1.27
+      ],
+      "rear": [
+        366,
+        244,
+        20,
+        -90
+      ]
+    },
+    "skin": {
+      "b_main": 0,
+      "b_parts": "models/players/reaper/parts_blue.tga",
+      "b_headlites": "models/players/reaper/hlites_blue.tga",
+      "b_taillites": "models/players/reaper/tlites_blue.tga",
+      "b_net01": "models/players/reaper/net_blue.tga",
+      "b_bumper01": "models/players/reaper/bumper_blue.tga"
+    }
+  },
+  "ridgeback": {
+    "texture": "models-players-ridgeback-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [184, 266], [186, 264], [264, 263], [265, 265], [265, 360],
+        [264, 361], [186, 360], [184, 358]
+      ]
+    },
+    "stripeRegions": [
+      [
+        190,
+        252,
+        310
+      ],
+      [
+        304,
+        358,
+        310
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        220,
+        310,
+        28,
+        90
+      ],
+      "hood": [
+        328,
+        310,
+        28,
+        90
+      ]
+    },
+    "skin": {
+      "body_fl": 0,
+      "body_fr": 0,
+      "body_rl": 0,
+      "body_rr": 0,
+      "glass": "models/players/ridgeback/glass.tga",
+      "chassis": "models/players/ridgeback/chassis.tga",
+      "chassis2": "models/players/ridgeback/chassis.tga",
+      "chassis3": "models/players/ridgeback/chassis.tga",
+      "lights": "models/players/ridgeback/lights.tga"
+    }
+  },
+  "roadster": {
+    "texture": "models-players-slingshot-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "panel": "hood",
+      "outline": [
+        [21, 283], [40, 220], [168, 219], [168, 375], [40, 375],
+        [20, 305]
+      ]
+    },
+    "stripeRegions": [
+      [
+        0,
+        136,
+        298
+      ],
+      [
+        388,
+        512,
+        298
+      ]
+    ],
+    "numbers": {
+      "hood": [
+        62,
+        256,
+        27
+      ],
+      "rear": [
+        456,
+        249,
+        29
+      ]
+    },
+    "skin": {
+      "b_glass": "models/players/slingshot/glass_conv.tga",
+      "b_hlites": "models/players/slingshot/hlites.tga",
+      "b_main": "",
+      "b_int": "models/players/slingshot/int.tga",
+      "b_tlites": "models/players/slingshot/tlites.tga",
+      "b_under": "models/players/slingshot/under.tga",
+      "b_steer": "models/gibs/steer.tga"
+    }
+  },
+  "sidepipe": {
+    "texture": "models-players-sidepipe-blue.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [214, 375], [215, 367], [220, 351], [223, 346], [231, 343],
+        [269, 340], [291, 340], [349, 346], [357, 348], [357, 477],
+        [325, 482], [269, 485], [231, 482], [223, 479], [220, 474],
+        [215, 458], [214, 449]
+      ]
+    },
+    "stripeRegions": [
+      [
+        222,
+        346,
+        415
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        276,
+        415,
+        48,
+        -90
+      ],
+      "hood": [
+        95,
+        415,
+        35,
+        -90
+      ]
+    },
+    "skin": {
+      "b_spoiler": 0,
+      "b_chin": 0,
+      "b_pipes": 0,
+      "b_tlites": "models/players/sidepipe/facias.tga",
+      "b_hlites": "models/players/sidepipe/facias.tga",
+      "b_main": 0,
+      "b_hoodvents": 0,
+      "b_tranny": "models/players/sidepipe/tranny.tga",
+      "b_under": "models/players/sidepipe/under.tga"
+    }
+  },
+  "skyline": {
+    "texture": "models-players-skyline-blue_main.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [145, 278], [148, 276], [249, 272], [253, 274], [255, 329],
+        [253, 372], [250, 374], [148, 370], [145, 368]
+      ]
+    },
+    "stripeRegions": [
+      [
+        167,
+        237,
+        321
+      ],
+      [
+        339,
+        394,
+        321
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        200,
+        321,
+        33,
+        90
+      ],
+      "hood": [
+        361,
+        321,
+        29,
+        90
+      ]
+    },
+    "skin": {
+      "bottom": "models/players/skyline/under.tga",
+      "glass": "models/players/skyline/glass.tga",
+      "trim": "models/players/skyline/trim.tga",
+      "chrome": "models/players/skyline/chrome.tga",
+      "grill": "models/players/skyline/grill.tga",
+      "body_fl": 0,
+      "body_fr": 0,
+      "body_rl": 0,
+      "body_rr": 0,
+      "hlights": "models/players/skyline/lights.tga",
+      "ilights": "models/players/skyline/lights.tga",
+      "rlights": "models/players/skyline/tlite.tga"
+    }
+  },
+  "slingshot": {
+    "texture": "models-players-slingshot-blue_main.webp",
+    "roofZone": {
+      "layer": 1,
+      "neutral": 125,
+      "preserveWindow": true,
+      "outline": [
+        [6, 249], [14, 160], [29, 47], [325, 37], [395, 77],
+        [454, 116], [469, 204], [469, 305], [454, 393], [395, 432],
+        [325, 472], [29, 461], [14, 349]
+      ]
+    },
+    "extraTextures": [
+      "models-players-slingshot-roof.webp"
+    ],
+    "tintChannels": [
+      "blue",
+      "none"
+    ],
+    "stripeRegions": [
+      [
+        0,
+        136,
+        298
+      ],
+      [
+        388,
+        512,
+        298
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        285,
+        258,
+        96,
+        -90,
+        1
+      ],
+      "hood": [
+        62,
+        256,
+        27,
+        -90
+      ]
+    },
+    "skin": {
+      "b_glass": "models/players/slingshot/glass.tga",
+      "b_hlites": "models/players/slingshot/hlites.tga",
+      "b_main": 0,
+      "b_tlites": "models/players/slingshot/tlites.tga",
+      "b_under": "models/players/slingshot/under.tga",
+      "b_roof": 1
+    }
+  },
+  "viper": {
+    "texture": "models-players-viper-blue.webp",
+    "roofZone": {
+      "layer": 0,
+      "outline": [
+        [282, 202], [291, 192], [376, 192], [397, 197], [403, 200],
+        [403, 291], [397, 295], [376, 300], [291, 299], [282, 289],
+        [281, 271]
+      ]
+    },
+    "stripeRegions": [
+      [
+        10,
+        190,
+        245
+      ],
+      [
+        282,
+        394,
+        245
+      ],
+      [
+        481,
+        512,
+        245
+      ]
+    ],
+    "numbers": {
+      "roof": [
+        337,
+        245,
+        43
+      ],
+      "hood": [
+        110,
+        244,
+        33
+      ]
+    },
+    "skin": {
+      "Main": "",
+      "Underdoor": "",
+      "Windows": "models/players/viper/windows.tga",
+      "Spoiler": "",
+      "Mirrors": "",
+      "Extras": "",
+      "Platearea": "",
+      "F_lites": "models/players/viper/f_lites_blue.tga",
+      "B_lites": "models/players/viper/r_lites_blue.tga",
+      "Base": "models/players/viper/black.tga"
+    }
+  }
+}

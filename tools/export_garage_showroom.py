@@ -165,6 +165,7 @@ def export_textures(game, target, skins, keys, surfaces, shaders):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game_assets", type=Path, help="Path to the game's baseq3r directory")
+    parser.add_argument("--vehicle", action="append", help="Export this vehicle and retain the other showroom models")
     args = parser.parse_args()
     site = Path(__file__).resolve().parents[1]
     catalog = json.loads((site / "src/data/garageCatalog.json").read_text(encoding="utf-8"))
@@ -172,10 +173,16 @@ def main():
     models = game / "models/players"
     target = site / "public/garage/showroom"
     target.mkdir(parents=True, exist_ok=True)
-    variants = {}
+    manifest_path = target / "materials.json"
+    previous = json.loads(manifest_path.read_text(encoding="utf-8")) if args.vehicle and manifest_path.exists() else {}
+    variants = previous.get("vehicles", {})
+    keys = args.vehicle or list(catalog["vehicles"])
+    if any(key not in catalog["vehicles"] for key in keys):
+        parser.error("--vehicle must name a vehicle from the Garage catalog")
     wheel_names = set()
     shaders = shader_maps(game / "scripts/cars.shader")
-    for key, vehicle in catalog["vehicles"].items():
+    for key in keys:
+        vehicle = catalog["vehicles"][key]
         car = models / key
         body, wheel = export_geometry(car / "body.md3", car / "wheel.md3", target / f"{key}.glb")
         wheel_names.update(wheel)
@@ -183,10 +190,10 @@ def main():
         if any(not paint for paint in paints.values()):
             raise ValueError(f"Missing paint textures for {key}")
         variants[key] = paints
-    rims = export_textures(game, target, models / "wheels", catalog["wheels"], wheel_names, shaders)
+    rims = previous.get("wheels") or export_textures(game, target, models / "wheels", catalog["wheels"], wheel_names, shaders)
     if any("w_rim" not in rim for rim in rims.values()):
         raise ValueError("Missing required wheel texture")
-    (target / "materials.json").write_text(json.dumps({"vehicles": variants, "wheels": rims}, separators=(",", ":")), encoding="utf-8")
+    manifest_path.write_text(json.dumps({"vehicles": variants, "wheels": rims}, separators=(",", ":")), encoding="utf-8")
     print(f"Exported {len(variants)} vehicles, {sum(map(len, variants.values()))} paints and {len(rims)} wheels.")
 
 
