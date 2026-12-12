@@ -88,6 +88,7 @@ function formatDate(iso: string) {
         const addonShots  = (release.screenshots ?? []).filter(Boolean);
         const addonMain   = addonShots[0];
         const addonThumbs = addonShots.slice(1, 5);
+        const hasMultiplePlatforms = (release.platforms?.length ?? 0) > 1;
         return (
           <div class="release-block">
             <div class="release-meta">
@@ -174,7 +175,8 @@ function formatDate(iso: string) {
 
             {/* ── ADDON WITHOUT SCREENSHOTS: simple layout ── */}
             {!isVersion && addonShots.length === 0 && (
-              <div class="release-body addon-layout">
+              <div class:list={['release-body', hasMultiplePlatforms ? 'multi-platform-addon' : 'addon-layout']}>
+                {release.changelog && <div class="addon-desc">{release.changelog}</div>}
                 <div class="platforms-grid">
                   {release.platforms?.map(p => (
                     <a href={p.url ?? '#'} class={`platform-card${p.recommended ? ' recommended' : ''}`} data-counter-download>
@@ -192,7 +194,6 @@ function formatDate(iso: string) {
                     </a>
                   ))}
                 </div>
-                {release.changelog && <div class="addon-desc">{release.changelog}</div>}
               </div>
             )}
 
@@ -309,11 +310,13 @@ function formatDate(iso: string) {
   .changelog-body { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--gray-light); line-height: 1.8; white-space: pre-wrap; word-break: break-word; padding: 16px; border-top: 1px solid #1a1a1a; background: rgba(0,0,0,0.3); }
 
   /* ADDON SIMPLE LAYOUT (no screenshots) */
-  .release-body { }
-  .release-body.addon-layout { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; margin-bottom: 16px; }
-  .addon-layout .platforms-grid { grid-template-columns: 1fr; width: 240px; margin-bottom: 0; }
+  .addon-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 16px; }
+  .addon-layout .platforms-grid { grid-column: 1; grid-row: 1; grid-template-columns: 1fr; margin-bottom: 0; }
+  .addon-layout .addon-desc { grid-column: 2; grid-row: 1; }
   .addon-desc { font-size: 14px; color: var(--gray-light); line-height: 1.7; padding-top: 4px; }
-  .release-body:not(.addon-layout) .platforms-grid { margin-bottom: 16px; }
+  .multi-platform-addon { max-width: 1120px; }
+  .multi-platform-addon .addon-desc { max-width: 76ch; margin-bottom: 16px; padding-top: 0; }
+  .multi-platform-addon .platforms-grid { gap: 8px; }
 
   /* ADDON GALLERY LAYOUT (with screenshots) */
   .addon-gallery-layout { display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: 20px; align-items: start; margin-bottom: 20px; }
@@ -381,12 +384,15 @@ function formatDate(iso: string) {
     .cat-nav { padding: 0 20px; }
     .cat-section { padding: 36px 20px; }
     .platforms-grid { grid-template-columns: 1fr; }
-    .addon-layout { grid-template-columns: 1fr !important; }
-    .addon-layout .platforms-grid { width: 100% !important; }
+    .addon-layout { grid-template-columns: 1fr; }
+    .addon-layout .addon-desc { grid-column: 1; grid-row: 2; }
     .addon-gallery-layout { grid-template-columns: 1fr; }
-    .release-body.addon-layout { grid-template-columns: 1fr; }
+    .multi-platform-addon .platforms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .carousel-btn { display: none; }
     .count-big { font-size: 40px; }
+  }
+  @media (max-width: 459px) {
+    .multi-platform-addon .platforms-grid { grid-template-columns: 1fr; }
   }
 </style>
 
