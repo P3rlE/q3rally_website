@@ -1,0 +1,12 @@
+[Unit]
+Description=SSH socket for the Q3Rally dedicated server dashboard
+
+[Socket]
+ListenStream=/run/q3rally-serveradmin/admin.sock
+SocketUser=@OPERATOR@
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

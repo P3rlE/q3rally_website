@@ -1,0 +1,20 @@
+[Unit]
+Description=Q3Rally read-only dedicated server dashboard
+Requires=q3rally-serveradmin.socket
+After=q3rally-serveradmin.socket
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/q3rally-serveradmin/app.py /etc/q3rally-serveradmin/instances.json
+User=q3rally-serveradmin
+SupplementaryGroups=systemd-journal
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Q3Rally Server Admin</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="brand">Q3RALLY</p>
+        <h1>Server Admin</h1>
+      </div>
+      <div class="refresh">
+        <p id="updated" role="status">Connecting to the host…</p>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <div id="instances" class="instances" aria-label="Dedicated servers"></div>
+    <section id="details" aria-labelledby="selected" hidden>
+      <h2 id="selected"></h2>
+      <div class="details-grid">
+        <section class="panel" aria-labelledby="players-title">
+          <h3 id="players-title">Players</h3>
+          <p id="roster-status"></p>
+          <table id="roster-table" hidden>
+            <thead><tr><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Ping</th></tr></thead>
+            <tbody id="players"></tbody>
+          </table>
+        </section>
+        <section class="panel" aria-labelledby="ladder-title">
+          <h3 id="ladder-title">Ladder uploads</h3>
+          <p class="last-upload" id="last-upload"></p>
+          <ul class="events" id="uploads"></ul>
+        </section>
+      </div>
+      <section class="panel log-panel" aria-labelledby="logs-title">
+        <h3 id="logs-title">Server log</h3>
+        <ul class="events" id="logs"></ul>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

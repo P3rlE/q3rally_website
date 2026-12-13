@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Racing / DM",
+    "unit": "q3rally-v09-racing-dm.service",
+    "port": 27970
+  },
+  {
+    "name": "Drag Race / Autoball",
+    "unit": "q3rally-v09-drag-autoball.service",
+    "port": 27971
+  }
+]
