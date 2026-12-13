@@ -88,3 +88,11 @@ select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
 @media (max-width: 800px) {
   .maintenance-grid { grid-template-columns: 1fr; }
 }
+.ladder-alert { color: var(--warning); font-size: .85rem; }
+.rotation-history { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.rotation-history h4 { margin: 0 0 8px; }
+.rotation-history select { max-width: 100%; }
+#history-preview table { margin-bottom: 10px; }
+#history-preview th, #history-preview td { vertical-align: top; overflow-wrap: anywhere; }
+#restart-form label { display: grid; gap: 4px; font-size: .85rem; }
+#restart-details:empty { display: none; }

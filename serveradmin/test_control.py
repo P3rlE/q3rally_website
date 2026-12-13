@@ -54,7 +54,7 @@ class RestartTest(unittest.TestCase):
                 patch.object(control, "service", return_value={"ActiveState": "active", "InvocationID": "old"}) as service, \
                 patch.object(control, "occupancy") as occupancy, patch.object(control, "command") as command:
             at = control.now()
-            job = {"id": "test", "at": (at + timedelta(minutes=5)).isoformat(), "state": "scheduled"}
+            job = {"id": "test", "at": (at + timedelta(minutes=6)).isoformat(), "state": "scheduled"}
             control.store_restart(ENTRY, job)
             control.due(ENTRY)
             occupancy.assert_not_called()

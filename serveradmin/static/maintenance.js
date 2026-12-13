@@ -12,6 +12,7 @@
   let request;
   let managed = false;
   let job = null;
+  let versions = [];
 
   function button(label, action, className) {
     const element = node("button", label, className ?? "action");
@@ -52,7 +53,10 @@
   }
 
   async function perform(action, messageId, callback, body) {
-    if (request) return;
+    if (request) {
+      if (body !== undefined) setMessage(messageId, "A maintenance request is running. Try again shortly.", true);
+      return;
+    }
     const target = port;
     const task = api(target, action, body);
     request = task;
@@ -89,6 +93,13 @@
       ? job.state.charAt(0).toUpperCase() + job.state.slice(1) + " · " +
         new Date(job.at).toLocaleString() + " · " + job.message
       : "No restart planned.";
+    const details = [];
+    if (job?.repeat) details.push("Weekly in " + job.repeat.zone);
+    if (job?.lastCompletedAt) details.push("Previous restart verified " + formattedTime(job.lastCompletedAt));
+    if (job?.notices?.waiting === "sent") details.push("Players notified");
+    else if (job?.notices?.advance === "sent") details.push("Advance warning sent");
+    else if (job?.notices?.waiting || job?.notices?.advance) details.push("Player notice not confirmed");
+    byId("restart-details").textContent = details.join(" · ");
   }
 
   function updateJob(data) {
@@ -200,6 +211,7 @@
     updateJob(data);
     if (data.rotation.error) {
       byId("rotation-editor").hidden = true;
+      showHistory(false);
       setMessage("rotation-message", data.rotation.error, true);
       return;
     }
@@ -207,7 +219,7 @@
     let draft = drafts.get(port);
     if (!draft?.dirty) {
       const defaults = Object.fromEntries(data.rotation.rows.map((row) => [row.mode, { ...row }]));
-      draft = { ...data.rotation, defaults, dirty: false };
+      draft = { ...data.rotation, savedRows: data.rotation.rows.map((row) => ({ ...row })), defaults, dirty: false };
       drafts.set(port, draft);
     }
     setMessage("rotation-message", draft.dirty ? "Unsaved changes." : "");
@@ -217,6 +229,8 @@
   async function select(target) {
     if (port === target) return;
     port = target;
+    versions = [];
+    showHistory(false);
     request = null;
     managed = false;
     panel.hidden = true;
@@ -229,6 +243,74 @@
     setMessage("maintenance-message", "");
     await perform("settings", "maintenance-message", loadSettings);
     if (port === target && managed) refreshRoster();
+  }
+
+  function showHistory(visible) {
+    byId("rotation-history").hidden = !visible;
+    byId("rotation-history-open").setAttribute("aria-expanded", String(visible));
+  }
+
+  function describeRow(row, modes) {
+    if (!row) return "—";
+    const settings = limits.map(([key, title]) => title + " " + row[key]);
+    if (row.kickBots) settings.push("Clear bots");
+    return row.map + " · " + (modes[row.mode] ?? "Mode " + row.mode) + " · " + settings.join(", ");
+  }
+
+  function renderHistoryPreview() {
+    const preview = byId("history-preview");
+    const restore = byId("history-restore");
+    const selected = versions.find((version) => version.id === byId("history-backup").value);
+    const draft = drafts.get(port);
+    preview.replaceChildren();
+    restore.hidden = true;
+    if (!selected || !draft) return;
+    const differences = [];
+    const size = Math.max(draft.savedRows.length, selected.rows.length);
+    for (let index = 0; index < size; index += 1) {
+      const current = describeRow(draft.savedRows[index], draft.modes);
+      const backup = describeRow(selected.rows[index], draft.modes);
+      if (current !== backup) differences.push([String(index + 1), current, backup]);
+    }
+    if (!differences.length) {
+      preview.append(node("p", "This backup matches the current saved rotation.", "muted"));
+      return;
+    }
+    const table = node("table");
+    const header = node("thead");
+    const headings = node("tr");
+    for (const text of ["Position", "Current rotation", "Backup"]) {
+      const heading = node("th", text);
+      heading.scope = "col";
+      headings.append(heading);
+    }
+    header.append(headings);
+    const rows = node("tbody");
+    for (const values of differences) {
+      const row = node("tr");
+      row.append(...values.map((value) => node("td", value)));
+      rows.append(row);
+    }
+    table.append(header, rows);
+    preview.append(table);
+    restore.hidden = false;
+  }
+
+  function loadHistory() {
+    const picker = byId("history-backup");
+    const previous = picker.value;
+    byId("history-picker").hidden = true;
+    byId("history-restore").hidden = true;
+    byId("history-preview").replaceChildren();
+    setMessage("history-message", "Loading backups…");
+    return perform("rotation-history", "history-message", (data) => {
+      versions = data.versions;
+      picker.replaceChildren(...versions.map((version) => option(formattedTime(version.at), version.id)));
+      if (versions.some((version) => version.id === previous)) picker.value = previous;
+      byId("history-picker").hidden = !versions.length;
+      setMessage("history-message", versions.length ? "" : "No rotation backups have been saved yet.");
+      renderHistoryPreview();
+    });
   }
 
   function renderRoster(data) {
@@ -287,9 +369,35 @@
     perform("settings", "rotation-message", (data) => {
       drafts.delete(port);
       loadSettings(data);
+      renderHistoryPreview();
     });
   });
-  byId("rotation-editor").addEventListener("submit", (event) => {
+  byId("rotation-history-open").addEventListener("click", () => {
+    if (request) return;
+    const visible = byId("rotation-history").hidden;
+    showHistory(visible);
+    if (visible) loadHistory();
+  });
+  byId("history-backup").addEventListener("change", renderHistoryPreview);
+  byId("history-restore").addEventListener("click", async () => {
+    const draft = drafts.get(port);
+    const backup = versions.find((version) => version.id === byId("history-backup").value);
+    if (request || !draft || !backup) return;
+    const notice = draft.dirty ? " Unsaved changes in this editor will be discarded." : "";
+    if (!window.confirm("Restore the rotation from " + formattedTime(backup.at) + " for the next restart?" + notice)) return;
+    const target = port;
+    let restored = false;
+    await perform("restore-rotation", "history-message", () => { restored = true; }, {
+      id: backup.id, revision: draft.revision,
+    });
+    if (!restored || target !== port) return;
+    drafts.delete(port);
+    await perform("settings", "rotation-message", loadSettings);
+    if (target !== port) return;
+    setMessage("rotation-message", "Restored for the next game-server restart.");
+    await loadHistory();
+  });
+  byId("rotation-editor").addEventListener("submit", async (event) => {
     event.preventDefault();
     const draft = drafts.get(port);
     const rows = draft.rows.map((row) => ({ ...row }));
@@ -297,16 +405,22 @@
       setMessage("rotation-message", "Enter a valid number for each match limit.", true);
       return;
     }
-    perform("save-rotation", "rotation-message", (data) => {
+    const target = port;
+    let saved = false;
+    await perform("save-rotation", "rotation-message", (data) => {
+      saved = true;
       draft.revision = data.revision;
+      draft.savedRows = rows.map((row) => row.mode === 9 ? { ...row, kickBots: true, bot_minplayers: 0 } : row);
       draft.dirty = JSON.stringify(draft.rows) !== JSON.stringify(rows);
       byId("rotation-save").disabled = !draft.dirty;
       setMessage("rotation-message", draft.dirty ? "Saved. New unsaved changes remain." : "Saved for the next game-server restart.");
     }, { revision: draft.revision, rows });
+    if (saved && target === port && !byId("rotation-history").hidden) loadHistory();
   });
   byId("restart-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    const date = new Date(byId("restart-at").value);
+    const localAt = byId("restart-at").value;
+    const date = new Date(localAt);
     if (!Number.isFinite(date.getTime()) || date.getTime() <= Date.now()) {
       setMessage("restart-message", "Choose a future date and time.", true);
       return;
@@ -315,7 +429,10 @@
       updateJob(data);
       setMessage("restart-message", "");
       event.target.reset();
-    }, { at: date.toISOString() });
+    }, {
+      at: date.toISOString(), localAt, repeat: byId("restart-repeat").value,
+      zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
   });
   byId("restart-cancel").addEventListener("click", () => {
     if (job) perform("cancel", "restart-message", (data) => {
