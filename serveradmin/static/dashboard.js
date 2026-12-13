@@ -81,6 +81,9 @@ function render(snapshot) {
     card.append(title);
     if (instance.game?.version) card.append(node("p", instance.game.version, "version"));
     metrics(card, instance);
+    if (instance.ladderHealth?.failures >= 2 || instance.ladderHealth?.dropped) {
+      card.append(node("p", "Ladder upload problems", "ladder-alert"));
+    }
     return card;
   }));
   if (focusedPort) {
@@ -106,6 +109,15 @@ function render(snapshot) {
   byId("last-upload").textContent = active.lastUpload
     ? `Last success · ${formattedTime(active.lastUpload.time)} · ${active.lastUpload.message}`
     : active.uploads === null ? "Upload status unavailable" : "No successful upload in the available journal.";
+  const health = active.ladderHealth;
+  const alert = byId("ladder-alert");
+  alert.hidden = !(health && (health.failures >= 2 || health.dropped));
+  if (!alert.hidden) {
+    const count = health.failures === 1 ? "One recent upload failed." : health.failures + " recent uploads failed in a row.";
+    const dropped = health.dropped ? " At least one upload was dropped." : "";
+    const reason = [health.reason, health.http && "HTTP " + health.http].filter(Boolean).join(" · ");
+    alert.textContent = count + dropped + (reason ? " Latest: " + reason + "." : "");
+  }
   fillEvents("uploads", active.uploads, "No recent upload events.", unavailable);
   fillEvents("logs", active.logs, "No journal entries for this service.", unavailable);
   document.dispatchEvent(new CustomEvent("q3rally-instance", { detail: active.port }));

@@ -13,7 +13,7 @@ const tunnel = 'ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:/run/q3rall
   <Nav slot="nav" active="/serveradmin" build={build} />
   <header class="intro">
     <h1>Server Admin</h1>
-    <p>Monitor players, maps, logs and Ladder uploads on your Q3Rally servers. Edit map rotations, schedule restarts, and manage players and bots on supported v0.9 instances from the same dashboard.</p>
+    <p>Monitor players, maps, logs and Ladder uploads on your Q3Rally servers. Edit or restore map rotations, plan weekly maintenance, and manage players and bots on supported v0.9 instances.</p>
   </header>
   <div class="guide">
     <section aria-labelledby="requirements-title">
@@ -27,8 +27,11 @@ const tunnel = 'ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:/run/q3rall
     </section>
     <section aria-labelledby="install-title">
       <h2 id="install-title">Install on your Linux host</h2>
+      <p>Copy the <a href={sourceUrl}>serveradmin directory</a> to your host. Run the setup assistant there to discover your game servers and see which ones support maintenance. The assistant uses <code>ss</code> from iproute2.</p>
+      <div class="command"><pre><code>sudo python3 setup.py --operator operator</code></pre></div>
+      <p>The setup assistant can generate both configuration files. You can also fill in the examples by hand.</p>
       <ol>
-        <li>Copy the <a href={sourceUrl}>serveradmin directory and example files</a> to your host. In <code>instances.json</code>, set the display name and local UDP port of each server. Add its systemd unit for logs and Ladder upload history.</li>
+        <li>In <code>instances.json</code>, set the display name and local UDP port of each server. Add its systemd unit for logs and Ladder upload history.</li>
         <li>To enable maintenance, copy <code>managed.example.json</code> to <code>managed.json</code>. List the servers you want to manage, using the same unit names and ports as in <code>instances.json</code>.</li>
         <li>Run the command below from the <code>serveradmin</code> directory. Replace <code>operator</code> with your SSH account. For a monitoring-only installation, omit <code>managed.json</code> on the first install.</li>
       </ol>

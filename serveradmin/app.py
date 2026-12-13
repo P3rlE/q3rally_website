@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent
 PAGE = "/serveradmin/"
 CONTROL_SOCKET = "/run/q3rally-serveradmin/control.sock"
 CONTROL_ROUTE = re.compile(r"/serveradmin/api/instances/([0-9]{1,5})/([a-z-]+)\Z")
-READ_ACTIONS = {"settings", "restart", "roster"}
-WRITE_ACTIONS = {"save-rotation", "schedule", "cancel", "kick", "add-bot"}
+READ_ACTIONS = {"settings", "restart", "roster", "rotation-history"}
+WRITE_ACTIONS = {"save-rotation", "restore-rotation", "schedule", "cancel", "kick", "add-bot"}
 MAX_BODY = 24 * 1024
 CONSOLE_LOG = re.compile(r"^\s*(?:q3admin-[a-f0-9]{24}-(?:begin|end)\s*$|\d{1,2}\s+-?\d+\s+(?:CON|ZMB|\d+)\s+.*\^7\S+\s+\d+\s*$)")
 OOB = b"\xff\xff\xff\xff"
@@ -40,6 +40,9 @@ SENSITIVE = re.compile(
 )
 UPLOADS = r"^Ladder: (uploaded |upload failed |upload dropped |submitting )"
 UPLOADED = r"^Ladder: uploaded (match|ghost) "
+UPLOAD_FAILURE = re.compile(
+    r"^Ladder: upload (?P<status>failed|dropped) for [a-z]+ \S+ \((?P<reason>.*), HTTP (?P<code>-?[0-9]{1,3})\)"
+)
 STATIC = {
     PAGE: ("index.html", "text/html; charset=utf-8"),
     PAGE + "dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
@@ -146,9 +149,35 @@ def game_status(port):
     }
 
 
+def ladder_event(message, hidden):
+    if re.match(UPLOADED, message):
+        return {"outcome": "success"}
+    if not (match := UPLOAD_FAILURE.match(message)):
+        return {}
+    code = int(match["code"])
+    reason = "Details hidden in the dashboard" if hidden else CONTROLS.sub(" ", match["reason"]).strip()[:140]
+    return {"outcome": match["status"], "reason": reason, "http": code if 100 <= code <= 599 else None}
+
+
+def ladder_health(events):
+    if events is None:
+        return None
+    failures = []
+    for event in events:
+        if event.get("outcome") == "success":
+            break
+        if event.get("outcome") in {"failed", "dropped"}:
+            failures.append(event)
+    if not failures:
+        return {"failures": 0}
+    latest = failures[0]
+    return {"failures": len(failures), "dropped": any(item["outcome"] == "dropped" for item in failures),
+            "reason": latest["reason"], "http": latest["http"], "time": latest["time"]}
+
+
 def read_journal(unit, limit, pattern=None):
     args = [
-        "journalctl", "--quiet", "--no-pager", "--output=json",
+        "journalctl", "--quiet", "--no-pager", "--reverse", "--output=json",
         "--output-fields=MESSAGE,__REALTIME_TIMESTAMP",
         f"--unit={unit}", f"--lines={limit}",
     ]
@@ -169,9 +198,11 @@ def read_journal(unit, limit, pattern=None):
             ).isoformat(timespec="seconds")
         except (KeyError, TypeError, OverflowError, OSError, ValueError):
             continue
-        message = "[Sensitive log line hidden]" if SENSITIVE.search(message) else CONTROLS.sub(" ", message)
-        entries.append({"time": timestamp, "message": message[:1200]})
-    return list(reversed(entries))
+        hidden = bool(SENSITIVE.search(message))
+        details = ladder_event(message, hidden) if pattern == UPLOADS else {}
+        message = "[Sensitive log line hidden]" if hidden else CONTROLS.sub(" ", message)
+        entries.append({"time": timestamp, "message": message[:1200], **details})
+    return entries
 
 
 def collect(instance):
@@ -190,6 +221,7 @@ def collect(instance):
         "logs": logs,
         "uploads": uploads,
         "lastUpload": latest[0] if latest else None,
+        "ladderHealth": ladder_health(uploads),
     }
 
 

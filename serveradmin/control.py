@@ -19,6 +19,7 @@ import sys
 import tempfile
 import time
 from zipfile import BadZipFile, ZipFile
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 CONFIG = Path("/etc/q3rally-serveradmin/managed.json")
@@ -49,6 +50,12 @@ BOT_FILE = re.compile(r"scripts/(?:bots\.txt|[a-z0-9_-]+\.bot)", re.I)
 BOT_NAME = re.compile(rf'(?:^|[\s{{])name\s+"?({BOT})(?:"|\s|}})', re.I)
 OOB = b"\xff" * 4
 PENDING = {"scheduled", "waiting", "restarting"}
+RESTART_LEAD = timedelta(minutes=5)
+RESTART_NOTICES = {
+    "advance": "Server maintenance is due within five minutes. Restart when all players have disconnected.",
+    "waiting": "Server maintenance is due. The server will restart when all players have disconnected.",
+}
+BACKUP_ID = re.compile(r"[0-9]{16,20}")
 
 
 class Rejected(ValueError):
@@ -122,6 +129,40 @@ def render_rotation(data, rows, allowed_modes, maps):
     return (before + "".join(result) + after).encode("utf-8")
 
 
+def rotation_backup(entry, identifier):
+    if not isinstance(identifier, str) or not BACKUP_ID.fullmatch(identifier):
+        raise Rejected("Invalid rotation backup.")
+    path = STATE / f"{entry['state']}-{identifier}.cfg"
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    except FileNotFoundError:
+        raise Rejected("That rotation backup no longer exists.", 404) from None
+    with os.fdopen(fd, "rb") as file:
+        info = os.fstat(file.fileno())
+        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= LIMIT:
+            raise Rejected("Could not read the rotation backup.", 409)
+        _, rows, _, _ = rotation_parts(file.read(LIMIT + 1))
+    return rows
+
+
+def rotation_history(entry):
+    prefix = entry["state"] + "-"
+    identifiers = sorted(
+        (path.stem[len(prefix):] for path in STATE.glob(f"{prefix}*.cfg")
+         if BACKUP_ID.fullmatch(path.stem[len(prefix):])),
+        key=int, reverse=True,
+    )
+    versions = []
+    for identifier in identifiers[:20]:
+        try:
+            rows = rotation_backup(entry, identifier)
+            at = datetime.fromtimestamp(int(identifier) / 1_000_000_000, timezone.utc)
+        except (OSError, ValueError, OverflowError):
+            continue
+        versions.append({"id": identifier, "at": at.isoformat(), "rows": rows})
+    return versions
+
+
 def game_assets(entry, current_rows=()):
     maps, types, bots = set(), {}, {}
     directories = (Path(entry["base"]) / "baseq3r", Path("/var/lib") / entry["state"] / "baseq3r")
@@ -181,6 +222,15 @@ def rotation_directory(entry):
             os.close(directory)
     finally:
         os.close(parent)
+
+
+def validate_managed_rotation(entry):
+    with rotation_directory(entry) as directory:
+        data, _ = read_rotation(directory)
+    _, rows, _, _ = rotation_parts(data)
+    maps, _ = game_assets(entry, rows)
+    if any(row["mode"] not in maps.get(row["map"], set()) for row in rows):
+        raise Rejected("A rotation map or mode is outside the managed configuration.", 409)
 
 
 def read_rotation(directory):
@@ -367,9 +417,83 @@ def now():
     return datetime.now(timezone.utc)
 
 
+def parse_schedule(body, current_time):
+    try:
+        value = body.get("at")
+        if not isinstance(value, str) or len(value) >= 40:
+            raise ValueError()
+        at = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
+        if at.utcoffset() is None or not current_time < at <= current_time + timedelta(days=366):
+            raise ValueError()
+    except (ValueError, OverflowError):
+        raise Rejected("Choose a future time within the next year.") from None
+    job = {"id": secrets.token_hex(12), "at": at.astimezone(timezone.utc).isoformat(),
+           "state": "scheduled", "message": "Waiting for the planned time."}
+    repeat = body.get("repeat", "once")
+    if repeat == "once":
+        return job
+    if repeat != "weekly":
+        raise Rejected("Choose a one-time or weekly restart.")
+    try:
+        zone, local = body.get("zone"), body.get("localAt")
+        if not isinstance(zone, str) or not 1 <= len(zone) <= 80:
+            raise ValueError()
+        if not isinstance(local, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}", local):
+            raise ValueError()
+        timezone_rule = ZoneInfo(zone)
+        wall_time = datetime.fromisoformat(local)
+        if not any(wall_time.replace(tzinfo=timezone_rule, fold=fold).astimezone(timezone.utc) == at
+                   for fold in (0, 1)):
+            raise ValueError()
+    except (ValueError, ZoneInfoNotFoundError, OverflowError):
+        raise Rejected("Choose a valid local time and time zone for weekly restarts.") from None
+    return {**job, "repeat": {"zone": zone, "localAt": local}}
+
+
+def next_weekly(rule, current_time):
+    zone = ZoneInfo(rule["zone"])
+    first = datetime.fromisoformat(rule["localAt"])
+    days = (current_time.astimezone(zone).date() - first.date()).days
+    occurrence = first + timedelta(weeks=max(1, days // 7))
+    candidate = occurrence.replace(tzinfo=zone).astimezone(timezone.utc)
+    if candidate <= current_time:
+        candidate = (occurrence + timedelta(weeks=1)).replace(tzinfo=zone).astimezone(timezone.utc)
+    return candidate
+
+
+def complete_restart(entry, job, current_time):
+    if "repeat" not in job:
+        return store_restart(entry, {**job, "state": "completed", "message": "Game port verified after restart."})
+    return store_restart(entry, {
+        "id": job["id"], "at": next_weekly(job["repeat"], current_time).isoformat(),
+        "state": "scheduled", "message": "Previous restart verified. Waiting for the next weekly window.",
+        "repeat": job["repeat"], "lastCompletedAt": current_time.isoformat(),
+    })
+
+
+def notify_players(entry, job, phase, invocation):
+    notices = job.get("notices", {})
+    if phase in notices:
+        return job
+    # Persist the attempt before sending so a worker crash cannot repeat a broadcast.
+    job = store_restart(entry, {**job, "notices": {**notices, phase: "attempted"}})
+    message = RESTART_NOTICES[phase]
+    try:
+        lines, _ = console(entry, f'say "{message}"', invocation)
+    except (OSError, Rejected, subprocess.SubprocessError):
+        return job
+    if f"console: {message}" in lines:
+        return store_restart(entry, {**job, "notices": {**job["notices"], phase: "sent"}})
+    return job
+
+
 def due(entry):
     job = load_restart(entry)
-    if not job or job["state"] not in PENDING or datetime.fromisoformat(job["at"]) > now():
+    if not job or job["state"] not in PENDING:
+        return
+    current_time = now()
+    at = datetime.fromisoformat(job["at"])
+    if at > current_time + RESTART_LEAD:
         return
     if job["state"] == "restarting":
         current = service(entry)
@@ -377,23 +501,28 @@ def due(entry):
             current.get("ActiveState") == "active" and current.get("InvocationID")
             and current["InvocationID"] != job["previousInvocation"] and query(entry["port"], "getinfo")
         ):
-            store_restart(entry, {**job, "state": "completed", "message": "Game port verified after restart."})
-        elif now() - datetime.fromisoformat(job["started"]) > timedelta(minutes=2):
+            complete_restart(entry, job, current_time)
+        elif current_time - datetime.fromisoformat(job["started"]) > timedelta(minutes=2):
             store_restart(entry, {**job, "state": "failed", "message": "The game did not come back online after the restart. Check the service log."})
         return
+    if at > current_time and "advance" in job.get("notices", {}):
+        return
     current = service(entry)
-    if current.get("ActiveState") != "active" or not current.get("InvocationID"):
+    invocation = current.get("InvocationID")
+    if current.get("ActiveState") != "active" or not invocation:
         message = "Waiting for the game service to be online."
     else:
         empty, message = occupancy(entry["port"])
-        if empty:
+        if empty is False:
+            job = notify_players(entry, job, "advance" if at > current_time else "waiting", invocation)
+        if at <= current_time and empty:
             job = store_restart(entry, {**job, "state": "restarting", "message": "Restart requested.",
-                                        "started": now().isoformat(), "previousInvocation": current["InvocationID"]})
+                                        "started": current_time.isoformat(), "previousInvocation": invocation})
             result = command("systemctl", "--no-block", "restart", "--", entry["unit"])
             if result.returncode:
                 store_restart(entry, {**job, "state": "failed", "message": "systemd rejected the restart. Check the service log."})
             return
-    if job.get("message") != message or job["state"] != "waiting":
+    if at <= current_time and (job.get("message") != message or job["state"] != "waiting"):
         store_restart(entry, {**job, "state": "waiting", "message": message})
 
 
@@ -410,14 +539,20 @@ def maintenance(entry, action, body):
         except (OSError, ValueError) as error:
             rotation = {"error": str(error) if isinstance(error, Rejected) else "Could not read rollout.cfg."}
         return {"rotation": rotation, "restart": load_restart(entry)}
-    if action == "save-rotation":
+    if action == "rotation-history":
+        return {"versions": rotation_history(entry)}
+    if action in {"save-rotation", "restore-rotation"}:
         with rotation_directory(entry) as directory:
             data, info = read_rotation(directory)
             if body.get("revision") != hashlib.sha256(data).hexdigest():
                 raise Rejected("The rotation changed. Reload it before saving.", 409)
             _, rows, _, _ = rotation_parts(data)
+            selected = body.get("rows")
+            if action == "restore-rotation":
+                selected = rotation_backup(entry, body.get("id"))
+                rows += selected
             maps, _ = game_assets(entry, rows)
-            updated = render_rotation(data, body.get("rows"), entry["modes"], maps)
+            updated = render_rotation(data, selected, entry["modes"], maps)
             if updated != data:
                 write_rotation(directory, data, info, updated, entry["state"])
         return {"revision": hashlib.sha256(updated).hexdigest()}
@@ -427,16 +562,7 @@ def maintenance(entry, action, body):
         current = load_restart(entry)
         if current and current["state"] in PENDING:
             raise Rejected("A restart is already planned. Cancel it before scheduling another.", 409)
-        try:
-            value = body.get("at")
-            at = datetime.fromisoformat(value) if isinstance(value, str) and len(value) < 40 else None
-        except ValueError:
-            at = None
-        current_time = now()
-        if at is None or at.utcoffset() is None or not current_time < at <= current_time + timedelta(days=366):
-            raise Rejected("Choose a future time within the next year.")
-        return {"restart": store_restart(entry, {"id": secrets.token_hex(12), "at": at.astimezone(timezone.utc).isoformat(),
-                                                  "state": "scheduled", "message": "Waiting for the planned time."})}
+        return {"restart": store_restart(entry, parse_schedule(body, now()))}
     if action == "cancel":
         current = load_restart(entry)
         if not current or current["id"] != body.get("id") or current["state"] not in {"scheduled", "waiting"}:
@@ -530,12 +656,10 @@ def main():
         for port, entry in config.items():
             if (port, entry["unit"]) not in dashboard or service(entry).get("LoadState") != "loaded":
                 parser.error(f"{entry['unit']} is missing from the installed dashboard or systemd.")
-            with rotation_directory(entry) as directory:
-                data, _ = read_rotation(directory)
-            _, rows, _, _ = rotation_parts(data)
-            maps, _ = game_assets(entry, rows)
-            if any(row["mode"] not in maps.get(row["map"], set()) for row in rows):
-                parser.error(f"{entry['unit']} has a rotation map or mode outside its managed configuration.")
+            try:
+                validate_managed_rotation(entry)
+            except (OSError, ValueError) as error:
+                parser.error(f"{entry['unit']}: {error}")
     elif args.run_due:
         try:
             with locked():

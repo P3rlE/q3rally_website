@@ -60,6 +60,7 @@
         <section class="panel" aria-labelledby="ladder-title">
           <h3 id="ladder-title">Ladder uploads</h3>
           <p class="last-upload" id="last-upload"></p>
+          <p class="ladder-alert" id="ladder-alert" role="status" hidden></p>
           <ul class="events" id="uploads"></ul>
         </section>
       </div>
@@ -78,19 +79,33 @@
                 <button type="button" class="action" id="rotation-add">Add map</button>
                 <button type="button" class="action" id="rotation-reload">Reload rotation</button>
                 <button type="submit" class="action primary" id="rotation-save" disabled>Save rotation</button>
+                <button type="button" class="action" id="rotation-history-open" aria-expanded="false" aria-controls="rotation-history">History</button>
               </div>
             </form>
             <p id="rotation-message" class="feedback" role="status"></p>
+            <section id="rotation-history" class="rotation-history" aria-labelledby="history-title" hidden>
+              <h4 id="history-title">Saved rotations</h4>
+              <p id="history-message" class="feedback" role="status"></p>
+              <label id="history-picker" hidden>Backup <select id="history-backup"></select></label>
+              <div id="history-preview"></div>
+              <button type="button" class="action" id="history-restore" hidden>Restore this rotation</button>
+            </section>
           </section>
           <section class="panel" aria-labelledby="restart-title">
             <h3 id="restart-title">Scheduled restart</h3>
-            <p class="muted">The server waits until the planned time has passed and no human players are connected. Times use your browser's time zone.</p>
+            <p class="muted">The server waits until the planned time has passed and no human players are connected. The game warns connected players about planned maintenance. Times use your browser's time zone.</p>
             <p id="restart-summary" class="feedback" role="status"></p>
+            <p id="restart-details" class="muted"></p>
             <button type="button" class="action" id="restart-cancel" hidden>Cancel restart</button>
             <form id="restart-form">
-              <label for="restart-at">Date and time</label>
               <div class="action-row">
-                <input type="datetime-local" id="restart-at" required>
+                <label>Date and time <input type="datetime-local" id="restart-at" required></label>
+                <label>Repeat
+                  <select id="restart-repeat">
+                    <option value="once">Once</option>
+                    <option value="weekly">Weekly</option>
+                  </select>
+                </label>
                 <button type="submit" class="action primary">Schedule restart</button>
               </div>
             </form>
