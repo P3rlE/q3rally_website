@@ -1,0 +1,16 @@
+[
+  {
+    "unit": "q3rally-v09-racing-dm.service",
+    "port": 27970,
+    "state": "q3rally-v09-racing-dm",
+    "base": "/opt/q3rally-v0.9",
+    "modes": [0, 6]
+  },
+  {
+    "unit": "q3rally-v09-drag-autoball.service",
+    "port": 27971,
+    "state": "q3rally-v09-drag-autoball",
+    "base": "/opt/q3rally-v0.9",
+    "modes": [9, 23]
+  }
+]

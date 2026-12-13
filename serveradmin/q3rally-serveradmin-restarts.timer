@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the Q3Rally Dedicated Server restart queue
+
+[Timer]
+OnBootSec=20s
+OnUnitInactiveSec=15s
+AccuracySec=3s
+
+[Install]
+WantedBy=timers.target

@@ -108,6 +108,7 @@ function render(snapshot) {
     : active.uploads === null ? "Upload status unavailable" : "No successful upload in the available journal.";
   fillEvents("uploads", active.uploads, "No recent upload events.", unavailable);
   fillEvents("logs", active.logs, "No journal entries for this service.", unavailable);
+  document.dispatchEvent(new CustomEvent("q3rally-instance", { detail: active.port }));
 }
 
 async function refresh() {
@@ -136,4 +137,4 @@ async function refresh() {
 byId("refresh").addEventListener("click", refresh);
 window.setInterval(() => { if (!document.hidden) refresh(); }, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
-refresh();
+window.addEventListener("DOMContentLoaded", refresh);

@@ -1,5 +1,5 @@
 [Unit]
-Description=Q3Rally read-only dedicated server dashboard
+Description=Q3Rally dedicated server dashboard
 Requires=q3rally-serveradmin.socket
 After=q3rally-serveradmin.socket
 

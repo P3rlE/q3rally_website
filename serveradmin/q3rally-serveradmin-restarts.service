@@ -1,0 +1,19 @@
+[Unit]
+Description=Run due Q3Rally Dedicated Server restarts
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/q3rally-serveradmin/control.py --run-due
+UMask=0077
+TimeoutStartSec=30s
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost
