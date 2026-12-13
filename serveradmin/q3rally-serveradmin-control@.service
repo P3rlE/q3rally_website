@@ -1,0 +1,22 @@
+[Unit]
+Description=Q3Rally maintenance request
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I /opt/q3rally-serveradmin/control.py
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+UMask=0077
+RuntimeMaxSec=25s
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=localhost

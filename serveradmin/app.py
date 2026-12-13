@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Q3Rally service dashboard for a systemd-activated SSH socket."""
+"""Q3Rally service dashboard for a systemd-activated SSH socket."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -19,6 +19,12 @@ import time
 
 ROOT = Path(__file__).resolve().parent
 PAGE = "/serveradmin/"
+CONTROL_SOCKET = "/run/q3rally-serveradmin/control.sock"
+CONTROL_ROUTE = re.compile(r"/serveradmin/api/instances/([0-9]{1,5})/([a-z-]+)\Z")
+READ_ACTIONS = {"settings", "restart", "roster"}
+WRITE_ACTIONS = {"save-rotation", "schedule", "cancel", "kick", "add-bot"}
+MAX_BODY = 24 * 1024
+CONSOLE_LOG = re.compile(r"^\s*(?:q3admin-[a-f0-9]{24}-(?:begin|end)\s*$|\d{1,2}\s+-?\d+\s+(?:CON|ZMB|\d+)\s+.*\^7\S+\s+\d+\s*$)")
 OOB = b"\xff\xff\xff\xff"
 MODES = {0: "Racing", 6: "Deathmatch", 9: "Drag Race", 23: "Autoball"}
 UNIT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.@-]*\.service\Z")
@@ -38,6 +44,7 @@ STATIC = {
     PAGE: ("index.html", "text/html; charset=utf-8"),
     PAGE + "dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
     PAGE + "dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
+    PAGE + "maintenance.js": ("maintenance.js", "text/javascript; charset=utf-8"),
 }
 
 
@@ -155,7 +162,7 @@ def read_journal(unit, limit, pattern=None):
         try:
             raw = json.loads(line)
             message = raw["MESSAGE"]
-            if not isinstance(message, str):
+            if not isinstance(message, str) or CONSOLE_LOG.search(message):
                 continue
             timestamp = datetime.fromtimestamp(
                 int(raw["__REALTIME_TIMESTAMP"]) / 1_000_000, timezone.utc,
@@ -240,9 +247,59 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(body)
 
-    def do_GET(self):
+    def local_host(self):
         hosts = self.headers.get_all("Host") or []
-        if len(hosts) != 1 or not LOCAL_HOST.fullmatch(hosts[0]):
+        return hosts[0] if len(hosts) == 1 and LOCAL_HOST.fullmatch(hosts[0]) else None
+
+    def send_json(self, status, data):
+        self.send_content(status, json.dumps(data).encode(), "application/json")
+
+    def control(self, route, body):
+        port, action = int(route[1]), route[2]
+        if not any(instance["port"] == port and instance.get("unit") for instance in self.dashboard.instances):
+            self.send_json(404, {"error": "Maintenance is unavailable for this instance."})
+            return
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+                conn.settimeout(8)
+                conn.connect(CONTROL_SOCKET)
+                conn.sendall(json.dumps({"port": port, "action": action, "body": body}).encode() + b"\n")
+                with conn.makefile("rb") as stream:
+                    response = json.loads(stream.readline(256 * 1024))
+            self.send_json(response["status"], response["data"])
+        except FileNotFoundError:
+            self.send_json(404, {"error": "Maintenance is unavailable for this instance."})
+        except (OSError, ValueError, KeyError):
+            self.send_json(503, {"error": "Could not reach the maintenance service."})
+
+    def do_POST(self):
+        host = self.local_host()
+        origins = self.headers.get_all("Origin") or []
+        if not host or origins != [f"http://{host}"] or self.headers.get("Sec-Fetch-Site") not in (None, "same-origin"):
+            self.send_json(403, {"error": "Open this dashboard through your local SSH tunnel."})
+            return
+        route = CONTROL_ROUTE.fullmatch(self.path)
+        if not route or route[2] not in WRITE_ACTIONS:
+            self.send_json(404, {"error": "Unknown maintenance action."})
+            return
+        lengths = self.headers.get_all("Content-Length") or []
+        if self.headers.get_content_type() != "application/json" or self.headers.get("Transfer-Encoding"):
+            self.send_json(415, {"error": "Use a JSON request."})
+            return
+        if len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,6}", lengths[0]) or int(lengths[0]) > MAX_BODY:
+            self.send_json(413, {"error": "Invalid maintenance request size."})
+            return
+        try:
+            body = json.loads(self.rfile.read(int(lengths[0])))
+            if not isinstance(body, dict):
+                raise ValueError("Expected an object.")
+        except (OSError, ValueError, RecursionError):
+            self.send_json(400, {"error": "Invalid JSON request."})
+            return
+        self.control(route, body)
+
+    def do_GET(self):
+        if self.local_host() is None:
             self.send_content(403, b"Open this dashboard through your local SSH tunnel.", "text/plain")
             return
         if self.path in ("/", "/serveradmin"):
@@ -254,6 +311,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 self.send_content(403, b"Cross-origin access is disabled.", "text/plain")
                 return
             self.send_content(200, self.dashboard.snapshot(), "application/json")
+        elif (route := CONTROL_ROUTE.fullmatch(self.path)) and route[2] in READ_ACTIONS:
+            if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+                self.send_json(403, {"error": "Cross-origin access is disabled."})
+            else:
+                self.control(route, {})
         else:
             self.send_content(404, b"Not found.", "text/plain")
 

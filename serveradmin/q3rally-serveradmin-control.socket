@@ -1,0 +1,11 @@
+[Unit]
+Description=Local Q3Rally maintenance request socket
+
+[Socket]
+ListenStream=/run/q3rally-serveradmin/control.sock
+Accept=yes
+SocketUser=q3rally-serveradmin
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=yes
+MaxConnections=4

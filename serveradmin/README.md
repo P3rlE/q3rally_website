@@ -1,6 +1,6 @@
 # Q3Rally Server Admin
 
-Server Admin is a read-only dashboard for existing Linux systemd Dedicated Servers. It shows service health, the current map and mode, the player roster, recent service logs and Ladder upload events. Game data and Ladder credentials stay with the existing game services.
+Server Admin is an SSH-accessible dashboard for existing Linux systemd Dedicated Servers. It shows service health, the current map and mode, the player roster, recent service logs and Ladder upload events. Game data and Ladder credentials stay with the existing game services.
 
 ## Install on your server
 
@@ -11,6 +11,23 @@ sudo bash install.sh operator instances.json
 ```
 
 The installer assigns the web socket to that SSH account with mode `0600`. The app runs under a dedicated non-login account with journal read access. Its HTTP endpoints are limited to the specified units and it accepts only a local browser hostname. The web service is socket activated. Use the same installer to update it.
+
+## Enable maintenance for a game instance
+
+Use `managed.example.json` as a starting point. Only list instances that operators should be able to change. Each must also appear in `instances.json` with the same unit and UDP port. The game must use a systemd unit named `q3rally-<name>.service`, keep its state in `/var/lib/q3rally-<name>`, load `baseq3r/rollout.cfg` at startup, and ship its base assets in the named `/opt` release directory. The supplied profile enables Racing / DM and Drag Race / Autoball on the two official v0.9 units. The v0.8.5 servers can remain in the monitoring configuration.
+
+```bash
+sudo bash install.sh operator instances.json managed.json
+```
+
+The installer keeps the SSH socket permissions and adds a root-only console FIFO for each managed unit. The game reads the FIFO on its next restart. Installing dashboard maintenance does not restart the games. The maintenance service accepts a fixed set of actions from the dashboard's private socket. Game RCON configuration stays with the game. Existing binary and Ladder overrides remain in place.
+
+## Manage a game instance
+
+- **Map rotation** shows the order, map, game mode, match limits and minimum player count. The map list comes from installed BSPs and their game-mode metadata. Existing entries for installed maps are kept when arena metadata is missing. Drag Race opens with both lanes empty of bots. Save writes the next startup rotation and keeps a copy of the preceding configuration in the root-owned `/var/lib/q3rally-serveradmin` directory. Reload rotation if someone else saved first.
+- **Scheduled restart** stores one pending restart per server. Choose a time in your browser's time zone. The host checks about every 15 seconds and waits while human players are present or occupancy is uncertain. An offline game also waits for a verified online response. There is no expiry. Cancel a waiting restart from the dashboard. The queue stays on the host if the browser or SSH tunnel is closed. Completion requires a new service invocation and an answer on the game port.
+- **Player controls** show console slots after the game has picked up its console FIFO. Refresh the list, confirm a kick, or add an installed bot with a skill from 1 to 5. The game can refill bots to meet its current minimum player setting. Raw console status, including player addresses, is available in the host journal to operators with journal access. The dashboard hides the raw address rows.
+- The SSH account that owns the dashboard socket can use every enabled action. Give it only to operators who should have that access.
 
 ## Connect
 

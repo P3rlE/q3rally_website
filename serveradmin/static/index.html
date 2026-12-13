@@ -6,6 +6,7 @@
   <title>Q3Rally Server Admin</title>
   <link rel="stylesheet" href="dashboard.css">
   <script src="dashboard.js" defer></script>
+  <script src="maintenance.js" defer></script>
 </head>
 <body>
   <main>
@@ -32,12 +33,70 @@
             <thead><tr><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Ping</th></tr></thead>
             <tbody id="players"></tbody>
           </table>
+          <div id="player-controls" hidden>
+            <table id="console-roster" hidden>
+              <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Score</th><th scope="col">Ping</th><th scope="col">Action</th></tr></thead>
+              <tbody id="console-players"></tbody>
+            </table>
+            <div class="action-row">
+              <button id="roster-refresh" type="button" class="action">Refresh player controls</button>
+              <form id="add-bot-form" class="action-row" hidden>
+                <label>Bot <select id="bot-name" required></select></label>
+                <label>Skill
+                  <select id="bot-skill">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3" selected>3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                </label>
+                <button type="submit" class="action">Add bot</button>
+              </form>
+            </div>
+            <p id="player-message" class="feedback" role="status"></p>
+          </div>
         </section>
         <section class="panel" aria-labelledby="ladder-title">
           <h3 id="ladder-title">Ladder uploads</h3>
           <p class="last-upload" id="last-upload"></p>
           <ul class="events" id="uploads"></ul>
         </section>
+      </div>
+      <div id="maintenance" hidden>
+        <div class="action-row">
+          <p id="maintenance-message" class="feedback" role="status"></p>
+          <button type="button" class="action" id="maintenance-retry" hidden>Retry maintenance</button>
+        </div>
+        <div id="maintenance-panels" class="maintenance-grid">
+          <section class="panel" aria-labelledby="rotation-title">
+            <h3 id="rotation-title">Map rotation</h3>
+            <p class="muted">Maps run in the order shown. Saved changes load at the next game-server restart.</p>
+            <form id="rotation-editor">
+              <ol id="rotation-list" class="rotation-list"></ol>
+              <div class="action-row">
+                <button type="button" class="action" id="rotation-add">Add map</button>
+                <button type="button" class="action" id="rotation-reload">Reload rotation</button>
+                <button type="submit" class="action primary" id="rotation-save" disabled>Save rotation</button>
+              </div>
+            </form>
+            <p id="rotation-message" class="feedback" role="status"></p>
+          </section>
+          <section class="panel" aria-labelledby="restart-title">
+            <h3 id="restart-title">Scheduled restart</h3>
+            <p class="muted">The server waits until the planned time has passed and no human players are connected. Times use your browser's time zone.</p>
+            <p id="restart-summary" class="feedback" role="status"></p>
+            <button type="button" class="action" id="restart-cancel" hidden>Cancel restart</button>
+            <form id="restart-form">
+              <label for="restart-at">Date and time</label>
+              <div class="action-row">
+                <input type="datetime-local" id="restart-at" required>
+                <button type="submit" class="action primary">Schedule restart</button>
+              </div>
+            </form>
+            <p id="restart-message" class="feedback" role="status"></p>
+          </section>
+        </div>
       </div>
       <section class="panel log-panel" aria-labelledby="logs-title">
         <h3 id="logs-title">Server log</h3>

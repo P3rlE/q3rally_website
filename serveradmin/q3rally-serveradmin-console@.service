@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep the local console FIFO open for %i
+PartOf=%i-console.socket
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/true
+RemainAfterExit=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
