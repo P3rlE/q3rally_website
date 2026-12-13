@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import { getLatestBuild } from '../lib/sanity.js';
+
+const build = await getLatestBuild();
+const installGuide = 'https://github.com/P3rlE/q3rally_website/tree/2aac2271c273d0e548ecf2fe424ae8c2b591b1b7/serveradmin';
+const tunnel = 'ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:/run/q3rally-serveradmin/admin.sock operator@your-server';
+---
+<BaseLayout title="Q3Rally — Server Admin" description="Connect to the Q3Rally Dedicated Server dashboard on your own host over SSH.">
+  <Nav slot="nav" active="/serveradmin" build={build} />
+  <header class="intro">
+    <h1>Server Admin</h1>
+    <p>Check your Dedicated Servers, connected players, service logs and Ladder uploads from your browser.</p>
+  </header>
+  <section class="connect" aria-labelledby="connect-title">
+    <h2 id="connect-title">Connect to your server</h2>
+    <ol>
+      <li><a href={installGuide}>Install Server Admin</a> on your Linux host and set the service name and UDP port of each Q3Rally instance.</li>
+      <li>Replace <code>operator@your-server</code> with your SSH login. Run this command and leave the session open.</li>
+    </ol>
+    <div class="command">
+      <pre><code id="ssh-command">{tunnel}</code></pre>
+      <button type="button" id="copy-command" hidden>Copy</button>
+    </div>
+    <p class="feedback" id="copy-status" role="status"></p>
+    <a class="open-dashboard" href="http://127.0.0.1:8787/serveradmin/">Open local dashboard</a>
+  </section>
+</BaseLayout>
+
+<script>
+  const command = document.getElementById('ssh-command');
+  const copy = document.getElementById('copy-command');
+  const status = document.getElementById('copy-status');
+  if (command && copy && status && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(command.textContent ?? '');
+        status.textContent = 'Command copied.';
+      } catch {
+        status.textContent = 'Select the command and copy it manually.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .intro {
+    padding: clamp(32px, 7vw, 78px) clamp(20px, 6vw, 80px) 36px;
+    background: var(--dark);
+    background-image: var(--stripe);
+    border-bottom: 1px solid #2b2b2b;
+  }
+  h1, h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; line-height: 1; }
+  h1 { font-size: clamp(52px, 8vw, 98px); text-transform: uppercase; }
+  h2 { font-size: 32px; margin-bottom: 18px; }
+  .intro p { color: var(--gray-light); margin-top: 15px; max-width: 62ch; }
+  .connect { padding: clamp(26px, 5vw, 58px) clamp(20px, 6vw, 80px); max-width: 1120px; }
+  ol { padding-left: 1.4rem; color: var(--gray-light); }
+  li + li { margin-top: 9px; }
+  li a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  code { font: .9rem/1.6 ui-monospace, monospace; }
+  .command { margin-top: 16px; border: 1px solid #393939; background: var(--dark2); display: flex; align-items: start; gap: 12px; padding: 12px; }
+  pre { margin: 0; min-width: 0; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+  button { border: 1px solid #575757; padding: 4px 12px; color: var(--white); background: transparent; font: inherit; cursor: pointer; }
+  .feedback { color: var(--gray-light); font-size: .88rem; margin-top: 6px; min-height: 1.4em; }
+  .open-dashboard { display: inline-block; margin-top: 10px; padding: 10px 15px; background: var(--orange); color: var(--black); font-weight: 800; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+</style>
