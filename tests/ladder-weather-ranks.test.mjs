@@ -15,7 +15,7 @@ function client() {
     return elements.get(id);
   };
   const ctx = vm.createContext({
-    API_BASE: 'https://example.test', IMG_BASE: '',
+    API_BASE: 'https://example.test', IMG_BASE: '', URLSearchParams,
     document: { body: {style: {}}, addEventListener() {}, querySelectorAll: () => [], querySelector: element, getElementById: element },
   });
   vm.runInContext(script, ctx);
@@ -71,6 +71,53 @@ test('weather renders in recent activity and full match details', async () => {
   c.ctx.fetch = async () => ({ok: true, json: async () => ({weather:{condition:'snow'}, players:[]})});
   await c.run(`openMatch('snow-match')`);
   assert.ok(c.element('match-content').innerHTML.includes('Weather: Snow'));
+});
+
+test('direct links resolve tab aliases, existing Ghost bookmarks and safe detail URLs', () => {
+  const c = client();
+  assert.equal(c.run("readLadderLink('', '#ghosts').tab"), 'ghosts');
+  assert.equal(c.run("readLadderLink('?tab=matches', '').tab"), 'activity');
+  assert.equal(c.run("readLadderLink('?tab=players', '').tab"), 'rankings');
+  assert.equal(c.run("readLadderLink('?player=Rally%20Driver', '').player"), 'Rally Driver');
+  assert.equal(c.run("readLadderLink('?match=abc-123', '').match"), 'abc-123');
+  assert.equal(c.run("readLadderLink('?match=..', '').match"), null);
+  assert.equal(c.run("detailLink('player', 'Rally & Dirt')"), '?player=Rally%20%26%20Dirt');
+});
+
+test('live flat profile fields retain mode totals, awards and last recorded match', () => {
+  const c = client();
+  const html = c.run(`buildProfileHTML({
+    racingWins: 3, racingCompleted: 8, racingPodiums: 5, racingTotalMs: 96500,
+    ctfCaptures: 6, autoballGoals: 9, excellentAwards: 12, lastIngestedMatchId: 'live-1',
+    career: { fuelUsed: 2 }, modeStats: { GT_RACING: { wins: 4 } },
+  })`);
+  assert.match(html, /Racing[\s\S]*?Wins<\/div><div class="pc-ms-val">4/);
+  assert.match(html, /Played<\/div><div class="pc-ms-val">8/);
+  for (const value of ['Podiums', 'Total time', 'Captures', 'Goals', 'Excellent', '?match=live-1']) {
+    assert.ok(html.includes(value), value);
+  }
+});
+
+test('match details retain finish order, legacy times, and objective statistics', async () => {
+  const c = client();
+  c.ctx.fetch = async () => ({ok: true, json: async () => ({
+    mode: 'GT_RACING', server: {name: 'Dedicated server'},
+    players: [{name: 'First across the line', position: 1, totalRaceMs: 188000, bestLapMs: 93000},
+      {name: 'Fastest lap', position: 2, totalRaceMs: 201000, bestLapMs: 89000}],
+  })});
+  await c.run("openMatch('racing-1')");
+  let html = c.element('match-content').innerHTML;
+  assert.match(html, /Best lap/);
+  assert.match(html, /Total time/);
+  assert.match(html, /Dedicated server/);
+  assert.ok(html.indexOf('First across the line') < html.indexOf('Fastest lap'));
+  c.ctx.fetch = async () => ({ok: true, json: async () => ({
+    mode: 'GT_AUTOBALL', players: [{name: 'Driver', autoballGoals: 3, autoballAssists: 0}],
+  })});
+  await c.run("openMatch('autoball-1')");
+  html = c.element('match-content').innerHTML;
+  assert.match(html, /<th>Goals<\/th><th>Assists<\/th>/);
+  assert.match(html, /<td>3<\/td><td>0<\/td>/);
 });
 
 
