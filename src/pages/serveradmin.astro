@@ -4,28 +4,49 @@ import Nav from '../components/Nav.astro';
 import { getLatestBuild } from '../lib/sanity.js';
 
 const build = await getLatestBuild();
-const installGuide = 'https://github.com/P3rlE/q3rally_website/tree/2aac2271c273d0e548ecf2fe424ae8c2b591b1b7/serveradmin';
+const sourceUrl = 'https://github.com/P3rlE/q3rally_website/tree/main/serveradmin';
+const installGuide = 'https://github.com/Q3Rally-Team/q3rally/wiki/Server-Admin';
+const install = 'sudo bash install.sh operator instances.json managed.json';
 const tunnel = 'ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:/run/q3rally-serveradmin/admin.sock operator@your-server';
 ---
-<BaseLayout title="Q3Rally — Server Admin" description="Connect to the Q3Rally Dedicated Server dashboard on your own host over SSH.">
+<BaseLayout title="Q3Rally — Server Admin" description="Install Q3Rally Server Admin on your Linux host to monitor and manage your dedicated servers over SSH.">
   <Nav slot="nav" active="/serveradmin" build={build} />
   <header class="intro">
     <h1>Server Admin</h1>
-    <p>Check your Dedicated Servers, connected players, service logs and Ladder uploads from your browser.</p>
+    <p>Monitor players, maps, logs and Ladder uploads on your Q3Rally servers. Edit map rotations, schedule restarts, and manage players and bots on supported v0.9 instances from the same dashboard.</p>
   </header>
-  <section class="connect" aria-labelledby="connect-title">
-    <h2 id="connect-title">Connect to your server</h2>
-    <ol>
-      <li><a href={installGuide}>Install Server Admin</a> on your Linux host and set the service name and UDP port of each Q3Rally instance.</li>
-      <li>Replace <code>operator@your-server</code> with your SSH login. Run this command and leave the session open.</li>
-    </ol>
-    <div class="command">
-      <pre><code id="ssh-command">{tunnel}</code></pre>
-      <button type="button" id="copy-command" hidden>Copy</button>
-    </div>
-    <p class="feedback" id="copy-status" role="status"></p>
-    <a class="open-dashboard" href="http://127.0.0.1:8787/serveradmin/">Open local dashboard</a>
-  </section>
+  <div class="guide">
+    <section aria-labelledby="requirements-title">
+      <h2 id="requirements-title">Requirements</h2>
+      <ul>
+        <li>A Linux host with systemd, journald and Python 3.9 or later. Each game instance must answer UDP status queries on local IPv4 loopback.</li>
+        <li>An OpenSSH login with local Unix socket forwarding enabled. An administrator with sudo installs the dashboard. The configured SSH account can use every enabled action.</li>
+        <li>For maintenance, run Q3Rally v0.9 as <code>q3rally-&lt;name&gt;.service</code>. Use <code>/var/lib/q3rally-&lt;name&gt;</code> for game state, load <code>baseq3r/rollout.cfg</code> at startup, and install the release assets under <code>/opt</code>.</li>
+      </ul>
+      <p>The rotation editor supports Racing, Deathmatch, Drag Race and Autoball. Servers with a different layout or version can start with monitoring.</p>
+    </section>
+    <section aria-labelledby="install-title">
+      <h2 id="install-title">Install on your Linux host</h2>
+      <ol>
+        <li>Copy the <a href={sourceUrl}>serveradmin directory and example files</a> to your host. In <code>instances.json</code>, set the display name and local UDP port of each server. Add its systemd unit for logs and Ladder upload history.</li>
+        <li>To enable maintenance, copy <code>managed.example.json</code> to <code>managed.json</code>. List the servers you want to manage, using the same unit names and ports as in <code>instances.json</code>.</li>
+        <li>Run the command below from the <code>serveradmin</code> directory. Replace <code>operator</code> with your SSH account. For a monitoring-only installation, omit <code>managed.json</code> on the first install.</li>
+      </ol>
+      <div class="command"><pre><code>{install}</code></pre></div>
+      <p>Game servers keep running during installation. Saved rotations and player or bot controls take effect after the next restart. Scheduled restarts wait until the game responds and no human players are connected.</p>
+      <p><a href={installGuide}>Read the full setup guide and see an example rotation in the Q3Rally wiki</a>.</p>
+    </section>
+    <section aria-labelledby="connect-title">
+      <h2 id="connect-title">Open the dashboard over SSH</h2>
+      <p>On your computer, replace <code>operator@your-server</code> with your SSH login and hostname. Run the command and keep the session open.</p>
+      <div class="command">
+        <pre><code id="ssh-command">{tunnel}</code></pre>
+        <button type="button" id="copy-command" hidden>Copy</button>
+      </div>
+      <p class="feedback" id="copy-status" role="status"></p>
+      <a class="open-dashboard" href="http://127.0.0.1:8787/serveradmin/">Open local dashboard</a>
+    </section>
+  </div>
 </BaseLayout>
 
 <script>
@@ -56,10 +77,13 @@ const tunnel = 'ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:/run/q3rall
   h1 { font-size: clamp(52px, 8vw, 98px); text-transform: uppercase; }
   h2 { font-size: 32px; margin-bottom: 18px; }
   .intro p { color: var(--gray-light); margin-top: 15px; max-width: 62ch; }
-  .connect { padding: clamp(26px, 5vw, 58px) clamp(20px, 6vw, 80px); max-width: 1120px; }
-  ol { padding-left: 1.4rem; color: var(--gray-light); }
+  .guide { padding: clamp(26px, 5vw, 58px) clamp(20px, 6vw, 80px); max-width: 1060px; }
+  .guide section + section { margin-top: 28px; padding-top: 28px; border-top: 1px solid #393939; }
+  .guide p, ol, ul { line-height: 1.65; color: var(--gray-light); }
+  .guide p { margin-top: 12px; }
+  ol, ul { padding-left: 1.4rem; }
   li + li { margin-top: 9px; }
-  li a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+  .guide p a, li a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
   code { font: .9rem/1.6 ui-monospace, monospace; }
   .command { margin-top: 16px; border: 1px solid #393939; background: var(--dark2); display: flex; align-items: start; gap: 12px; padding: 12px; }
   pre { margin: 0; min-width: 0; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
