@@ -44,7 +44,7 @@ STATIC = {
 def load_config(path):
     instances = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(instances, list) or not instances:
-        raise ValueError("Configure at least one Q3Rally systemd service.")
+        raise ValueError("Configure at least one Q3Rally server.")
     units, ports = set(), set()
     for entry in instances:
         if not isinstance(entry, dict):
@@ -52,11 +52,12 @@ def load_config(path):
         name, unit, port = (entry.get(field) for field in ("name", "unit", "port"))
         if not isinstance(name, str) or not name.strip() or len(name) > 80:
             raise ValueError("Each instance needs a name of at most 80 characters.")
-        if not isinstance(unit, str) or not UNIT_NAME.fullmatch(unit) or unit in units:
-            raise ValueError("Each instance needs a unique systemd .service unit.")
+        if unit is not None:
+            if not isinstance(unit, str) or not UNIT_NAME.fullmatch(unit) or unit in units:
+                raise ValueError("Use a unique systemd .service unit or omit the unit for UDP-only monitoring.")
+            units.add(unit)
         if type(port) is not int or not 1 <= port <= 65535 or port in ports:
             raise ValueError("Each instance needs a unique local UDP port.")
-        units.add(unit)
         ports.add(port)
     return instances
 
@@ -167,12 +168,12 @@ def read_journal(unit, limit, pattern=None):
 
 
 def collect(instance):
-    unit, port = instance["unit"], instance["port"]
-    service = service_status(unit)
+    unit, port = instance.get("unit"), instance["port"]
+    service = service_status(unit) if unit else {"state": "unmanaged", "detail": ""}
     game = game_status(port)
-    logs = read_journal(unit, 60)
-    uploads = read_journal(unit, 20, UPLOADS)
-    matches = read_journal(unit, 1, UPLOADED)
+    logs = read_journal(unit, 60) if unit else None
+    uploads = read_journal(unit, 20, UPLOADS) if unit else None
+    latest = read_journal(unit, 1, UPLOADED) if unit else None
     return {
         "name": instance["name"],
         "unit": unit,
@@ -181,7 +182,7 @@ def collect(instance):
         "game": game,
         "logs": logs,
         "uploads": uploads,
-        "lastUpload": matches[0] if matches else None,
+        "lastUpload": latest[0] if latest else None,
     }
 
 

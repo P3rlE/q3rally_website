@@ -1,5 +1,5 @@
 const byId = (id) => document.getElementById(id);
-let selectedUnit;
+let selectedPort;
 let loading = false;
 let current;
 
@@ -16,10 +16,10 @@ function formattedTime(value) {
   });
 }
 
-function fillEvents(id, entries, emptyLabel) {
+function fillEvents(id, entries, emptyLabel, unavailableLabel) {
   const list = byId(id);
   if (entries === null || !entries.length) {
-    list.replaceChildren(node("li", entries === null ? "Journal unavailable" : emptyLabel, "empty"));
+    list.replaceChildren(node("li", entries === null ? unavailableLabel : emptyLabel, "empty"));
     return;
   }
   list.replaceChildren(...entries.map((event) => {
@@ -32,6 +32,8 @@ function fillEvents(id, entries, emptyLabel) {
 }
 
 function status(instance) {
+  if (instance.service.state === "unmanaged") return instance.game
+    ? ["Online · UDP", "online"] : ["No UDP response", "warning"];
   if (instance.service.state === "active" && instance.game) return ["Online", "online"];
   if (instance.service.state === "active") return ["No UDP response", "warning"];
   if (instance.service.state === "failed") return ["Failed", "warning"];
@@ -58,20 +60,20 @@ function metrics(card, instance) {
 }
 
 function render(snapshot) {
-  const active = snapshot.servers.find((entry) => entry.unit === selectedUnit) ?? snapshot.servers[0];
+  const active = snapshot.servers.find((entry) => entry.port === selectedPort) ?? snapshot.servers[0];
   if (!active) return;
-  selectedUnit = active.unit;
-  const focusedUnit = document.activeElement?.dataset.unit;
+  selectedPort = active.port;
+  const focusedPort = document.activeElement?.dataset.port;
   byId("instances").replaceChildren(...snapshot.servers.map((instance) => {
     const [label, tone] = status(instance);
     const card = node("article", undefined, "instance");
     const button = node("button", instance.name, "instance-select");
     button.type = "button";
-    button.dataset.unit = instance.unit;
+    button.dataset.port = instance.port;
     button.setAttribute("aria-controls", "details");
-    button.setAttribute("aria-pressed", String(instance.unit === selectedUnit));
+    button.setAttribute("aria-pressed", String(instance.port === selectedPort));
     button.addEventListener("click", () => {
-      selectedUnit = instance.unit;
+      selectedPort = instance.port;
       render(current);
     });
     const title = node("div", undefined, "instance-title");
@@ -81,9 +83,9 @@ function render(snapshot) {
     metrics(card, instance);
     return card;
   }));
-  if (focusedUnit) {
+  if (focusedPort) {
     Array.from(byId("instances").querySelectorAll("button")).find((button) => (
-      button.dataset.unit === focusedUnit
+      button.dataset.port === focusedPort
     ))?.focus({ preventScroll: true });
   }
   byId("details").hidden = false;
@@ -100,11 +102,12 @@ function render(snapshot) {
     row.append(node("td", player.name), node("td", player.score), node("td", `${player.ping} ms`));
     return row;
   }));
+  const unavailable = active.unit ? "Journal unavailable" : "No systemd unit configured for this instance.";
   byId("last-upload").textContent = active.lastUpload
     ? `Last success · ${formattedTime(active.lastUpload.time)} · ${active.lastUpload.message}`
     : active.uploads === null ? "Upload status unavailable" : "No successful upload in the available journal.";
-  fillEvents("uploads", active.uploads, "No recent upload events.");
-  fillEvents("logs", active.logs, "No journal entries for this service.");
+  fillEvents("uploads", active.uploads, "No recent upload events.", unavailable);
+  fillEvents("logs", active.logs, "No journal entries for this service.", unavailable);
 }
 
 async function refresh() {

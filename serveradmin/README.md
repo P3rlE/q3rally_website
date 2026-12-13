@@ -4,7 +4,7 @@ Server Admin is a read-only dashboard for existing Linux systemd Dedicated Serve
 
 ## Install on your server
 
-The host needs systemd with journald, Python 3.9 or later and OpenSSH with stream-local forwarding enabled. Game instances must answer the normal status queries on local IPv4 loopback. Copy this directory to the host and make a copy of `instances.example.json`. Set the display name, systemd service unit and local UDP port of each instance. Then run the installer as an administrator with the existing SSH account that should be able to open the dashboard.
+The host needs systemd with journald, Python 3.9 or later and OpenSSH with stream-local forwarding enabled. Game instances must answer the normal status queries on local IPv4 loopback. Copy this directory to the host and make a copy of `instances.example.json`. Set a display name and local UDP port for each instance. Set its systemd service unit to show service state, logs and Ladder uploads. Leave out `unit` for a server monitored through UDP only. Then run the installer as an administrator with the existing SSH account that should be able to open the dashboard.
 
 ```bash
 sudo bash install.sh operator instances.json
@@ -25,6 +25,7 @@ Open [http://127.0.0.1:8787/serveradmin/](http://127.0.0.1:8787/serveradmin/) in
 ## Reading the dashboard
 
 - **Online** means the service is active and the game answered a UDP query. A running process without a reply is shown separately.
+- **Online · UDP** means a server without a configured service unit answered its game-port query. These instances show game status and players.
 - The game reports human and bot counts for public slots. The roster comes from the status response, which can include reserved slots. Counts may differ briefly as players connect.
 - Logs and upload history depend on the host's journal retention. The latest success is the last acceptance recorded by the game server. View the public Ladder separately to confirm that the result appears in rankings.
 - Status refreshes every 15 seconds while the dashboard is visible.
