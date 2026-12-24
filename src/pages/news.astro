@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
-import { getNewsPosts, getLatestBuild } from '../lib/sanity.js';
+import { getNewsPosts, getLatestBuild, urlFor } from '../lib/sanity.js';
 
 const b = import.meta.env.BASE_URL.replace(/\/$/, '');
 const build = await getLatestBuild();
@@ -76,6 +76,14 @@ function renderBody(body: any[]): string {
             <span class="post-index">#{String(posts.length - i).padStart(2, '0')}</span>
           </div>
           <h2 class="post-title">{post.title}</h2>
+          {post.coverImage?.asset && (
+            <img
+              class="post-cover"
+              src={urlFor(post.coverImage).width(1440).fit('max').auto('format').url()}
+              alt={post.coverImage.alt || ''}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
+          )}
           {post.body?.length > 0 && (
             <div class="post-body" set:html={renderBody(post.body)} />
           )}
@@ -121,6 +129,7 @@ function renderBody(body: any[]): string {
 
   .post-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(36px, 4vw, 56px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1; margin-bottom: 24px; }
 
+  .post-cover { display: block; width: 100%; max-width: 720px; height: auto; margin-bottom: 24px; }
   .post-body { max-width: 720px; font-size: 15px; color: var(--gray-light); line-height: 1.75; }
   .post-body :global(p) { margin-bottom: 16px; }
   .post-body :global(p:last-child) { margin-bottom: 0; }

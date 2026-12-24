@@ -11,6 +11,14 @@ export default {
       initialValue: () => new Date().toISOString(),
     },
     {
+      name: 'coverImage',
+      title: 'Cover image',
+      type: 'image',
+      fields: [
+        { name: 'alt', title: 'Alternative text', type: 'string' },
+      ],
+    },
+    {
       name: 'body',
       title: 'Body',
       type: 'array',

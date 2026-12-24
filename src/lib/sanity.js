@@ -63,7 +63,7 @@ export async function getRoadsideObjects() {
 export async function getNewsPosts() {
   return client.fetch(`
     *[_type == "newsPost"] | order(publishedAt desc) {
-      _id, title, publishedAt, body
+      _id, title, publishedAt, body, coverImage
     }
   `);
 }
