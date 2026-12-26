@@ -6,9 +6,38 @@
 
 declare(strict_types=1);
 
-const LADDER_VERSION = '1.0.16';
+const LADDER_VERSION = '1.0.19';
 
 const LADDER_CHANGELOG = [
+    '1.0.19' => [
+        'date'    => '2026-12-26',
+        'changes' => [
+            'New mode Hot Potato (GT_HOTPOTATO): survival leaderboard (blasts survived), per-player bomb passes (hotPotatoPasses), career card (wins, completed, bomb passes)',
+            'Profile snapshots carry hotPotatoWins, hotPotatoCompleted and hotPotatoPasses',
+            'Achievements: Hot Potato wins count for Last One Standing',
+            'Achievements: new category Bomb Passes (index 22, career field hotPotatoPasses; tiers 1, 25, 100, 250, 500, 1000, 2500, 5000)',
+            'Survival leaderboard keeps each mode apart (all entries were filed as Last Car Standing)',
+        ],
+    ],
+    '1.0.18' => [
+        'date'    => '2026-12-04',
+        'changes' => [
+            'Achievements: 22 categories. Older clients still send 11 tiers. Valid earned tiers are preserved across uploads, and the Ladder awards tiers from recorded career results, including dedicated matches.',
+            'Drag Race: results and duel career awards from the Ladder, best-of matches, bots in the second lane, a minimum reaction time',
+            'Mode end rules fixed; official Ladder outcomes are kept',
+            'Rankings: filter for human drivers only',
+            'Instant Ladder registration (register_player.php, keys.php)',
+        ],
+    ],
+    '1.0.17' => [
+        'date'    => '2026-10-21',
+        'changes' => [
+            'Weather: matches carry the weather they were driven in (weather.condition dry / wet / snow / mixed, wet and snow share, g_weather, what the map allows); the match index keeps the condition',
+            'Leaderboards: weather filter next to Online / Offline (any weather, dry, wet, snow); matches from before the weather report count as dry',
+            'Ghosts: the game no longer uploads laps on a wet or snowy track',
+            'rebuild_index.php builds the index with the same fields as an upload (it wrote an older, smaller entry); run it once after this update',
+        ],
+    ],
     '1.0.16' => [
         'date'    => '2026-10-10',
         'changes' => [

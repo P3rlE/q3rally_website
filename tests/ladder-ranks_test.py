@@ -49,7 +49,7 @@ class RankTest(unittest.TestCase):
     def test_api_corrects_existing_profile_without_rewriting_storage(self):
         with tempfile.TemporaryDirectory() as temporary:
             directory=Path(temporary)
-            for name in ['index.php','keys.php','profile-ranks.php','ghosts.php']:
+            for name in ['index.php','keys.php','profile-ranks.php','ghosts.php','achievements.php']:
                 shutil.copy2(ROOT/'ladder'/name,directory/name)
             profiles=directory/'data/profiles';profiles.mkdir(parents=True)
             player='12345678-1234-4234-8234-123456789abc'

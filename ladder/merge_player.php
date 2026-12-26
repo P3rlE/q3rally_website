@@ -30,6 +30,11 @@ require __DIR__ . '/index.php';
 
 $args = array_values(array_filter(array_slice($argv, 1), static fn($a) => $a !== '--apply'));
 $apply = in_array('--apply', $argv, true);
+if ($apply) {
+    // No uploads may change matches, profiles or the index while merging
+    // (released when the script ends).
+    ladder_lock_acquire();
+}
 if (count($args) !== 2) {
     fwrite(STDERR, "Usage: php merge_player.php <oldPlayerId> <newPlayerId> [--apply]\n");
     exit(1);
