@@ -498,7 +498,7 @@ function rankNameFromScore(score) {
 const MODE_LABELS = {
   GT_RACING:'Racing', GT_RACING_DM:'Racing DM', GT_SPRINT:'Sprint', GT_DRAG:'Drag Race',
   GT_TEAM_RACING:'Team Racing', GT_TEAM_RACING_DM:'Team Racing DM',
-  GT_ELIMINATION:'Elimination', GT_LCS:'Last Car Standing',
+  GT_ELIMINATION:'Elimination', GT_LCS:'Last Car Standing', GT_HOTPOTATO:'Hot Potato',
   GT_DERBY:'Derby', GT_DEATHMATCH:'Deathmatch',
   GT_TEAM:'Team DM', GT_CTF:'CTF', GT_CTF4:'4-Team CTF',
   GT_DOMINATION:'Domination', GT_KOTH:'King of the Hill',
@@ -555,12 +555,14 @@ function matchesWeather(match, weather) {
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function canonMode(raw) {
   if (raw === 9 || String(raw).trim() === '9') return 'GT_DRAG';
+  if (String(raw).trim() === '10') return 'GT_HOTPOTATO';
   if (!raw) return null;
   let m = String(raw).trim().toUpperCase().replace(/[\s-]+/g,'_');
   // Explicit backend sentinels are not playable leaderboard categories.
   if (['UNKNOWN', 'GT_UNKNOWN', '__UNKNOWN__', 'GT___UNKNOWN__'].includes(m)) return null;
   if (!m) return null;
   if (!m.startsWith('GT_')) m = 'GT_' + m;
+  if (m === 'GT_HOT_POTATO') return 'GT_HOTPOTATO';
   return m === 'GT_DRAG_RACE' ? 'GT_DRAG' : m;
 }
 function modeLabel(m) {
@@ -885,6 +887,7 @@ function renderLeaderboard() {
 
   const isRace = RACE_MODES.has(activeMode);
   const isDrag = activeMode === 'GT_DRAG';
+  const isHotPotato = activeMode === 'GT_HOTPOTATO';
   const best = new Map();
 
   for (const match of filtered) {
@@ -909,9 +912,11 @@ function renderLeaderboard() {
         const ex = best.get(name);
         if (!ex || lapMs < ex.val) best.set(name, { val: lapMs, vehicle: p.vehicle||p.car||'—', date, matchId: match.matchId, isBot: isBot(p) });
       } else {
-        const score = p.score || p.rawScore || 0;
-        const ex = best.get(name);
-        if (!ex || score > ex.val) best.set(name, { val: score, kills: p.kills||0, deaths: p.deaths||0, vehicle: p.vehicle||p.car||'—', date, matchId: match.matchId, isBot: isBot(p) });
+        const score = isHotPotato ? Number(p.score ?? 0) : p.score || p.rawScore || 0;
+        if (!Number.isFinite(score)) continue;
+        const key = isHotPotato ? p.playerId || name : name;
+        const ex = best.get(key);
+        if (!ex || score > ex.val) best.set(key, { name, playerId: p.playerId || '', val: score, kills: p.kills||0, deaths: p.deaths||0, vehicle: p.vehicle||p.car||'—', date, matchId: match.matchId, isBot: isBot(p) });
       }
     }
   }
@@ -923,7 +928,7 @@ function renderLeaderboard() {
   document.getElementById('lb-status').style.display = 'none';
   const table = document.getElementById('lb-table');
   table.hidden = false;
-  document.getElementById('lb-col3').textContent = isDrag ? 'TOTAL (s)' : isRace ? 'BEST LAP' : 'SCORE';
+  document.getElementById('lb-col3').textContent = isDrag ? 'TOTAL (s)' : isRace ? 'BEST LAP' : isHotPotato ? 'BLASTS SURVIVED' : 'SCORE';
   for (const id of ['lb-drag-reaction', 'lb-drag-elapsed', 'lb-drag-trap']) {
     document.getElementById(id).hidden = !isDrag;
   }
@@ -1182,6 +1187,7 @@ const ACHIEVEMENTS = [
   { name: 'Nitro Burned', medal: 'nos' },
   { name: 'Driving School', medal: 'school' },
   { name: 'Ghost Beaten', medal: 'ghost' },
+  { name: 'Bomb Passes', medal: 'hotpotato' },
 ];
 const ACHIEVEMENT_MAX = 8;
 
@@ -1249,6 +1255,7 @@ const PROFILE_MODE_FIELDS = {
   GT_TEAM_RACING: ['teamRacing', [['Podiums', 'Podiums', 'podiums']]],
   GT_TEAM_RACING_DM: ['teamRacingDm', [['Podiums', 'Podiums', 'podiums']]],
   GT_ELIMINATION: ['elimination', [['Rounds lasted', 'TotalRoundsLasted', 'roundsLasted']]],
+  GT_HOTPOTATO: ['hotPotato', [['Bomb passes', 'Passes', 'passes']]],
   GT_LCS: ['lcs', [['Survival time', 'TotalSurvivalMs', 'survivalMs', 'time']]],
   GT_DERBY: ['derby', [['Kills', 'Kills', 'kills']]],
   GT_DEATHMATCH: ['dm', [['Kills', 'Kills', 'kills']]],
@@ -1357,6 +1364,7 @@ const MATCH_MODE_FIELDS = {
   GT_CTF4: [['Captures', 'captures']],
   GT_DOMINATION: [['Zone hold', 'zoneHoldMs', 'time']],
   GT_KOTH: [['Zone hold', 'zoneHoldMs', 'time']],
+  GT_HOTPOTATO: [['Bomb passes', 'hotPotatoPasses']],
   GT_LCS: [['Survival', 'survivalMs', 'time']],
   GT_ELIMINATION: [['Round', 'eliminationRound']],
 };
@@ -1364,7 +1372,7 @@ const MATCH_MODE_FIELDS = {
 function matchStatsColumns(mode, players) {
   const columns = RACE_MODES.has(mode)
     ? [['Best lap', 'bestLapMs', 'time'], ['Total time', 'totalRaceMs', 'time']]
-    : [['Score', 'score']];
+    : [[mode === 'GT_HOTPOTATO' ? 'Blasts survived' : 'Score', 'score']];
   const fields = MATCH_MODE_FIELDS[mode] || [];
   columns.push(...fields.filter(([, key]) => players.some(player => player[key] != null)));
   return [...columns, ['K', 'kills'], ['D', 'deaths']];

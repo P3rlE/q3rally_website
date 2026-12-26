@@ -16,7 +16,7 @@ function client() {
     if (!elements.has(id)) elements.set(id, make());
     return elements.get(id);
   };
-  const ctx = vm.createContext({ API_BASE: 'https://example.test', IMG_BASE: '',
+  const ctx = vm.createContext({ API_BASE: 'https://example.test', IMG_BASE: '', MEDAL_BASE: '/ladder/achievements',
     document: { body: {style: {}}, addEventListener() {}, querySelectorAll: () => [],
       querySelector: element, getElementById: element, createElement: make },
   });
@@ -140,4 +140,26 @@ test('flat Drag profile fields retain a perfect reaction and a separate best TOT
   const html = c.run('buildProfileHTML({dragWins: 1, dragCompleted: 2, dragBestMs: 13000, dragBestReactionMs: 0, dragBestElapsedMs: 12800})');
   assert.ok(html.includes('Drag Race') && html.includes('Best TOTAL'));
   assert.ok(html.includes('13.000') && html.includes('0.000') && html.includes('12.800'));
+});
+
+test('Hot Potato has its own survival board, bomb passes and medal after Ghost Beaten', () => {
+  const c = client();
+  for (const id of [10, '10', 'GT_HOTPOTATO', 'Hot Potato']) {
+    assert.equal(c.run(`canonMode(${JSON.stringify(id)})`), 'GT_HOTPOTATO');
+  }
+  c.matches([
+    match([{name:'Other mode', score:99}], {mode:'GT_LCS'}),
+    match([{name:'Alice', playerId:'a', score:2}, {name:'Bob', playerId:'b', score:3}], {mode:'GT_HOTPOTATO'}),
+  ]);
+  c.run("activeMode = 'GT_HOTPOTATO'; renderLeaderboard()");
+  const board = c.element('lb-body').innerHTML;
+  assert.equal(c.element('lb-col3').textContent, 'BLASTS SURVIVED');
+  assert.ok(board.includes('Alice') && board.indexOf('Bob') < board.indexOf('Alice'));
+  assert.ok(!board.includes('Other mode'));
+  const html = c.run('buildProfileHTML({hotPotatoWins:1, hotPotatoCompleted:2, hotPotatoPasses:25, achievementTiers:[...Array(22).fill(0),2]})');
+  assert.match(html, /Hot Potato/);
+  assert.match(html, /Bomb passes.*?25/s);
+  assert.match(html, /medal_hotpotato_t2.png/);
+  assert.match(html, /Bomb Passes/);
+  assert.ok(c.run("matchStatsColumns('GT_HOTPOTATO', [{hotPotatoPasses:0}]).some(col => col[1] === 'hotPotatoPasses')"));
 });
